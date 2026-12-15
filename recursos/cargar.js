@@ -142,9 +142,9 @@
     if (recurso) px('VerRecurso');
     document.documentElement.style.overflowX = 'hidden'; document.body.style.overflowX = 'hidden';
     /* en GHL: quita el padding y el fondo blanco de la seccion, fila y columna que contienen el codigo */
-    document.body.style.background = '#050b1f';
+    document.body.style.setProperty('background', '#050b1f', 'important');
     for (var e = c.parentElement; e && e !== document.body; e = e.parentElement) {
-      if (/(^|\s)(c-section|c-row|c-column|c-wrapper|inner|bg-section|fullSection|c-custom-code)(\s|$)|hl_page-creator--/.test(e.className || '')) { e.style.padding = '0'; e.style.background = 'transparent'; }
+      if (/(^|\s)(c-section|c-row|c-column|c-wrapper|inner|bg-section|fullSection|c-custom-code)(\s|$)|hl_page-creator--/.test(e.className || '')) { e.style.setProperty('padding', '0', 'important'); e.style.setProperty('background', 'transparent', 'important'); }
     }
   }
 
