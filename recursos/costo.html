@@ -1,0 +1,58 @@
+<div data-recurso="costo" data-titulo="Las 3 señales que deberías estar midiendo y casi nadie mide" data-frase="En la Radiografía de Ventas revisamos estas 3 señales en tu propia campaña y te mostramos dónde hay una fuga, desde el anuncio hasta la venta.">
+  <section class="hero"><div class="cont">
+    <span class="etiqueta">Recurso · Cristhian Nuñez</span>
+    <h1>Las 3 señales que deberías estar midiendo y casi nadie mide</h1>
+    <p class="sub">Si en tu informe solo ves el costo por lead y cuántos leads llegaron, estás viendo la mitad de la película. Estas 3 señales te muestran la otra mitad.</p>
+  </div></section>
+
+  <section class="sec"><div class="cont pila" data-widget="senales">
+    <div class="tarjeta como-usar">
+      <b>Cómo usarlo</b>
+      <ol><li>Lee cada señal.</li><li>Marca si hoy la mides: sí, no o no sé.</li><li>Al final ves cuántas mides y qué decisiones estás tomando sin datos reales.</li></ol>
+    </div>
+
+    <div class="tarjeta senal" data-senal="1">
+      <span class="n">01</span>
+      <h3>Costo por lead calificado</h3>
+      <p>Es lo que te cuesta cada lead que se registró y además hizo una acción: llegó a WhatsApp, respondió una encuesta o asistió a la reunión. Se mide con la inversión dividida entre los leads que hicieron esa acción en el CRM. Esa es la señal que se le envía a Meta para que te traiga más personas con esas mismas características.</p>
+      <div class="calc" data-widget="cpl">
+        <p class="nota"><b>Haz la cuenta con tus números.</b> Los que ves son un ejemplo: cámbialos por los de tu última campaña.</p>
+        <div class="grid3">
+          <div><label class="campo">Inversión</label><div class="entrada"><span>USD</span><input inputmode="numeric" data-in="inversion" value="1.000"></div></div>
+          <div><label class="campo">Leads</label><div class="entrada"><input inputmode="numeric" data-in="leads" value="500"></div></div>
+          <div><label class="campo">Leads calificados</label><div class="entrada"><input inputmode="numeric" data-in="calificados" value="100"></div></div>
+        </div>
+        <p class="ayuda">Leads calificados: los que además llegaron a WhatsApp, respondieron la encuesta o asistieron a la reunión.</p>
+        <div class="vs">
+          <div class="caja"><span>Lo que dice tu informe</span><small>Costo por lead</small><b data-out="cpl">—</b></div>
+          <div class="caja fuerte"><span>Lo que de verdad pagas</span><small>Costo por lead calificado</small><b data-out="cplc">—</b></div>
+        </div>
+        <p class="lectura" data-out="lectura"></p>
+      </div>
+      <p class="pregunta">Pregúntate: ¿estoy pagando por compradores o por curiosos?</p>
+      <div class="marca"><span>¿Hoy la mides?</span><button type="button" data-r="si">Sí</button><button type="button" data-r="no">No</button><button type="button" data-r="nose">No sé</button></div>
+    </div>
+
+    <div class="tarjeta senal" data-senal="2">
+      <span class="n">02</span>
+      <h3>Ventas por anuncio</h3>
+      <p>Cada lead entra al CRM con el anuncio del que vino, y al cierre ves cuántos clientes trajo cada anuncio. El anuncio con el costo por lead más bajo muchas veces es un falso positivo: le aumentas el presupuesto, llegan más leads, pero no llegan más ventas.</p>
+      <p class="pregunta">Pregúntate: el ganador de mi informe, ¿es el que vende?</p>
+      <div class="marca"><span>¿Hoy la mides?</span><button type="button" data-r="si">Sí</button><button type="button" data-r="no">No</button><button type="button" data-r="nose">No sé</button></div>
+    </div>
+
+    <div class="tarjeta senal" data-senal="3">
+      <span class="n">03</span>
+      <h3>Qué respondieron los que sí compraron</h3>
+      <p>Cruza las respuestas del formulario o de la encuesta con quién terminó siendo cliente: compró, asistió o agendó, según tu modelo. Ahí ves quién es de verdad tu comprador, y con eso ajustas el filtro y los ángulos en vez de adivinar.</p>
+      <p class="pregunta">Pregúntate: ¿sé qué tienen en común los que me compran?</p>
+      <div class="marca"><span>¿Hoy la mides?</span><button type="button" data-r="si">Sí</button><button type="button" data-r="no">No</button><button type="button" data-r="nose">No sé</button></div>
+    </div>
+
+    <div class="resultado oculto" data-out="resultado">
+      <p class="nota">Tu resultado</p>
+      <div class="grande" data-out="conteo"></div>
+      <ul class="faltan" data-out="faltan"></ul>
+    </div>
+  </div></section>
+</div>
