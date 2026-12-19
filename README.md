@@ -4,8 +4,9 @@ Páginas de recursos de la marca de Cristhian Nuñez, publicadas con GitHub Page
 
 | Recurso | Palabra | Link público |
 |---|---|---|
-| Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos-page?r=costo` |
-| Matriz de ángulos | ÁNGULOS | `lanceragency.co/recursos-page?r=angulos` |
+| Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos?r=costo` |
+| Matriz de ángulos para anuncios (fondo blanco) | ÁNGULOS | `lanceragency.co/recursos?r=angulos` |
+| Matriz de ángulos para reels | REELS | `lanceragency.co/recursos?r=reels` |
 
 Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. No se toca GHL.
 
@@ -13,14 +14,14 @@ Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/car
 
 Cuenta de GHL de Lancer (subcuenta Lancer Agency): https://app.centralize.es/v2/location/BsqTB0plEHqP24PswYGN/launchpad. Claude la trabaja desde su propio navegador (el de la app de Claude), no desde el Chrome del computador.
 
-Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
+Página `lanceragency.co/recursos`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
 
 ```html
 <div id="lancer-recursos"></div>
 <script>(function(){var s=document.createElement('script');s.src='https://lanceragencia.github.io/lancer-paginas/recursos/cargar.js?v='+Date.now();document.getElementById('lancer-recursos').insertAdjacentElement('afterend',s);})();</script>
 ```
 
-El botón final lleva a `lanceragency.co/#agenda` (Radiografía de Ventas) con las UTM del link, o `utm_campaign=landing-<recurso>` si no trae.
+El botón final lleva por defecto a `lanceragency.co/#agenda` (Radiografía de Ventas) con las UTM del link, o `utm_campaign=landing-<recurso>` si no trae. Un recurso puede cambiar la oferta con `data-oferta-url`, `data-oferta-boton`, `data-oferta-nota`, `data-oferta-etiqueta` y `data-oferta-titulo`, y usar fondo blanco con `data-tema="claro"`.
 
 Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`. La matriz de ángulos suma `CopiarMatriz` y guarda lo que la persona escribe en su navegador (localStorage), para que no lo pierda si vuelve.
 
@@ -55,3 +56,5 @@ En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027)
 ```
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
+
+**Pendiente (19 dic 2026):** la Matriz para reels cierra por ahora con la Radiografía. Cuando exista el link del producto Ángulos, cambiar la primera línea de `recursos/reels.html` por: `data-oferta-etiqueta="Ángulos" data-oferta-titulo="¿Quieres que lo hagamos contigo?" data-oferta-url="<link>" data-oferta-boton="Quiero Ángulos" data-oferta-nota="Investigación, guiones y prueba con reels." data-frase="En Ángulos encontramos tus ángulos con lo que dicen tus compradores, te escribimos los guiones y los probamos con reels y poca pauta hasta tener tu ángulo ganador."`
