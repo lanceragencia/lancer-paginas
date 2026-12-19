@@ -1,0 +1,104 @@
+/*
+  Producci\u00f3n de contenido \u00b7 p\u00e1gina de venta \u00b7 Lancer Agencia
+  GHL la carga con un bloque de c\u00f3digo (ver README). Los cambios se hacen aqu\u00ed, no en el constructor.
+*/
+(function () {
+  /* ======== CONFIG ======== */
+  var CONFIG = {
+    WHATSAPP: '573006209368',
+    MENSAJE: 'Hola Cristhian, vengo de la p\u00e1gina de Producci\u00f3n de contenido y quiero agendar mi tarde de grabaci\u00f3n.',
+    FIN_BONO: '2026-12-31T23:59:59-05:00',
+    VIDEOS: [
+      { id: 'cuadrante', titulo: 'Cuadrante de anuncio ganador', tipo: 'A c\u00e1mara con animaciones' },
+      { id: 'circuito', titulo: 'El Circuito de Ventas', tipo: 'Podcast con animaciones' },
+      { id: 'obra', titulo: 'Lo que casi nadie dice de los retrasos en obra', tipo: 'A c\u00e1mara con tomas de apoyo' },
+      { id: 'apto801', titulo: 'Recorrido Apto 801 \u00b7 Montpellier', tipo: 'Recorrido con voz' },
+      { id: 'sola', titulo: 'No est\u00e1s sola a las 6 AM', tipo: 'A c\u00e1mara con la app en pantalla' },
+      { id: 'arriendo', titulo: 'La cuenta del arriendo que casi ning\u00fan padre hace', tipo: 'A c\u00e1mara con tomas de apoyo' }
+    ]
+  };
+  /* ======================== */
+
+  var SCRIPT = document.currentScript;
+  var BASE = (SCRIPT && SCRIPT.src) ? SCRIPT.src.replace(/cargar\.js.*$/, '') : 'https://lanceragencia.github.io/lancer-paginas/produccion/';
+  var MEDIA = BASE + 'media/';
+
+  var I = {
+    WA: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>',
+    CHECK: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-width="1.6"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>',
+    LUPA: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    GUION: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>',
+    CAM: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>',
+    EDIT: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5M10 13l5 2.5-5 2.5z"/></svg>',
+    PLAY: '<svg width="26" height="26" viewBox="0 0 24 24" fill="#04120A" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+  };
+
+  function px(n, d) { try { if (window.fbq) window.fbq('trackCustom', n, d || {}); } catch (e) {} }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function videos(raiz) {
+    var cont = raiz.querySelector('[data-videos]'); if (!cont) return;
+    cont.innerHTML = CONFIG.VIDEOS.map(function (v) {
+      return '<div class="vid"><div class="marco" data-v="' + esc(v.id) + '"><img src="' + MEDIA + v.id + '.jpg" alt="' + esc(v.titulo) + '" loading="lazy"><div class="play">' + I.PLAY + '</div></div>' +
+        '<div class="info"><b>' + esc(v.titulo) + '</b><span>' + esc(v.tipo) + '</span></div></div>';
+    }).join('');
+    [].forEach.call(cont.querySelectorAll('[data-v]'), function (m) {
+      m.addEventListener('click', function () {
+        if (m.querySelector('video')) return;
+        [].forEach.call(cont.querySelectorAll('video'), function (o) { o.pause(); });
+        var id = m.getAttribute('data-v'), vd = document.createElement('video');
+        vd.src = MEDIA + id + '.mp4'; vd.poster = MEDIA + id + '.jpg'; vd.controls = true; vd.playsInline = true; vd.setAttribute('playsinline', '');
+        m.innerHTML = ''; m.appendChild(vd); vd.play().catch(function () {});
+        px('VerVideoEjemplo', { video: id });
+      });
+    });
+  }
+
+  function cuenta(raiz) {
+    var fin = new Date(CONFIG.FIN_BONO).getTime(), el = raiz.querySelector('[data-cuenta]');
+    function t() {
+      var s = Math.floor((fin - Date.now()) / 1000);
+      if (s <= 0) { [].forEach.call(raiz.querySelectorAll('[data-bono]'), function (b) { b.style.display = 'none'; }); return false; }
+      var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), ss = s % 60;
+      if (el) el.textContent = (d ? d + 'd ' : '') + ('0' + h).slice(-2) + 'h ' + ('0' + m).slice(-2) + 'm ' + ('0' + ss).slice(-2) + 's';
+      return true;
+    }
+    if (t()) var iv = setInterval(function () { if (!t()) clearInterval(iv); }, 1000);
+  }
+
+  function montar(c, html) {
+    html = html.replace(/MEDIA\//g, MEDIA).replace(/ICONO_(\w+)/g, function (_, k) { return I[k] || ''; });
+    var raiz = document.createElement('div'); raiz.id = 'lpc'; raiz.innerHTML = html;
+    var estilos = raiz.querySelector('style'); if (estilos) { c.appendChild(estilos); }
+    c.appendChild(raiz);
+    var wa = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(CONFIG.MENSAJE);
+    [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a) {
+      a.href = wa; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', function () { px('ClicWhatsApp', { pagina: 'produccion' }); });
+    });
+    videos(raiz); cuenta(raiz);
+    document.title = 'Producci\u00f3n de contenido \u00b7 Lancer Agency';
+    /* en GHL: quita el padding y el fondo blanco de la secci\u00f3n, fila y columna que contienen el c\u00f3digo */
+    document.documentElement.style.overflowX = 'hidden'; document.body.style.overflowX = 'hidden';
+    document.body.style.setProperty('background', '#070A08', 'important');
+    for (var e = c.parentElement; e && e !== document.body; e = e.parentElement) {
+      if (/(^|\s)(c-section|c-row|c-column|c-wrapper|inner|bg-section|fullSection|c-custom-code)(\s|$)|hl_page-creator--/.test(e.className || '')) {
+        e.style.setProperty('padding', '0', 'important'); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('max-width', 'none', 'important');
+      }
+    }
+    px('VerPaginaProduccion');
+  }
+
+  function iniciar() {
+    if (!document.getElementById('lpc-fuentes')) {
+      var l = document.createElement('link'); l.id = 'lpc-fuentes'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
+      document.head.appendChild(l);
+    }
+    var c = document.getElementById('lancer-produccion');
+    if (!c) { c = document.createElement('div'); c.id = 'lancer-produccion'; if (SCRIPT && SCRIPT.parentNode) SCRIPT.parentNode.insertBefore(c, SCRIPT); else document.body.appendChild(c); }
+    fetch(BASE + 'pagina.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) { montar(c, h); }).catch(function () {});
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
