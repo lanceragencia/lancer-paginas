@@ -5,6 +5,7 @@ Páginas de recursos de la marca de Cristhian Nuñez, publicadas con GitHub Page
 | Recurso | Palabra | Link público |
 |---|---|---|
 | Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos-page?r=costo` |
+| Matriz de ángulos | ÁNGULOS | `lanceragency.co/recursos-page?r=angulos` |
 
 Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. No se toca GHL.
 
@@ -21,7 +22,7 @@ Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Có
 
 El botón final lleva a `lanceragency.co/#agenda` (Radiografía de Ventas) con las UTM del link, o `utm_campaign=landing-<recurso>` si no trae.
 
-Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`.
+Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`. La matriz de ángulos suma `CopiarMatriz` y guarda lo que la persona escribe en su navegador (localStorage), para que no lo pierda si vuelve.
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/recursos/?r=costo
 
