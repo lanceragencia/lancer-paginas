@@ -52,7 +52,7 @@
     var cont = raiz.querySelector('[data-videos]'); if (!cont) return;
     cont.innerHTML = CONFIG.VIDEOS.map(function (v) {
       return '<div class="vid"><div class="marco" data-v="' + esc(v.id) + '"><img src="' + MEDIA + v.id + '.jpg" alt="' + esc(v.titulo) + '" loading="lazy"><div class="play">' + I.PLAY + '</div></div>' +
-        '<div class="info"><b>' + esc(v.titulo) + '</b><span>' + esc(v.tipo) + '</span></div></div>';
+        '<div class="info"><b>' + esc(v.tipo) + '</b></div></div>';
     }).join('');
     [].forEach.call(cont.querySelectorAll('[data-v]'), function (m) {
       m.addEventListener('click', function () {
