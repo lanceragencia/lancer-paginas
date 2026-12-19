@@ -10,6 +10,8 @@ Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/car
 
 ## Cómo va en GoHighLevel
 
+Cuenta de GHL de Lancer (subcuenta Lancer Agency): https://app.centralize.es/v2/location/BsqTB0plEHqP24PswYGN/launchpad. Claude la trabaja desde su propio navegador (el de la app de Claude), no desde el Chrome del computador.
+
 Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
 
 ```html
@@ -27,7 +29,7 @@ Vista previa: https://lanceragencia.github.io/lancer-paginas/recursos/?r=costo
 
 Archivos en `produccion/`: `pagina.html` (texto y estilos), `cargar.js` (WhatsApp, fecha del bono y videos en `CONFIG`) y `media/` (videos comprimidos y fotos).
 
-En GHL, un embudo con una página y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
+En GHL: embudo **Producción de contenido**, publicado en `lanceragency.co/produccion-de-contenido`. Una página y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
 
 ```html
 <div id="lancer-produccion"></div>
