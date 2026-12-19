@@ -12,7 +12,8 @@
     OFERTA_NOTA: 'Sin costo. Revisamos tu campa\u00f1a contigo.',
     RECURSOS: {
       costo: 'Las 3 se\u00f1ales que deber\u00edas estar midiendo y casi nadie mide',
-      angulos: 'Matriz de \u00e1ngulos: 9 anuncios que de verdad se diferencian'
+      angulos: 'Matriz de \u00e1ngulos para anuncios',
+      reels: 'Matriz de \u00e1ngulos para reels'
     }
   };
   /* ======================== */
@@ -204,12 +205,13 @@
   }
 
   /* ---- armado ---- */
-  function bloqueFinal(frase, extra, titulo) {
+  function bloqueFinal(frase, extra, titulo, dt) {
+    dt = dt || {};
     return '<section class="sec oferta"><div class="cont">' +
-      '<span class="etiqueta">Radiograf\u00eda de Ventas</span>' +
+      '<span class="etiqueta">' + esc(dt.etiqueta || 'Radiograf\u00eda de Ventas') + '</span>' +
       '<h2>' + esc(titulo || '\u00bfQuieres ver estas se\u00f1ales en tu campa\u00f1a?') + '</h2><p class="frase">' + esc(frase) + '</p>' +
-      '<a class="btn" data-lc="cta" href="' + esc(conUtm(CONFIG.OFERTA_URL)) + '" target="_top">' + esc(CONFIG.OFERTA_BOTON) + '</a>' +
-      '<p class="nota" style="margin-top:12px">' + esc(CONFIG.OFERTA_NOTA) + '</p></div></section>' + (extra || '') +
+      '<a class="btn" data-lc="cta" href="' + esc(conUtm(dt.url || CONFIG.OFERTA_URL)) + '" target="_top">' + esc(dt.boton || CONFIG.OFERTA_BOTON) + '</a>' +
+      '<p class="nota" style="margin-top:12px">' + esc(dt.nota || CONFIG.OFERTA_NOTA) + '</p></div></section>' + (extra || '') +
       '<footer class="pie">\u00a9 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia</footer>';
   }
 
@@ -226,18 +228,21 @@
     var st = document.createElement('style'); st.textContent = css;
     raiz.innerHTML = html;
     var datos = raiz.firstElementChild && raiz.firstElementChild.getAttribute('data-frase') ? raiz.firstElementChild : null;
-    if (datos) raiz.insertAdjacentHTML('beforeend', bloqueFinal(datos.getAttribute('data-frase'), masRecursos(), datos.getAttribute('data-oferta-titulo')));
+    if (datos) raiz.insertAdjacentHTML('beforeend', bloqueFinal(datos.getAttribute('data-frase'), masRecursos(), datos.getAttribute('data-oferta-titulo'), { etiqueta: datos.getAttribute('data-oferta-etiqueta'), url: datos.getAttribute('data-oferta-url'), boton: datos.getAttribute('data-oferta-boton'), nota: datos.getAttribute('data-oferta-nota') }));
     c.innerHTML = ''; c.appendChild(st); c.appendChild(raiz);
     if (datos && datos.getAttribute('data-titulo')) document.title = datos.getAttribute('data-titulo') + ' \u00b7 Cristhian Nu\u00f1ez';
     [].forEach.call(raiz.querySelectorAll('[data-widget="cpl"]'), cpl);
     [].forEach.call(raiz.querySelectorAll('[data-widget="senales"]'), senales);
     [].forEach.call(raiz.querySelectorAll('[data-widget="matriz"]'), matriz);
+    [].forEach.call(raiz.querySelectorAll('[data-ir]'), function (a) { a.href = location.pathname + '?r=' + a.getAttribute('data-ir'); a.target = '_top'; a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-ir') }); }); });
     [].forEach.call(raiz.querySelectorAll('[data-lc="otro"]'), function (a) { a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-r') }); }); });
     [].forEach.call(raiz.querySelectorAll('[data-lc="cta"]'), function (a) { a.addEventListener('click', function () { px('ClicOferta'); }); });
     if (recurso) px('VerRecurso');
     document.documentElement.style.overflowX = 'hidden'; document.body.style.overflowX = 'hidden';
     /* en GHL: quita el padding y el fondo blanco de la seccion, fila y columna que contienen el codigo */
-    document.body.style.setProperty('background', '#050b1f', 'important');
+    var claro = datos && datos.getAttribute('data-tema') === 'claro';
+    if (claro) raiz.classList.add('claro');
+    document.body.style.setProperty('background', claro ? '#ffffff' : '#050b1f', 'important');
     for (var e = c.parentElement; e && e !== document.body; e = e.parentElement) {
       if (/(^|\s)(c-section|c-row|c-column|c-wrapper|inner|bg-section|fullSection|c-custom-code)(\s|$)|hl_page-creator--/.test(e.className || '')) { e.style.setProperty('padding', '0', 'important'); e.style.setProperty('background', 'transparent', 'important'); }
     }

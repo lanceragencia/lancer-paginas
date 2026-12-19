@@ -5,7 +5,8 @@ Páginas de recursos de la marca de Cristhian Nuñez, publicadas con GitHub Page
 | Recurso | Palabra | Link público |
 |---|---|---|
 | Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos-page?r=costo` |
-| Matriz de ángulos | ÁNGULOS | `lanceragency.co/recursos-page?r=angulos` |
+| Matriz de ángulos para anuncios (fondo blanco) | ÁNGULOS | `lanceragency.co/recursos-page?r=angulos` |
+| Matriz de ángulos para reels | REELS | `lanceragency.co/recursos-page?r=reels` |
 
 Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. No se toca GHL.
 
@@ -20,7 +21,7 @@ Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Có
 <script>(function(){var s=document.createElement('script');s.src='https://lanceragencia.github.io/lancer-paginas/recursos/cargar.js?v='+Date.now();document.getElementById('lancer-recursos').insertAdjacentElement('afterend',s);})();</script>
 ```
 
-El botón final lleva a `lanceragency.co/#agenda` (Radiografía de Ventas) con las UTM del link, o `utm_campaign=landing-<recurso>` si no trae.
+El botón final lleva por defecto a `lanceragency.co/#agenda` (Radiografía de Ventas) con las UTM del link, o `utm_campaign=landing-<recurso>` si no trae. Un recurso puede cambiar la oferta con `data-oferta-url`, `data-oferta-boton`, `data-oferta-nota`, `data-oferta-etiqueta` y `data-oferta-titulo`, y usar fondo blanco con `data-tema="claro"`.
 
 Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`. La matriz de ángulos suma `CopiarMatriz` y guarda lo que la persona escribe en su navegador (localStorage), para que no lo pierda si vuelve.
 
