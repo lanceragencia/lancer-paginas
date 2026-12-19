@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radiografía de Ventas | Cristhian Nuñez</title>
-<meta name="description" content="Sistema de Adquisición de Clientes de Cristhian Nuñez Estratega Digital · Lancer Agencia. Agenda tu Radiografía de Ventas gratuita.">
+<meta name="description" content="Sistema de Adquisición de Clientes de Cristhian Nuñez Estratega Digital · Lancer Agencia. Agenda tu Radiografía de Ventas sin costo.">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"></noscript>
 <style>
@@ -137,6 +137,11 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 /* llamada */
 .call{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .call .step{padding:26px}
+.call{grid-template-columns:repeat(4,1fr)}
+.call.etapas{grid-template-columns:repeat(3,1fr)}
+.pain li:last-child:nth-child(odd){grid-column:1/-1}
+.step.tu-parte{border-style:dashed;background:rgba(255,255,255,.03)}
+.fit-note{text-align:center;margin:22px auto 0;max-width:640px}
 
 /* fit */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -259,6 +264,8 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 
 @media (max-width:900px){
   .steps{grid-template-columns:repeat(2,1fr)}
+  .call{grid-template-columns:repeat(2,1fr)}
+  .call.etapas{grid-template-columns:1fr}
   .videos{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:720px){
@@ -275,7 +282,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
   .card .tag{font-size:.56rem;padding:3px 7px}
   .card h3{font-size:.92rem}
   .card p{font-size:.78rem}
-  .pain,.call,.fit{grid-template-columns:1fr}
+  .pain,.call,.call.etapas,.fit{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .videos{gap:12px}
   .podcast{grid-template-columns:1fr;gap:18px;padding:12px;max-width:440px;margin-inline:auto}
@@ -300,9 +307,9 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 <canvas id="sparks" aria-hidden="true"></canvas>
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Sistema de Adquisición de Clientes</span>
-    <h1>Vende todo el año <span class="grad">sin quemar presupuesto en curiosos.</span></h1>
-    <p class="lead">Investigamos quién compra tu programa, la captamos con anuncios y la guiamos hasta tu pasarela de pago. Sin depender de una estrategia aislada.</p>
+    <span class="eyebrow">Radiografía de Ventas · Sin costo hasta el 31 de diciembre</span>
+    <h1>Antes de meterle más plata a tus anuncios, <span class="grad">descubre dónde se te está quemando.</span></h1>
+    <p class="lead">Descubre con los números de tu negocio dónde se te va la plata entre el anuncio y la venta.</p>
     <a class="btn" id="hero-cta" href="#agenda">Agenda tu Radiografía de Ventas
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
@@ -312,7 +319,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 <section id="resultados">
   <div class="wrap">
     <div class="head center">
-      <h2>Expertos que ya cruzaron la línea</h2>
+      <h2>Expertos que ya rompieron la barrera de los $100k</h2>
     </div>
     <div class="fan" id="fan">
       <article class="card" style="--o:-1;--y:16px;z-index:1" tabindex="0">
@@ -362,15 +369,16 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     <div class="head center"><h2>¿Te suena familiar?</h2></div>
     <div class="pain">
       <ul>
-        <li class="glass"><span class="x">✕</span><span>Tienes muchos leads, pero pocos te compran.</span></li>
-        <li class="glass"><span class="x">✕</span><span>Cada lanzamiento te sale más caro que el anterior.</span></li>
-        <li class="glass"><span class="x">✕</span><span>Entre lanzamientos no vendes nada; vives de picos.</span></li>
-        <li class="glass"><span class="x">✕</span><span>Se registran a tu reunión, pero muchos no aparecen.</span></li>
-        <li class="glass"><span class="x">✕</span><span>Tu WhatsApp o tu CRM es un caos y se te pierden las personas que sí quieren comprar.</span></li>
-        <li class="glass"><span class="x">✕</span><span>Todo pasa por ti: mensajes, seguimiento y decisiones.</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Me llegan muchos leads, pero el porcentaje de compra es bajo.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Está bajando el ROAS.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Siento que no estamos invirtiendo bien el presupuesto.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“No encuentro un ángulo ganador.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Siento que el equipo no tiene la experiencia que quisiera.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Estoy agotado; todo pasa por mí.”</span></li>
+        <li class="glass"><span class="x">✕</span><span>“Me da miedo meterle más plata a anuncios y quemarla otra vez.”</span></li>
       </ul>
     </div>
-    <p class="verdict">Tu programa funciona. <span class="grad">Lo que falla es el camino entre el anuncio y el pago.</span></p>
+    <p class="verdict">Tus anuncios no fallan por el anuncio. <span class="grad">Fallan porque no hay un sistema detrás.</span></p>
   </div>
 </section>
 
@@ -379,16 +387,20 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
   <div class="wrap">
     <div class="head center">
       <span class="eyebrow">El método</span>
-      <h2>Cómo funciona el Circuito de Ventas</h2>
-      <p class="lead">No somos una agencia de anuncios. Trabajamos el camino completo, del anuncio al pago, y lo medimos fase por fase.</p>
+      <h2>Las agencias le enseñan a Meta a traer leads. <span class="grad">El Circuito le enseña a traer compradores.</span></h2>
+      <p class="lead">Entendemos a quién le vendes, atraemos solo a quien compra y lo convertimos; cada vuelta del circuito sale mejor que la anterior.</p>
+      <p class="lead">Primero entendemos quién te compra. Después testeamos anuncios distintos hasta encontrar el que trae compradores. Y antes de que lleguen a tu oferta, filtramos a los curiosos.</p>
     </div>
     <div class="steps">
-      <div class="step glass"><span class="n">01 · INVESTIGACIÓN DE AUDIENCIA</span><h3>Encontramos quién compra de verdad</h3><p>Con tus ventas pasadas, comentarios y mensajes definimos el avatar, la oferta y de 3 a 5 ángulos que conectan con compradores.</p><span class="metric">Métrica: Interacción con contenido</span></div>
-      <div class="step glass"><span class="n">02 · TRÁFICO CALIFICADO</span><h3>Anuncios que filtran al curioso</h3><p>Un laboratorio de anuncios diseñado para Andromeda, la IA de Meta, y cada lead entra clasificado a tu CRM.</p><span class="metric">Métrica: Costo por lead calificado</span></div>
-      <div class="step glass"><span class="n">03 · ACTIVACIÓN DE LEADS</span><h3>Leads que llegan a tu presentación listos para decidir</h3><p>Preventa, secuencias de WhatsApp y seteo con IA. Quien ya está decidido recibe el link de pago por DM.</p><span class="metric">Métrica: Asistencia y ventas por DM</span></div>
-      <div class="step glass"><span class="n">04 · CICLO DE OPTIMIZACIÓN</span><h3>Cada venta alimenta la siguiente</h3><p>Los datos vuelven a los anuncios, quien no compró recibe seguimiento y cada resultado se vuelve un caso de éxito.</p><span class="metric">Métrica: Costo por cliente y ROAS</span></div>
+      <div class="step glass"><span class="n">01 · ENTENDER</span><h3>Investigación y estrategia</h3><p>Saber quién te compra y por qué. Estudiamos a quienes ya te compran, a tu competencia y a tu avatar; de ahí salen los ángulos.</p><span class="metric">Métrica: Ángulos que ganan en el laboratorio</span></div>
+      <div class="step glass"><span class="n">02 · ATRAER</span><h3>Laboratorio de anuncios</h3><p>Encontrar los anuncios que traen compradores. Probamos anuncios distintos a propósito y escalamos solo el ganador.</p><span class="metric">Métrica: Retención del gancho y tasa de clic</span></div>
+      <div class="step glass"><span class="n">03 · ATRAER</span><h3>Filtro de leads</h3><p>Que solo pase quien puede y quiere comprar. Fricción a propósito para que a tu CRM lleguen leads calificados.</p><span class="metric">Métrica: Costo por lead calificado</span></div>
+      <div class="step glass"><span class="n">04 · CONVERTIR</span><h3>Activación de leads</h3><p>Que lleguen listos para decidir. Secuencias de calentamiento por WhatsApp, correo y audio.</p><span class="metric">Métrica: Asistencia a la clase o la llamada</span></div>
+      <div class="step glass tu-parte"><span class="n">TU PARTE</span><h3>La oferta</h3><p>La haces tú con las estructuras de Lancer; nosotros la medimos.</p><span class="metric">Métrica: Tasa de cierre</span></div>
+      <div class="step glass"><span class="n">05 · CONVERTIR</span><h3>Seguimiento</h3><p>Recuperar a quien vio la oferta y no compró, con mensajes y anuncios.</p><span class="metric">Métrica: Ventas recuperadas</span></div>
+      <div class="step glass"><span class="n">06 · VUELVE A ENTENDER</span><h3>Ajustes y señales</h3><p>Saber qué parte del sistema fue más rentable y repetirla en la siguiente vuelta.</p><span class="metric">Métrica: CAC y ROAS por ángulo y fuente</span></div>
     </div>
-    <p class="verdict small">Todo conectado con automatizaciones de IA que hablan con tu tono, <span class="grad">para que dejes de ser el cuello de botella.</span></p>
+    <p class="verdict small">La IA trabaja en todas las etapas, pero en cada punto de control entra una persona con criterio <span class="grad">a decidir, ajustar y poner su sello humano antes de publicar.</span></p>
   </div>
 </section>
 
@@ -405,7 +417,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       <div class="rs-kpi rs-glass rs-main"><b class="rs-count" data-to="5362333" data-money="1">$5.362.333</b><span>Facturación total</span></div>
       <div class="rs-kpi rs-glass"><b class="rs-count" data-to="734161" data-money="1">$734.161</b><span>Inversión en pauta</span></div>
       <div class="rs-kpi rs-glass"><b><span class="rs-count" data-to="7">7</span>x</b><span>ROAS promedio</span></div>
-      <div class="rs-kpi rs-glass"><b class="rs-count" data-to="50">50</b><span>Lanzamientos</span></div>
+      <div class="rs-kpi rs-glass"><b><span class="rs-count" data-to="70">70</span>+</b><span>Lanzamientos</span></div>
     </div>
 
     <div class="rs-table rs-glass" id="rs-table">
@@ -458,25 +470,25 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     </div>
 
     <div class="rs-foot">
-      <button class="rs-toggle" type="button" aria-controls="rs-table" aria-expanded="false">Ver los 43 lanzamientos</button>
-      <p class="rs-note">Cifras en USD. ROAS = facturación ÷ inversión en pauta.</p>
+      <button class="rs-toggle" type="button" aria-controls="rs-table" aria-expanded="false">Ver más lanzamientos</button>
+      <p class="rs-note">La tabla muestra 43 de nuestros más de 70 lanzamientos. Cifras en USD. ROAS = facturación ÷ inversión en pauta.</p>
     </div>
   </div>
 </section>
 
-<!-- CASO DE ESTUDIO · David Vas -->
+<!-- CASO DE ESTUDIO · David Vaz -->
 <section class="rs cs" id="caso-david" aria-labelledby="cs-title">
   <div class="rs-wrap">
     <div class="rs-head">
       <span class="rs-eyebrow">Caso de estudio</span>
       <h2 id="cs-title">De su primer lanzamiento a <span class="rs-grad">$644.000 en uno solo</span></h2>
-      <p class="rs-lead">Así hicimos crecer la Academia Trader Expert de David Vas: 7 lanzamientos en 4 años, con más inversión en pauta cada vez y sin perder rentabilidad.</p>
+      <p class="rs-lead">Así hicimos crecer la Academia Trader Expert de David Vaz: 7 lanzamientos, con más inversión en pauta cada vez y sin perder rentabilidad.</p>
     </div>
 
     <div class="cs-hero">
       <figure class="cs-photo">
-        <img src="https://files.leadconnectorhq.com/file/6af7a58b97818be4d4c64fee/david-vas.jpg" alt="David Vas, fundador de Academia Trader Expert" loading="lazy" decoding="async" onerror="this.style.display='none'" width="720" height="900">
-        <figcaption class="cs-who"><span class="cs-tag">Trading e inversiones</span><h3>David Vas</h3><p>Fundador de Academia Trader Expert</p></figcaption>
+        <img src="https://files.leadconnectorhq.com/file/6af7a58b97818be4d4c64fee/david-vas.jpg" alt="David Vaz, fundador de Academia Trader Expert" loading="lazy" decoding="async" onerror="this.style.display='none'" width="720" height="900">
+        <figcaption class="cs-who"><span class="cs-tag">Trading e inversiones</span><h3>David Vaz</h3><p>Fundador de Academia Trader Expert</p></figcaption>
       </figure>
       <div class="cs-kpis">
         <div class="rs-kpi rs-glass rs-main"><b class="rs-count" data-to="1965720" data-money="1">$1.965.720</b><span>Facturación total</span></div>
@@ -521,6 +533,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     </div>
 
     <p class="cs-close">Multiplicamos la inversión 38 veces y el negocio siguió siendo rentable. Eso no lo logra un anuncio afortunado; <span class="rs-grad">lo logra un sistema.</span></p>
+    <p class="rs-lead" style="text-align:center;margin:14px auto 0;max-width:640px">Es el mismo sistema: entender al comprador, encontrar el anuncio ganador y filtrar a los curiosos antes de tu oferta.</p>
     <p class="rs-note" style="text-align:center;margin-top:16px">Cifras en USD. ROAS = facturación ÷ inversión en pauta.</p>
   </div>
 </section>
@@ -562,9 +575,25 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       <h2>Tu Radiografía de Ventas, paso a paso</h2>
     </div>
     <div class="call">
-      <div class="step glass"><span class="n">PASO 1</span><h3>Diagnóstico</h3><p>Revisamos tus anuncios, tu landing, tu WhatsApp y tus clases para encontrar el cuello de botella que más frena tus ventas.</p></div>
-      <div class="step glass"><span class="n">PASO 2</span><h3>Plan</h3><p>Te mostramos los ajustes de mayor impacto y por dónde conviene empezar.</p></div>
-      <div class="step glass"><span class="n">PASO 3</span><h3>Decisión</h3><p>Si encajamos, te explicamos cómo trabajar juntos. Si no, te llevas claridad sin costo.</p></div>
+      <div class="step glass"><span class="n">PASO 1</span><h3>Diagnóstico</h3><p>Revisamos tus números, tus anuncios, tu landing, tu WhatsApp y tu cierre para encontrar el cuello de botella que más frena tus ventas.</p></div>
+      <div class="step glass"><span class="n">PASO 2</span><h3>Tu etapa</h3><p>Te decimos en qué etapa estás (Validar, Optimizar o Escalar) y qué te falta para pasar a la siguiente.</p></div>
+      <div class="step glass"><span class="n">PASO 3</span><h3>Plan</h3><p>Te llevas los 3 ajustes de mayor impacto y por dónde conviene empezar.</p></div>
+      <div class="step glass"><span class="n">PASO 4</span><h3>Decisión</h3><p>Si encajamos, te explicamos cómo trabajar juntos. Si no, te llevas claridad sin costo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section id="etapas">
+  <div class="wrap">
+    <div class="head center">
+      <span class="eyebrow">Tu etapa</span>
+      <h2>¿En qué etapa estás?</h2>
+    </div>
+    <div class="call etapas">
+      <div class="step glass"><span class="n">ETAPA 1</span><h3>Validar</h3><p>Todavía no sabes qué ángulos pegan o no tienes 10 ventas en los últimos 6 meses y 3 testimonios.</p></div>
+      <div class="step glass"><span class="n">ETAPA 2</span><h3>Optimizar</h3><p>Tu oferta ya está validada, pero te falta el sistema o tu equipo no rinde.</p></div>
+      <div class="step glass"><span class="n">ETAPA 3</span><h3>Escalar</h3><p>Tienes todo validado, con equipo y estrategia, y necesitas invertir más.</p></div>
     </div>
   </div>
 </section>
@@ -577,10 +606,11 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       <div class="glass yes">
         <h3>Sí, si…</h3>
         <ul>
-          <li><span class="ok">✓</span>Vendes tu conocimiento como coach, consultor, mentor, terapeuta o formador, pero aún no rompes la barrera de los $100k por lanzamiento.</li>
+          <li><span class="ok">✓</span>Vendes online tu conocimiento o un servicio de alto valor: formación, mentoría, trading, inversiones, bienes raíces o negocios.</li>
+          <li><span class="ok">✓</span>En tu mejor mes o lanzamiento facturas entre USD 10.000 y 50.000 y quieres llegar a USD 100.000.</li>
           <li><span class="ok">✓</span>Tu oferta es clara (un público, un resultado, un plazo) y tienes testimonios.</li>
           <li><span class="ok">✓</span>Ya tienes un cierre que funciona: presentación, carrito, DM o closer.</li>
-          <li><span class="ok">✓</span>Estás dispuesto a invertir en pauta.</li>
+          <li><span class="ok">✓</span>Ya pautas en Meta o estás listo para pautar.</li>
         </ul>
       </div>
       <div class="glass no">
@@ -588,10 +618,12 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
         <ul>
           <li><span class="ok">✕</span>Todavía no has vendido tu programa.</li>
           <li><span class="ok">✕</span>Solo buscas más leads baratos.</li>
-          <li><span class="ok">✕</span>Esperas que alguien más cierre las ventas por ti.</li>
+          <li><span class="ok">✕</span>Crees que las ventas son solo responsabilidad de la agencia.</li>
+          <li><span class="ok">✕</span>Pones toda tu esperanza en un lanzamiento con el presupuesto apretado.</li>
         </ul>
       </div>
     </div>
+    <p class="lead fit-note">¿Facturas menos de USD 10.000? La Radiografía también te sirve: te dice cómo validar tu oferta antes de invertir más.</p>
   </div>
 </section>
 
@@ -600,8 +632,8 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
   <div class="wrap">
     <div class="head center">
       <span class="eyebrow">Agenda</span>
-      <h2>Que tu próximo lanzamiento <span class="grad">no empiece de cero</span></h2>
-      <p class="lead">Elige el horario que mejor te funcione. Recolecta los números de tus últimas campañas para aprovechar cada minuto y asesorarte con datos reales.</p>
+      <h2>Que tu próxima campaña <span class="grad">no empiece de cero</span></h2>
+      <p class="lead">Elige el horario que mejor te funcione. Recolecta los números de tus últimas campañas para aprovechar cada minuto y asesorarte con datos reales. Sin costo hasta el 31 de diciembre.</p>
     </div>
     <div class="box glass">
       <iframe data-src="https://link.centralize.es/widget/booking/54g8fsWsTNRursQhAgpp" allow="payment" style="width: 100%;border:none;overflow: hidden;" scrolling="no" id="54g8fsWsTNRursQhAgpp_1792988731736" title="Calendario de agendamiento"></iframe>
@@ -632,12 +664,15 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
   <div class="wrap">
     <div class="head center"><h2>Preguntas frecuentes</h2></div>
     <div class="faq">
-      <details class="glass"><summary>¿La Radiografía de Ventas tiene costo?</summary><p>No, es completamente gratuita, pero tengo pocos espacios y solo estará disponible este mes.</p></details>
+      <details class="glass"><summary>¿La Radiografía de Ventas tiene costo?</summary><p>No. Es sin costo hasta el 31 de diciembre de 2026.</p></details>
       <details class="glass"><summary>Ya contraté agencias y solo me trajeron leads basura. ¿Qué cambia aquí?</summary><p>No medimos clics. Medimos el costo por lead calificado y por cliente, y antes de pautar investigamos quién compra de verdad.</p></details>
+      <details class="glass"><summary>Ya contraté agencias y no me entregaron lo que prometieron.</summary><p>Trabajamos con un tablero de unas 180 tareas de entrega a la vista, que al final tienen que estar en verde. Garantizamos el sistema entregado, no la facturación.</p></details>
       <details class="glass"><summary>¿Voy a terminar haciendo todo yo otra vez?</summary><p>No. Las automatizaciones con IA se encargan de la mayor parte técnica del proceso y mueven a cada lead de fase en fase sin que nadie lo haga a mano.</p></details>
       <details class="glass"><summary>¿La IA va a sonar robótica?</summary><p>No. Las secuencias y el seteo se construyen con tu tono y se revisan y adaptan antes de salir.</p></details>
-      <details class="glass"><summary>Mi nicho es distinto. ¿Funciona igual?</summary><p>Sí. Los ángulos de los anuncios salen de tus propios compradores, no de fórmulas genéricas.</p></details>
-      <details class="glass"><summary>¿Mejor lo hago después de mi próximo lanzamiento?</summary><p>Tu próximo lanzamiento es justo donde se genera la prueba y la caja. Esperar es repetir el mismo costo.</p></details>
+      <details class="glass"><summary>No sé si tengo presupuesto para esto.</summary><p>Por eso se empieza por la Radiografía: te muestra con tus números dónde pierdes dinero antes de invertir en el sistema completo.</p></details>
+      <details class="glass"><summary>¿Y si no funciona?</summary><p>Se empieza por un solo cuello de botella, el que la Radiografía encuentra con tus números, antes de invertir más.</p></details>
+      <details class="glass"><summary>Mi nicho es distinto. ¿Funciona igual?</summary><p>Vender por internet no es un debate, es el estándar. Lo que cambia es cómo se adapta el sistema a tu cliente: los anuncios se arman con los ángulos de tus compradores, no con una fórmula.</p></details>
+      <details class="glass"><summary>¿Mejor lo hago después de mi próximo lanzamiento?</summary><p>Si esperas, ese lanzamiento sale igual que el anterior. Si arrancamos antes, ese mismo lanzamiento te da los números para saber qué funciona.</p></details>
     </div>
   </div>
 </section>
@@ -646,7 +681,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
   <div class="wrap">Cristhian Nuñez Estratega Digital · Lancer Agencia · © 2026</div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" href="#agenda">Agenda tu Radiografía gratuita</a></div>
+<div class="sticky" id="sticky"><a class="btn" href="#agenda">Agenda tu Radiografía sin costo</a></div>
 <script>
 /* Barra fija: aparece cuando el botón principal sale de vista por arriba; se oculta al llegar al calendario */
 (function(){
