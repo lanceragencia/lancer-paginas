@@ -1,6 +1,6 @@
 /*
-  Recursos · Cristhian Nuñez · Lancer Agencia
-  Una sola página de GHL (lanceragency.co/recursos-page) muestra cualquier recurso según el link:
+  Recursos \u00b7 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia
+  Una sola p\u00e1gina de GHL (lanceragency.co/recursos-page) muestra cualquier recurso seg\u00fan el link:
     ?r=costo
   Sin ?r muestra la lista. Para agregar uno nuevo: crear recursos/<nombre>.html y sumarlo a RECURSOS.
 */
@@ -8,10 +8,11 @@
   /* ======== CONFIG ======== */
   var CONFIG = {
     OFERTA_URL: 'https://lanceragency.co/#agenda',
-    OFERTA_BOTON: 'Agenda tu Radiografía de Ventas',
-    OFERTA_NOTA: 'Sin costo. Revisamos tu campaña contigo.',
+    OFERTA_BOTON: 'Agenda tu Radiograf\u00eda de Ventas',
+    OFERTA_NOTA: 'Sin costo. Revisamos tu campa\u00f1a contigo.',
     RECURSOS: {
-      costo: 'Las 3 señales que deberías estar midiendo y casi nadie mide'
+      costo: 'Las 3 se\u00f1ales que deber\u00edas estar midiendo y casi nadie mide',
+      angulos: 'Matriz de \u00e1ngulos: 9 anuncios que de verdad se diferencian'
     }
   };
   /* ======================== */
@@ -52,23 +53,23 @@
     ['inversion', 'leads', 'calificados'].forEach(function (n) { formatear(i(n)); i(n).addEventListener('input', function () { pxUnaVez('UsoRecurso', { parte: 'calculadora' }); calc(); }); });
     function calc() {
       var inv = num(i('inversion')), l = num(i('leads')), c = num(i('calificados'));
-      o('cpl').textContent = l ? usd(inv / l) : '—';
-      o('cplc').textContent = c ? usd(inv / c) : '—';
+      o('cpl').textContent = l ? usd(inv / l) : '\u2014';
+      o('cplc').textContent = c ? usd(inv / c) : '\u2014';
       var lec = o('lectura');
       if (l && c && c <= l) {
         var veces = (inv / c) / (inv / l), pct = Math.round(c / l * 100);
-        lec.textContent = 'Solo el ' + pct + ' % de tus leads hizo una acción. Cada lead que de verdad cuenta te cuesta ' + (Math.round(veces * 10) / 10).toLocaleString('es-CO') + ' veces lo que dice tu informe.';
+        lec.textContent = 'Solo el ' + pct + ' % de tus leads hizo una acci\u00f3n. Cada lead que de verdad cuenta te cuesta ' + (Math.round(veces * 10) / 10).toLocaleString('es-CO') + ' veces lo que dice tu informe.';
       } else if (c > l && l) {
-        lec.textContent = 'Los leads calificados no pueden ser más que los leads. Revisa los números.';
+        lec.textContent = 'Los leads calificados no pueden ser m\u00e1s que los leads. Revisa los n\u00fameros.';
       } else lec.textContent = '';
     }
     calc();
   }
 
   var FALTAN = {
-    1: 'Sin el costo por lead calificado no sabes si estás pagando por compradores o por curiosos, ni qué señal le estás mandando a Meta.',
+    1: 'Sin el costo por lead calificado no sabes si est\u00e1s pagando por compradores o por curiosos, ni qu\u00e9 se\u00f1al le est\u00e1s mandando a Meta.',
     2: 'Sin las ventas por anuncio, le puedes estar aumentando el presupuesto a un falso positivo.',
-    3: 'Sin cruzar las respuestas con las ventas, ajustas el filtro y los ángulos adivinando.'
+    3: 'Sin cruzar las respuestas con las ventas, ajustas el filtro y los \u00e1ngulos adivinando.'
   };
 
   function senales(w) {
@@ -91,40 +92,133 @@
       res.classList.remove('oculto');
       var si = claves.filter(function (k) { return estado[k] === 'si'; }).length;
       var total = tarjetas.length, respondidas = claves.length;
-      conteo.textContent = 'Mides ' + si + ' de ' + total + ' señales';
+      conteo.textContent = 'Mides ' + si + ' de ' + total + ' se\u00f1ales';
       var f = tarjetas.map(function (t) { return t.getAttribute('data-senal'); }).filter(function (k) { return estado[k] && estado[k] !== 'si'; });
       var html = f.map(function (k) { return '<li>' + esc(FALTAN[k]) + '</li>'; }).join('');
-      if (respondidas < total) html += '<li class="pend">Te falta marcar ' + (total - respondidas) + (total - respondidas === 1 ? ' señal.' : ' señales.') + '</li>';
-      else if (si === total) html = '<li class="ok">Mides las 3. Ahora la pregunta es qué decisiones estás tomando con esos datos.</li>';
+      if (respondidas < total) html += '<li class="pend">Te falta marcar ' + (total - respondidas) + (total - respondidas === 1 ? ' se\u00f1al.' : ' se\u00f1ales.') + '</li>';
+      else if (si === total) html = '<li class="ok">Mides las 3. Ahora la pregunta es qu\u00e9 decisiones est\u00e1s tomando con esos datos.</li>';
       faltan.innerHTML = html;
       if (respondidas === total) pxUnaVez('CompletoRecurso', { mide: si });
     }
   }
 
+
+  /* ---- matriz de angulos ---- */
+  var ANG = [['deseo', 'Deseo'], ['dolor', 'Dolor'], ['objecion', 'Objeci\u00f3n']];
+  var TIPOS = [['t1', 'El que est\u00e1 empezando'], ['t2', 'El que lo intent\u00f3'], ['t3', 'El que llega por otro motivo']];
+  var PH = {
+    't1-deseo': 'Quiero entender una reuni\u00f3n en ingl\u00e9s sin pedir que me traduzcan', 't1-dolor': 'Me hablan en ingl\u00e9s, digo que s\u00ed con la cabeza y no entend\u00ed nada', 't1-objecion': 'Ya estoy muy grande para aprender otro idioma',
+    't2-deseo': 'Quiero terminar un curso por primera vez', 't2-dolor': 'Llevo meses en la app y no s\u00e9 pedir un caf\u00e9', 't2-objecion': 'Ya pagu\u00e9 una academia y no me sirvi\u00f3',
+    't3-deseo': 'Quiero pasar la entrevista para el cargo nuevo', 't3-dolor': 'El ascenso se lo dieron al que hablaba ingl\u00e9s', 't3-objecion': 'Trabajo todo el d\u00eda, no tengo tiempo'
+  };
+  function matriz(w) {
+    var CLAVE = 'lcr-matriz-angulos', d = {};
+    try { d = JSON.parse(localStorage.getItem(CLAVE) || '{}') || {}; } catch (e) { d = {}; }
+    d.v = d.v || {}; d.p = d.p || [];
+    var o = function (n) { return w.querySelector('[data-out="' + n + '"]'); };
+    var cont = o('casillas');
+    cont.innerHTML = TIPOS.map(function (t) {
+      return '<div class="grupo" data-t="' + t[0] + '"><b class="g-tit" data-tn="' + t[0] + '">' + esc(t[1]) + '</b><div class="g-cas">' +
+        ANG.map(function (a) {
+          var k = t[0] + '-' + a[0];
+          return '<div class="casilla" data-k="' + k + '"><div class="c-cab"><span class="c-ang">' + esc(a[1]) + '</span>' +
+            '<button type="button" class="probar" data-p="' + k + '" aria-pressed="false">Probar</button></div>' +
+            '<textarea rows="2" maxlength="160" data-c="' + k + '" placeholder="Ej.: ' + esc(PH[k]) + '"></textarea></div>';
+        }).join('') + '</div></div>';
+    }).join('');
+    var ins = [].slice.call(w.querySelectorAll('[data-in]')), cas = [].slice.call(w.querySelectorAll('[data-c]')), bts = [].slice.call(w.querySelectorAll('[data-p]'));
+    ins.forEach(function (i) { i.value = d.v[i.getAttribute('data-in')] || ''; });
+    cas.forEach(function (c) { c.value = d.v[c.getAttribute('data-c')] || ''; });
+    function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch (e) {} }
+    function tipo(t) { var n = (d.v[t] || '').trim(); return n || TIPOS.filter(function (x) { return x[0] === t; })[0][1]; }
+    function angulo(k) { return ANG.filter(function (a) { return k.split('-')[1] === a[0]; })[0][1]; }
+    function cambio(el, attr) {
+      el.addEventListener('input', function () { d.v[el.getAttribute(attr)] = el.value; guardar(); pxUnaVez('UsoRecurso', { parte: 'llenar' }); pintar(); });
+    }
+    ins.forEach(function (i) { cambio(i, 'data-in'); });
+    cas.forEach(function (c) { cambio(c, 'data-c'); });
+    var aviso = '';
+    bts.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-p'), i = d.p.indexOf(k);
+        aviso = '';
+        if (i > -1) d.p.splice(i, 1);
+        else if (d.p.length >= 3) aviso = 'Ya escogiste 3. Quita una para escoger otra.';
+        else d.p.push(k);
+        guardar(); pxUnaVez('UsoRecurso', { parte: 'probar' }); pintar();
+      });
+    });
+    function texto() {
+      var l = ['MATRIZ DE \u00c1NGULOS'];
+      if ((d.v.oferta || '').trim()) l.push('Oferta: ' + d.v.oferta.trim());
+      TIPOS.forEach(function (t) {
+        l.push(''); l.push(tipo(t[0]).toUpperCase());
+        ANG.forEach(function (a) { var k = t[0] + '-' + a[0], v = (d.v[k] || '').trim(); l.push((d.p.indexOf(k) > -1 ? '[PROBAR] ' : '') + a[1] + ': ' + (v || '\u2014')); });
+      });
+      if (d.p.length) { l.push(''); l.push('PARA PROBAR'); d.p.forEach(function (k, n) { l.push((n + 1) + '. ' + tipo(k.split('-')[0]) + ' \u00b7 ' + angulo(k) + ': ' + ((d.v[k] || '').trim() || '\u2014')); }); }
+      return l.join('\n');
+    }
+    function pintar() {
+      w.querySelectorAll('[data-tn]').forEach(function (b) { b.textContent = tipo(b.getAttribute('data-tn')); });
+      bts.forEach(function (b) { var on = d.p.indexOf(b.getAttribute('data-p')) > -1; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.textContent = on ? '\u2713 Probar' : 'Probar'; b.closest('.casilla').classList.toggle('elegida', on); });
+      var llenas = cas.filter(function (c) { return c.value.trim(); }).length;
+      var res = o('resultado');
+      if (!llenas && !d.p.length) { res.classList.add('oculto'); return; }
+      res.classList.remove('oculto');
+      o('conteo').textContent = llenas + ' de 9 casillas \u00b7 ' + d.p.length + ' de 3 para probar';
+      var angs = d.p.map(function (k) { return k.split('-')[1]; }), tps = d.p.map(function (k) { return k.split('-')[0]; });
+      var unicos = function (a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).length; };
+      var lec = aviso;
+      if (!lec) {
+        if (d.p.length < 3) lec = 'Marca \u201cProbar\u201d en ' + (3 - d.p.length) + (3 - d.p.length === 1 ? ' casilla m\u00e1s' : ' casillas m\u00e1s') + ': un deseo, un dolor y una objeci\u00f3n.';
+        else if (unicos(angs) < 3) lec = 'Tus 3 repiten \u00e1ngulo. Para que cada prueba le d\u00e9 a Meta una se\u00f1al distinta, escoge un deseo, un dolor y una objeci\u00f3n.';
+        else if (unicos(tps) < 3) lec = 'Bien: tienes un deseo, un dolor y una objeci\u00f3n. Si puedes, rep\u00e1rtelos entre tipos de cliente distintos.';
+        else lec = 'Listo: 3 \u00e1ngulos distintos para 3 tipos de cliente. Copia tu matriz y empieza por estos.';
+      }
+      o('lectura').textContent = lec;
+      o('mimatriz').innerHTML = d.p.length ? '<ol>' + d.p.map(function (k) {
+        return '<li><small>' + esc(tipo(k.split('-')[0])) + ' \u00b7 ' + esc(angulo(k)) + '</small>' + esc((d.v[k] || '').trim() || 'Casilla sin llenar') + '</li>';
+      }).join('') + '</ol>' : '';
+      if (d.p.length === 3 && unicos(angs) === 3) pxUnaVez('CompletoRecurso', { llenas: llenas });
+    }
+    o('copiar').addEventListener('click', function () {
+      var t = texto(), ok = function () { o('copiado').textContent = 'Copiada. P\u00e9gala en tus notas o en tu documento de anuncios.'; };
+      px('CopiarMatriz');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, function () { manual(t); });
+      else manual(t);
+    });
+    function manual(t) {
+      var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); o('copiado').textContent = 'Copiada. P\u00e9gala en tus notas o en tu documento de anuncios.'; } catch (e) { o('copiado').textContent = 'No se pudo copiar. Selecci\u00f3nala y c\u00f3piala a mano.'; }
+      document.body.removeChild(a);
+    }
+    pintar();
+  }
+
   function masRecursos() {
     var otros = Object.keys(CONFIG.RECURSOS).filter(function (k) { return k !== recurso; });
     if (!otros.length) return '';
-    return '<section class="sec"><div class="cont"><h2 class="titulo2">Ver más recursos</h2><div class="pila indice">' +
-      otros.map(function (k) { return '<a class="tarjeta" data-lc="otro" data-r="' + k + '" href="' + location.pathname + '?r=' + k + '"><b>' + esc(CONFIG.RECURSOS[k]) + '</b> <span class="flecha">→</span></a>'; }).join('') +
+    return '<section class="sec"><div class="cont"><h2 class="titulo2">Ver m\u00e1s recursos</h2><div class="pila indice">' +
+      otros.map(function (k) { return '<a class="tarjeta" data-lc="otro" data-r="' + k + '" href="' + location.pathname + '?r=' + k + '"><b>' + esc(CONFIG.RECURSOS[k]) + '</b> <span class="flecha">\u2192</span></a>'; }).join('') +
       '</div></div></section>';
   }
 
   /* ---- armado ---- */
-  function bloqueFinal(frase, extra) {
+  function bloqueFinal(frase, extra, titulo) {
     return '<section class="sec oferta"><div class="cont">' +
-      '<span class="etiqueta">Radiografía de Ventas</span>' +
-      '<h2>¿Quieres ver estas señales en tu campaña?</h2><p class="frase">' + esc(frase) + '</p>' +
+      '<span class="etiqueta">Radiograf\u00eda de Ventas</span>' +
+      '<h2>' + esc(titulo || '\u00bfQuieres ver estas se\u00f1ales en tu campa\u00f1a?') + '</h2><p class="frase">' + esc(frase) + '</p>' +
       '<a class="btn" data-lc="cta" href="' + esc(conUtm(CONFIG.OFERTA_URL)) + '" target="_top">' + esc(CONFIG.OFERTA_BOTON) + '</a>' +
       '<p class="nota" style="margin-top:12px">' + esc(CONFIG.OFERTA_NOTA) + '</p></div></section>' + (extra || '') +
-      '<footer class="pie">© Cristhian Nuñez · Lancer Agencia</footer>';
+      '<footer class="pie">\u00a9 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia</footer>';
   }
 
   function indice() {
     var base = location.pathname;
-    return '<section class="hero"><div class="cont"><span class="etiqueta">Recursos · Cristhian Nuñez</span><h1>Recursos para vender a compradores, no a curiosos</h1></div></section>' +
+    return '<section class="hero"><div class="cont"><span class="etiqueta">Recursos \u00b7 Cristhian Nu\u00f1ez</span><h1>Recursos para vender a compradores, no a curiosos</h1></div></section>' +
       '<section class="sec"><div class="cont pila indice">' + Object.keys(CONFIG.RECURSOS).map(function (k) {
-        return '<a class="tarjeta" href="' + base + '?r=' + k + '"><b>' + esc(CONFIG.RECURSOS[k]) + '</b> <span class="flecha">→</span></a>';
-      }).join('') + '</div></section><footer class="pie">© Cristhian Nuñez · Lancer Agencia</footer>';
+        return '<a class="tarjeta" href="' + base + '?r=' + k + '"><b>' + esc(CONFIG.RECURSOS[k]) + '</b> <span class="flecha">\u2192</span></a>';
+      }).join('') + '</div></section><footer class="pie">\u00a9 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia</footer>';
   }
 
   function montar(c, css, html) {
@@ -132,11 +226,12 @@
     var st = document.createElement('style'); st.textContent = css;
     raiz.innerHTML = html;
     var datos = raiz.firstElementChild && raiz.firstElementChild.getAttribute('data-frase') ? raiz.firstElementChild : null;
-    if (datos) raiz.insertAdjacentHTML('beforeend', bloqueFinal(datos.getAttribute('data-frase'), masRecursos()));
+    if (datos) raiz.insertAdjacentHTML('beforeend', bloqueFinal(datos.getAttribute('data-frase'), masRecursos(), datos.getAttribute('data-oferta-titulo')));
     c.innerHTML = ''; c.appendChild(st); c.appendChild(raiz);
-    if (datos && datos.getAttribute('data-titulo')) document.title = datos.getAttribute('data-titulo') + ' · Cristhian Nuñez';
+    if (datos && datos.getAttribute('data-titulo')) document.title = datos.getAttribute('data-titulo') + ' \u00b7 Cristhian Nu\u00f1ez';
     [].forEach.call(raiz.querySelectorAll('[data-widget="cpl"]'), cpl);
     [].forEach.call(raiz.querySelectorAll('[data-widget="senales"]'), senales);
+    [].forEach.call(raiz.querySelectorAll('[data-widget="matriz"]'), matriz);
     [].forEach.call(raiz.querySelectorAll('[data-lc="otro"]'), function (a) { a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-r') }); }); });
     [].forEach.call(raiz.querySelectorAll('[data-lc="cta"]'), function (a) { a.addEventListener('click', function () { px('ClicOferta'); }); });
     if (recurso) px('VerRecurso');
