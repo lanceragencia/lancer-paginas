@@ -6,6 +6,7 @@
   /* ======== CONFIG ======== */
   var CONFIG = {
     PIXEL: '1854649142759946', /* p\u00edxel "Producci\u00f3n de contenido" (Crislancer ADS), solo para esta p\u00e1gina */
+    CLARITY: 'zvnljf2oib', /* proyecto "Lancer Agencia" en Microsoft Clarity (grabaciones y mapas de calor) */
     VALOR: 962500, MONEDA: 'COP', /* valor que se manda con el evento Contact */
     WHATSAPP: '573006209368',
     MENSAJE: 'Hola Cristhian, vengo de la p\u00e1gina de Producci\u00f3n de contenido y quiero agendar mi tarde de grabaci\u00f3n.',
@@ -41,6 +42,11 @@
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     }
     if (!window.__lpcPixel) { window.__lpcPixel = 1; window.fbq('init', CONFIG.PIXEL); window.fbq('trackSingle', CONFIG.PIXEL, 'PageView'); }
+  }
+  function clarity() {
+    if (window.clarity) return;
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CONFIG.CLARITY);
+    window.clarity('set', 'pagina', 'produccion');
   }
   function px(n, d) { try { if (window.fbq) window.fbq('trackSingleCustom', CONFIG.PIXEL, n, d || {}); } catch (e) {} }
   function contacto(donde) {
@@ -87,7 +93,7 @@
     [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a, i) {
       a.href = wa; a.target = '_blank'; a.rel = 'noopener';
       var donde = a.getAttribute('data-wa') || ('boton-' + (i + 1));
-      a.addEventListener('click', function () { contacto(donde); px('ClicWhatsApp', { pagina: 'produccion', boton: donde }); });
+      a.addEventListener('click', function () { try { window.clarity && window.clarity('event', 'ClicWhatsApp'); } catch (e) {} contacto(donde); px('ClicWhatsApp', { pagina: 'produccion', boton: donde }); });
     });
     videos(raiz); cuenta(raiz);
     document.title = 'Producci\u00f3n de contenido \u00b7 Lancer Agency';
@@ -103,7 +109,7 @@
   }
 
   function iniciar() {
-    pixel();
+    pixel(); clarity();
     if (!document.getElementById('lpc-fuentes')) {
       var l = document.createElement('link'); l.id = 'lpc-fuentes'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
