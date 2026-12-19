@@ -144,3 +144,6 @@
 #lcr.claro .oferta{background:radial-gradient(100% 90% at 50% 100%,rgba(47,107,255,.12) 0%,rgba(255,255,255,0) 70%)}
 #lcr.claro .tabla .no,#lcr.claro b.no{color:#d63a4c}
 #lcr.claro .btn{box-shadow:0 10px 24px rgba(47,107,255,.25)}
+#lcr .lista b.si{color:var(--cian)}
+#lcr .lista b.no{color:#ff8a96}
+#lcr.claro .lista b.no{color:#d63a4c}
