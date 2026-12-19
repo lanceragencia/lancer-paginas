@@ -1,0 +1,232 @@
+<style>
+#lpc{--v:#22E07A;--v2:#7CF5B0;--n:#070A08;--n2:#0E1410;--n3:#141C17;--t:#EAF5EE;--g:#9DB3A6;--b:rgba(34,224,122,.22);
+  background:var(--n);color:var(--t);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#lpc *{box-sizing:border-box;margin:0;padding:0}
+#lpc a{color:inherit;text-decoration:none}
+#lpc .w{max-width:1080px;margin:0 auto;padding:0 22px}
+#lpc h1,#lpc h2,#lpc h3,#lpc .sg{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1.08}
+#lpc .v{color:var(--v)}
+#lpc .pill{display:inline-block;padding:8px 16px 8px 18px;border-radius:999px;border:1.5px solid var(--v);background:rgba(34,224,122,.1);color:var(--v);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.16em}
+#lpc .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--v);color:#04120A;font-weight:800;font-size:17px;padding:18px 28px;border-radius:14px;box-shadow:0 10px 40px rgba(34,224,122,.35);transition:transform .15s,box-shadow .15s;text-align:center}
+#lpc .btn:hover{transform:translateY(-2px);box-shadow:0 14px 50px rgba(34,224,122,.5)}
+#lpc .btn svg{flex:none}
+#lpc section{padding:76px 0}
+#lpc .kicker{color:var(--v);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+#lpc h2{font-size:clamp(30px,5vw,46px);font-weight:700;margin-bottom:18px}
+#lpc .lead{color:var(--g);font-size:19px;max-width:640px}
+
+/* barra */
+#lpc .barra{position:sticky;top:0;z-index:50;background:#0B1A11;border-bottom:1px solid var(--b);padding:10px 16px;text-align:center;font-size:14px;font-weight:600}
+#lpc .barra b{color:var(--v);font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-left:6px;white-space:nowrap}
+
+/* hero */
+#lpc .hero{position:relative;padding:56px 0 70px;overflow:hidden}
+#lpc .hero:before{content:"";position:absolute;inset:-20% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,rgba(34,224,122,.22),transparent 62%);pointer-events:none}
+#lpc .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+#lpc .marca{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.14em;font-size:13px;color:var(--g);margin-bottom:26px}
+#lpc .hero h1{font-size:clamp(38px,6.2vw,66px);font-weight:700;margin:20px 0 20px}
+#lpc .hero p{color:var(--g);font-size:19px;margin-bottom:10px;max-width:560px}
+#lpc .hero .tarde{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:26px;color:var(--t);margin:6px 0 28px}
+#lpc .precio-linea{margin-top:16px;color:var(--g);font-size:15px}
+#lpc .precio-linea b{color:var(--t);font-size:18px;font-family:'Space Grotesk',sans-serif}
+#lpc .hero-foto{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;border:1px solid var(--b);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lpc .hero-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+#lpc .hero-foto .rec{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:8px;background:rgba(7,10,8,.7);backdrop-filter:blur(6px);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.12em}
+#lpc .hero-foto .rec i{width:9px;height:9px;border-radius:50%;background:var(--v);box-shadow:0 0 12px var(--v);animation:lpcp 1.4s infinite}
+@keyframes lpcp{50%{opacity:.25}}
+
+/* espejo */
+#lpc .espejo{background:var(--n2);border-top:1px solid var(--b);border-bottom:1px solid var(--b)}
+#lpc .espejo .w{max-width:820px;text-align:center}
+#lpc .fecha{display:inline-flex;flex-direction:column;align-items:center;border:1.5px solid var(--v);border-radius:16px;overflow:hidden;margin-bottom:26px;width:96px}
+#lpc .fecha span{background:var(--v);color:#04120A;font-weight:800;font-size:12px;letter-spacing:.16em;width:100%;padding:5px 0}
+#lpc .fecha b{font-family:'Space Grotesk',sans-serif;font-size:42px;line-height:1;padding:10px 0}
+#lpc .espejo p{color:var(--g);font-size:20px;margin:0 auto;max-width:640px}
+#lpc .espejo p strong{color:var(--t)}
+
+/* pasos */
+#lpc .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
+#lpc .paso{background:var(--n3);border:1px solid var(--b);border-radius:20px;padding:26px 22px}
+#lpc .paso .ic{width:48px;height:48px;border-radius:14px;background:rgba(34,224,122,.12);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--v)}
+#lpc .paso .n{font-family:'Space Grotesk',sans-serif;color:var(--v);font-weight:700;font-size:13px;letter-spacing:.14em}
+#lpc .paso h3{font-size:22px;margin:6px 0 8px}
+#lpc .paso p{color:var(--g);font-size:15.5px}
+
+/* videos */
+#lpc .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+#lpc .vid{background:var(--n3);border:1px solid var(--b);border-radius:20px;overflow:hidden}
+#lpc .vid .marco{position:relative;aspect-ratio:9/16;background:#000;cursor:pointer}
+#lpc .vid video,#lpc .vid .marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#lpc .vid .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:rgba(34,224,122,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(0,0,0,.5);transition:transform .15s}
+#lpc .vid .marco:hover .play{transform:translate(-50%,-50%) scale(1.08)}
+#lpc .vid .info{padding:14px 16px 16px}
+#lpc .vid .info b{display:block;font-size:15.5px;line-height:1.35}
+#lpc .vid .info span{color:var(--g);font-size:13px}
+
+/* bts */
+#lpc .bts{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px;margin-top:34px}
+#lpc .bts img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;border:1px solid var(--b)}
+#lpc .bts img:first-child{grid-row:span 2}
+#lpc .bts img:nth-child(4){grid-column:span 2}
+
+/* oferta */
+#lpc .oferta{max-width:720px;margin:36px auto 0;background:linear-gradient(180deg,#0F1D15,#0A120D);border:1.5px solid var(--v);border-radius:28px;padding:40px 36px;box-shadow:0 0 60px rgba(34,224,122,.15)}
+#lpc .oferta h3{font-size:26px;margin-bottom:18px}
+#lpc .lista{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+#lpc .lista li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+#lpc .lista li svg{flex:none;margin-top:3px;color:var(--v)}
+#lpc .bono{border:1.5px dashed rgba(34,224,122,.6);background:rgba(34,224,122,.07);border-radius:18px;padding:18px 20px;margin-bottom:26px}
+#lpc .bono .t{color:var(--v);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;margin-bottom:6px}
+#lpc .bono p{font-weight:600}
+#lpc .monto{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,8vw,64px);line-height:1}
+#lpc .monto small{font-size:18px;color:var(--g);font-weight:600;letter-spacing:.04em;margin-left:8px}
+#lpc .oferta .btn{width:100%;margin-top:24px}
+#lpc .nota{color:var(--g);font-size:14px;margin-top:12px;text-align:center}
+
+/* faq */
+#lpc .faq{max-width:780px;margin:30px auto 0;display:grid;gap:12px}
+#lpc details{background:var(--n3);border:1px solid var(--b);border-radius:16px;padding:0 22px}
+#lpc summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+#lpc summary::-webkit-details-marker{display:none}
+#lpc summary:after{content:"+";color:var(--v);font-size:24px;line-height:1;font-weight:400}
+#lpc details[open] summary:after{content:"–"}
+#lpc details p{color:var(--g);padding:0 0 20px}
+
+/* cierre */
+#lpc .cierre{text-align:center;background:radial-gradient(ellipse at 50% 120%,rgba(34,224,122,.25),transparent 60%)}
+#lpc .cierre h2{max-width:720px;margin:0 auto 14px}
+#lpc .cierre p{color:var(--g);font-size:19px;margin-bottom:30px}
+#lpc footer{padding:30px 0 110px;text-align:center;color:#5d7266;font-size:13px}
+
+/* fijo abajo (celular) */
+#lpc .fijo{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,8,.92);backdrop-filter:blur(8px);border-top:1px solid var(--b);display:none}
+#lpc .fijo .btn{width:100%;padding:15px 18px;font-size:16px}
+
+@media (max-width:900px){
+  #lpc .hero .w{grid-template-columns:1fr;gap:34px}
+  #lpc .hero-foto{aspect-ratio:4/3}
+  #lpc .pasos{grid-template-columns:1fr 1fr}
+  #lpc .videos{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  #lpc{font-size:16px}
+  #lpc section{padding:58px 0}
+  #lpc .hero{padding:34px 0 54px}
+  #lpc .hero .tarde{font-size:22px}
+  #lpc .pasos{grid-template-columns:1fr}
+  #lpc .videos{gap:12px}
+  #lpc .vid .info{padding:10px 12px 12px}
+  #lpc .vid .info b{font-size:14px}
+  #lpc .vid .play{width:52px;height:52px}
+  #lpc .bts{grid-template-columns:1fr 1fr;grid-template-rows:200px 160px 160px}
+  #lpc .bts img:first-child{grid-column:span 2;grid-row:auto}
+  #lpc .bts img:nth-child(4){grid-column:span 2}
+  #lpc .oferta{padding:30px 22px}
+  #lpc .btn{width:100%}
+  #lpc .fijo{display:block}
+}
+</style>
+
+<div class="barra" data-bono>🎁 Bono de regalo hasta el 31 de diciembre <b data-cuenta>--</b></div>
+
+<section class="hero">
+  <div class="w">
+    <div>
+      <div class="marca">LANCER AGENCY · CRISTHIAN NUÑEZ</div>
+      <span class="pill">PRODUCCIÓN DE CONTENIDO</span>
+      <h1>Empieza enero con un mes de contenido <span class="v">ya producido.</span></h1>
+      <p>Quieres publicar en 2027, pero no sabes qué decir, cómo grabar ni cómo editar. Nosotros lo hacemos.</p>
+      <div class="tarde">Tú solo grabas <span class="v">una tarde.</span></div>
+      <a class="btn" data-wa href="#">ICONO_WA Quiero agendar mi tarde de grabación</a>
+      <div class="precio-linea"><b>$962.500 COP</b> · pago único</div>
+    </div>
+    <div class="hero-foto"><img src="MEDIA/bts-0214.jpg" alt="Cristhian en una sesión de grabación" loading="eager"><div class="rec"><i></i>REC</div></div>
+  </div>
+</section>
+
+<section class="espejo">
+  <div class="w">
+    <div class="fecha"><span>ENERO</span><b>15</b></div>
+    <h2>Otro año más que dices que vas a empezar en enero.</h2>
+    <p>Llega el 15 de enero y no has empezado. No es falta de ganas: <strong>no sabes qué decir, cómo grabarlo ni cómo publicarlo constantemente.</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="w">
+    <div class="kicker">Lo que hacemos por ti</div>
+    <h2>De la idea al video editado, <span class="v">sin que pienses en nada.</span></h2>
+    <div class="pasos">
+      <div class="paso"><div class="ic">ICONO_LUPA</div><div class="n">01</div><h3>Investigamos</h3><p>Tu mercado, tu competencia y tus referentes.</p></div>
+      <div class="paso"><div class="ic">ICONO_GUION</div><div class="n">02</div><h3>Escribimos 15 guiones</h3><p>Para ti. Los apruebas antes de grabar.</p></div>
+      <div class="paso"><div class="ic">ICONO_CAM</div><div class="n">03</div><h3>Grabamos contigo</h3><p>Una sesión presencial de medio día, en el formato que mejor se adapte a tu forma de comunicar.</p></div>
+      <div class="paso"><div class="ic">ICONO_EDIT</div><div class="n">04</div><h3>Editamos 15 videos</h3><p>Con su portada. Los recibes 24 horas después de grabar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="w">
+    <div class="kicker">Así quedan los videos</div>
+    <h2>Videos que ya grabamos y editamos.</h2>
+    <p class="lead">Distintos formatos para distintas personalidades: a cámara, podcast, con tomas de apoyo, recorridos y animaciones.</p>
+    <div class="videos" data-videos></div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="w">
+    <div class="kicker">Detrás de cámaras</div>
+    <h2>Así se ve una tarde de grabación con Lancer.</h2>
+    <div class="bts">
+      <img src="MEDIA/bts-richie.jpg" alt="Grabación en estudio con cámara y luz" loading="lazy">
+      <img src="MEDIA/bts-motos.jpg" alt="Set de grabación nocturno" loading="lazy">
+      <img src="MEDIA/bts-0225.jpg" alt="Set con luz y cámara" loading="lazy">
+      <img src="MEDIA/bts-0214.jpg" alt="Cristhian revisando la grabación" loading="lazy" style="object-position:50% 35%">
+    </div>
+  </div>
+</section>
+
+<section id="oferta">
+  <div class="w">
+    <div style="text-align:center"><div class="kicker">Producción de contenido</div><h2>Todo lo que incluye</h2></div>
+    <div class="oferta">
+      <ul class="lista">
+        <li>ICONO_CHECK Investigación de tu mercado, tu competencia y tus referentes</li>
+        <li>ICONO_CHECK 15 guiones escritos para ti</li>
+        <li>ICONO_CHECK Sesión de grabación presencial de medio día</li>
+        <li>ICONO_CHECK Edición de 15 videos con portada, en 24 horas</li>
+      </ul>
+      <div class="bono" data-bono>
+        <div class="t">🎁 BONO DE REGALO · HASTA EL 31 DE DICIEMBRE</div>
+        <p>Publicamos tus 15 videos durante el mes de enero, con portada y descripción.</p>
+      </div>
+      <div class="monto">$962.500<small>COP · pago único</small></div>
+      <a class="btn" data-wa href="#">ICONO_WA Quiero agendar mi tarde de grabación</a>
+      <div class="nota">Te respondo por WhatsApp y agendamos la fecha.</div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="w">
+    <div style="text-align:center"><div class="kicker">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
+    <div class="faq">
+      <details><summary>¿Y si no sé hablar a cámara?</summary><p>Usamos el formato que se adapte a tu forma de comunicar: con teleprompter, natural, improvisado, tipo entrevista o dictando tus ideas.</p></details>
+      <details><summary>¿Dónde se graba?</summary><p>Te proponemos una locación, o grabamos en un lugar donde tú te sientas cómodo.</p></details>
+      <details><summary>¿Cuándo recibo los videos?</summary><p>24 horas después de la grabación.</p></details>
+      <details><summary>¿Cómo pago?</summary><p>Con tarjeta débito o crédito por link de pago, o por transferencia.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="w">
+    <h2>Que este enero <span class="v">sí empiece distinto.</span></h2>
+    <p>Escríbeme y agendamos tu tarde de grabación.</p>
+    <a class="btn" data-wa href="#">ICONO_WA Quiero agendar mi tarde de grabación</a>
+  </div>
+</section>
+
+<footer>Lancer Agency · Cristhian Nuñez</footer>
+<div class="fijo"><a class="btn" data-wa href="#">ICONO_WA Agendar mi tarde de grabación</a></div>

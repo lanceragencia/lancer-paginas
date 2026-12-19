@@ -22,3 +22,18 @@ El botón final lleva a `lanceragency.co/#agenda` (Radiografía de Ventas) con l
 Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`.
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/recursos/?r=costo
+
+## Producción de contenido (página de venta)
+
+Archivos en `produccion/`: `pagina.html` (texto y estilos), `cargar.js` (WhatsApp, fecha del bono y videos en `CONFIG`) y `media/` (videos comprimidos y fotos).
+
+En GHL, un embudo con una página y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
+
+```html
+<div id="lancer-produccion"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/produccion/cargar.js?v='+Date.now();document.getElementById('lancer-produccion').insertAdjacentElement('afterend',s);})();</script>
+```
+
+El bono se oculta solo el 31 dic 2026 a las 11:59 p. m. (Bogotá). Eventos del píxel: `VerPaginaProduccion`, `VerVideoEjemplo`, `ClicWhatsApp`.
+
+Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
