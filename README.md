@@ -4,9 +4,9 @@ Páginas de recursos de la marca de Cristhian Nuñez, publicadas con GitHub Page
 
 | Recurso | Palabra | Link público |
 |---|---|---|
-| Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos-page?r=costo` |
-| Matriz de ángulos para anuncios (fondo blanco) | ÁNGULOS | `lanceragency.co/recursos-page?r=angulos` |
-| Matriz de ángulos para reels | REELS | `lanceragency.co/recursos-page?r=reels` |
+| Las 3 señales que deberías estar midiendo y casi nadie mide | COSTO | `lanceragency.co/recursos?r=costo` |
+| Matriz de ángulos para anuncios (fondo blanco) | ÁNGULOS | `lanceragency.co/recursos?r=angulos` |
+| Matriz de ángulos para reels | REELS | `lanceragency.co/recursos?r=reels` |
 
 Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/cargar.js`. No se toca GHL.
 
@@ -14,7 +14,7 @@ Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/car
 
 Cuenta de GHL de Lancer (subcuenta Lancer Agency): https://app.centralize.es/v2/location/BsqTB0plEHqP24PswYGN/launchpad. Claude la trabaja desde su propio navegador (el de la app de Claude), no desde el Chrome del computador.
 
-Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
+Página `lanceragency.co/recursos`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
 
 ```html
 <div id="lancer-recursos"></div>
