@@ -42,4 +42,13 @@ Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
 
 ## Página de agendamiento: Radiografía de Ventas
 
-`radiografia/index.html` es la página de lanceragency.co (embudo de GHL). Es un documento HTML completo que se pega en el elemento de código personalizado del embudo que ya existe, en lugar del código anterior. Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).
+Archivos en `radiografia/`: `pagina.html` (todo el texto, estilos y scripts de la página) y `cargar.js` (la trae con fetch, la mete en el contenedor y corre sus scripts). Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).
+
+En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027), paso **Landing**, publicado en `lanceragency.co` y `lanceragency.co/sistema-de-clientes-org`. Un solo elemento **Código personalizado**:
+
+```html
+<div id="lancer-radiografia"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/radiografia/cargar.js?v='+Date.now();document.getElementById('lancer-radiografia').insertAdjacentElement('afterend',s);})();</script>
+```
+
+Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
