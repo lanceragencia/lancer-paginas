@@ -36,6 +36,8 @@ En GHL: embudo **Producción de contenido**, publicado en `lanceragency.co/produ
 <script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/produccion/cargar.js?v='+Date.now();document.getElementById('lancer-produccion').insertAdjacentElement('afterend',s);})();</script>
 ```
 
+Microsoft Clarity: proyecto **Lancer Agencia** (`zvnljf2oib`), lo instala `cargar.js` con la etiqueta `pagina=produccion` y el evento `ClicWhatsApp`.
+
 El bono se oculta solo el 31 dic 2026 a las 11:59 p. m. (Bogotá). Píxel propio: **Producción de contenido** (`1854649142759946`, cuenta Crislancer ADS). Lo instala `cargar.js` (no va en GHL) y manda todo con `trackSingle`, así que no se mezcla con otro píxel. Eventos: `PageView`, `Contact` (estándar, en cada clic a WhatsApp, con valor 962.500 COP; es el que se optimiza en la campaña), `VerPaginaProduccion`, `VerVideoEjemplo`, `ClicWhatsApp`.
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
