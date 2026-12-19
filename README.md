@@ -39,3 +39,16 @@ En GHL: embudo **Producción de contenido**, publicado en `lanceragency.co/produ
 El bono se oculta solo el 31 dic 2026 a las 11:59 p. m. (Bogotá). Eventos del píxel: `VerPaginaProduccion`, `VerVideoEjemplo`, `ClicWhatsApp`.
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
+
+## Página de agendamiento: Radiografía de Ventas
+
+Archivos en `radiografia/`: `pagina.html` (todo el texto, estilos y scripts de la página) y `cargar.js` (la trae con fetch, la mete en el contenedor y corre sus scripts). Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).
+
+En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027), paso **Landing**, publicado en `lanceragency.co` y `lanceragency.co/sistema-de-clientes-org`. Un solo elemento **Código personalizado**:
+
+```html
+<div id="lancer-radiografia"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/radiografia/cargar.js?v='+Date.now();document.getElementById('lancer-radiografia').insertAdjacentElement('afterend',s);})();</script>
+```
+
+Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
