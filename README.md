@@ -10,6 +10,8 @@ Para uno nuevo: `recursos/<nombre>.html` y sumarlo a `RECURSOS` en `recursos/car
 
 ## Cómo va en GoHighLevel
 
+Cuenta de GHL de Lancer (subcuenta Lancer Agency): https://app.centralize.es/v2/location/BsqTB0plEHqP24PswYGN/launchpad. Claude la trabaja desde su propio navegador (el de la app de Claude), no desde el Chrome del computador.
+
 Página `lanceragency.co/recursos-page`, con el píxel, y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
 
 ```html
@@ -22,6 +24,21 @@ El botón final lleva a `lanceragency.co/#agenda` (Radiografía de Ventas) con l
 Eventos del píxel (todos con el parámetro `recurso`): `VerRecurso`, `UsoRecurso`, `CompletoRecurso`, `ClicOferta`, `ClicOtroRecurso`.
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/recursos/?r=costo
+
+## Producción de contenido (página de venta)
+
+Archivos en `produccion/`: `pagina.html` (texto y estilos), `cargar.js` (WhatsApp, fecha del bono y videos en `CONFIG`) y `media/` (videos comprimidos y fotos).
+
+En GHL: embudo **Producción de contenido**, publicado en `lanceragency.co/produccion-de-contenido`. Una página y un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0):
+
+```html
+<div id="lancer-produccion"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/produccion/cargar.js?v='+Date.now();document.getElementById('lancer-produccion').insertAdjacentElement('afterend',s);})();</script>
+```
+
+El bono se oculta solo el 31 dic 2026 a las 11:59 p. m. (Bogotá). Eventos del píxel: `VerPaginaProduccion`, `VerVideoEjemplo`, `ClicWhatsApp`.
+
+Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
 
 ## Página de agendamiento: Radiografía de Ventas
 
