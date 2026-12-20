@@ -8,7 +8,7 @@
     PIXEL: '1854649142759946', /* p\u00edxel "Producci\u00f3n de contenido" (Crislancer ADS), solo para esta p\u00e1gina */
     CLARITY: 'zvnljf2oib', /* proyecto "Lancer Agencia" en Microsoft Clarity (grabaciones y mapas de calor) */
     VALOR: 962500, MONEDA: 'COP', /* valor que se manda con el evento Contact */
-    WHATSAPP: '573003209368',
+    WHATSAPP: '573000607990',
     MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
