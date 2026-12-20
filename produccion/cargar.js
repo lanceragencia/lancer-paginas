@@ -9,7 +9,7 @@
     CLARITY: 'zvnljf2oib', /* proyecto "Lancer Agencia" en Microsoft Clarity (grabaciones y mapas de calor) */
     VALOR: 962500, MONEDA: 'COP', /* valor que se manda con el evento Contact */
     WHATSAPP: '573006209368',
-    MENSAJE: 'Hola Cristhian, vengo de la p\u00e1gina de Producci\u00f3n de contenido y quiero agendar mi tarde de grabaci\u00f3n.',
+    MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
       { id: 'cuadrante', titulo: 'Cuadrante de anuncio ganador', tipo: 'A c\u00e1mara con animaciones' },
