@@ -2,6 +2,7 @@
   Recursos \u00b7 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia
   Una sola p\u00e1gina de GHL (lanceragency.co/recursos-page) muestra cualquier recurso seg\u00fan el link:
     ?r=costo
+    ?r=sistema
   Sin ?r muestra la lista. Para agregar uno nuevo: crear recursos/<nombre>.html y sumarlo a RECURSOS.
 */
 (function () {
@@ -12,6 +13,7 @@
     OFERTA_NOTA: 'Sin costo. Revisamos tu campa\u00f1a contigo.',
     RECURSOS: {
       costo: 'Las 3 se\u00f1ales que deber\u00edas estar midiendo y casi nadie mide',
+      sistema: 'Las 5 preguntas que le har\u00eda a tu equipo',
       angulos: 'Matriz de \u00e1ngulos para anuncios',
       reels: 'Matriz de \u00e1ngulos para reels'
     }
@@ -103,6 +105,44 @@
     }
   }
 
+
+  /* ---- preguntas (Si / No, resultado por rangos) ---- */
+  function preguntas(w) {
+    var tarjetas = [].slice.call(w.querySelectorAll('[data-senal]')), estado = {};
+    var o = function (n) { return w.querySelector('[data-out="' + n + '"]'); };
+    tarjetas.forEach(function (t) {
+      var bs = [].slice.call(t.querySelectorAll('.marca button'));
+      bs.forEach(function (b) {
+        b.addEventListener('click', function () {
+          bs.forEach(function (x) { x.classList.toggle('on', x === b); });
+          estado[t.getAttribute('data-senal')] = b.getAttribute('data-r');
+          pxUnaVez('UsoRecurso', { parte: 'marcar' });
+          pintar();
+        });
+      });
+    });
+    function pintar() {
+      var claves = Object.keys(estado);
+      if (!claves.length) return;
+      o('resultado').classList.remove('oculto');
+      var total = tarjetas.length, resp = claves.length;
+      var si = claves.filter(function (k) { return estado[k] === 'si'; }).length;
+      if (resp < total) {
+        o('conteo').textContent = si + ' S\u00ed de ' + total;
+        o('lectura').textContent = '';
+        o('faltan').innerHTML = '<li class="pend">Te falta marcar ' + (total - resp) + (total - resp === 1 ? ' pregunta.' : ' preguntas.') + '</li>';
+        return;
+      }
+      var lectura = si <= 2 ? 'A tu equipo no le falta experiencia, le falta sistema.'
+        : si <= 4 ? 'Tienes partes del sistema, pero nadie mira el camino completo.'
+        : 'Tienes sistema. Si igual no vende, ah\u00ed s\u00ed revisa la ejecuci\u00f3n.';
+      o('conteo').textContent = lectura;
+      o('lectura').textContent = si + ' S\u00ed de ' + total + '.' + (si < total ? ' Lo que le falta a tu sistema:' : '');
+      o('faltan').innerHTML = tarjetas.filter(function (t) { return estado[t.getAttribute('data-senal')] !== 'si'; })
+        .map(function (t) { return '<li>' + esc(t.getAttribute('data-falta')) + '</li>'; }).join('');
+      pxUnaVez('CompletoRecurso', { si: si });
+    }
+  }
 
   /* ---- matriz de angulos ---- */
   var ANG = [['deseo', 'Deseo'], ['dolor', 'Dolor'], ['objecion', 'Objeci\u00f3n']];
@@ -233,6 +273,7 @@
     if (datos && datos.getAttribute('data-titulo')) document.title = datos.getAttribute('data-titulo') + ' \u00b7 Cristhian Nu\u00f1ez';
     [].forEach.call(raiz.querySelectorAll('[data-widget="cpl"]'), cpl);
     [].forEach.call(raiz.querySelectorAll('[data-widget="senales"]'), senales);
+    [].forEach.call(raiz.querySelectorAll('[data-widget="preguntas"]'), preguntas);
     [].forEach.call(raiz.querySelectorAll('[data-widget="matriz"]'), matriz);
     [].forEach.call(raiz.querySelectorAll('[data-ir]'), function (a) { a.href = location.pathname + '?r=' + a.getAttribute('data-ir'); a.target = '_top'; a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-ir') }); }); });
     [].forEach.call(raiz.querySelectorAll('[data-lc="otro"]'), function (a) { a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-r') }); }); });
