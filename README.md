@@ -61,10 +61,18 @@ Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
 
 ## Informes de pauta
 
-Informes diarios de la pauta de Meta (skill informe-pauta), sin indexar en buscadores. Por ahora solo los de Lancer; los de clientes no se publican aquí porque el repositorio es público.
+Informes diarios de la pauta de Meta (skill informe-pauta), sin indexar en buscadores. Solo los de Lancer: los de clientes no se publican aquí porque el repositorio es público.
 
-- `informes/produccion-contenido/index.html`: el informe más reciente, siempre en el mismo link. Cada 10 minutos revisa si hay uno nuevo y se recarga solo.
-- `informes/produccion-contenido/historial.html`: lista por fecha (el más reciente arriba).
-- `informes/produccion-contenido/AAAA-MM-DD.html`: el informe de cada corte.
+Carpeta `informes/produccion-contenido/`:
+- `index.html`: inicio, con un botón grande al informe en tiempo real y la lista de informes diarios (el más reciente arriba, debajo del comentario `INFORMES`).
+- `actual.html`: el informe en tiempo real. La tarea de las 8:05 a. m. lo reemplaza cada día; se refresca solo cada 10 minutos.
+- `AAAA-MM-DD.html`: el informe de cada corte.
 
-Vista: https://lanceragencia.github.io/lancer-paginas/informes/produccion-contenido/
+Vista directa: https://lanceragencia.github.io/lancer-paginas/informes/produccion-contenido/
+
+En GHL: página `lanceragency.co/informes-produccion` con un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0). `informes/cargar.js` lo monta en un shadow DOM (los estilos no se mezclan con GHL) y cambia los links a `?i=actual` o `?i=AAAA-MM-DD`:
+
+```html
+<div id="lancer-informes" data-informe="produccion-contenido"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/informes/cargar.js?v='+Date.now();document.getElementById('lancer-informes').insertAdjacentElement('afterend',s);})();</script>
+```
