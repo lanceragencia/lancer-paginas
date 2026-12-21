@@ -63,7 +63,8 @@ Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
 
 Informes diarios de la pauta de Meta (skill informe-pauta), sin indexar en buscadores. Por ahora solo los de Lancer; los de clientes no se publican aquí porque el repositorio es público.
 
-- `informes/produccion-contenido/index.html`: lista por fecha (el más reciente arriba).
+- `informes/produccion-contenido/index.html`: el informe más reciente, siempre en el mismo link. Cada 10 minutos revisa si hay uno nuevo y se recarga solo.
+- `informes/produccion-contenido/historial.html`: lista por fecha (el más reciente arriba).
 - `informes/produccion-contenido/AAAA-MM-DD.html`: el informe de cada corte.
 
 Vista: https://lanceragencia.github.io/lancer-paginas/informes/produccion-contenido/
