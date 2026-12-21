@@ -55,9 +55,9 @@
 
     document.body.style.setProperty('background', '#ffffff', 'important');
     for (var e = c.parentElement; e && e !== document.body; e = e.parentElement) {
-      if (/(^|\s)(c-section|c-row|c-column|c-wrapper|inner|bg-section|fullSection|c-custom-code)(\s|$)|hl_page-creator--/.test(e.className || '')) {
-        e.style.setProperty('padding', '0', 'important'); e.style.setProperty('max-width', 'none', 'important');
-      }
+      /* GHL limita el ancho de la fila: se libera toda la cadena hasta el body */
+      e.style.setProperty('max-width', 'none', 'important'); e.style.setProperty('width', '100%', 'important');
+      e.style.setProperty('padding-left', '0', 'important'); e.style.setProperty('padding-right', '0', 'important');
     }
     if (!document.getElementById('lpb-fuentes')) {
       var l = document.createElement('link'); l.id = 'lpb-fuentes'; l.rel = 'stylesheet';
