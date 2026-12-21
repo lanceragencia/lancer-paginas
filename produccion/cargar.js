@@ -49,8 +49,13 @@
     window.clarity('set', 'pagina', 'produccion');
   }
   function px(n, d) { try { if (window.fbq) window.fbq('trackSingleCustom', CONFIG.PIXEL, n, d || {}); } catch (e) {} }
+  /* Contact va una sola vez por persona (por navegador): si ya toc\u00f3 el bot\u00f3n antes, no se vuelve a contar.
+     Los toques repetidos quedan solo en el evento propio ClicWhatsApp. */
   function contacto(donde) {
+    var CLAVE = 'lpc_contacto_enviado';
+    try { if (window.localStorage && localStorage.getItem(CLAVE)) return; } catch (e) {}
     try { if (window.fbq) window.fbq('trackSingle', CONFIG.PIXEL, 'Contact', { value: CONFIG.VALOR, currency: CONFIG.MONEDA, content_name: 'Produccion de contenido', boton: donde }); } catch (e) {}
+    try { if (window.localStorage) localStorage.setItem(CLAVE, String(Date.now())); } catch (e) {}
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
