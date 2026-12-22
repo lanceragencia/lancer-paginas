@@ -98,7 +98,7 @@
     raiz.className = 'con-registro'; /* en celular compacta la primera pantalla para que se vea el formulario */
     var primero = raiz.querySelector('.hero [data-wa]'), precio = raiz.querySelector('.hero .precio-linea');
     var caja = document.createElement('div'); caja.className = 'registro'; caja.id = 'registro';
-    caja.innerHTML = '<div class="reg-t">Te explico todo por WhatsApp</div><div class="reg-c"></div>';
+    caja.innerHTML = '<div class="reg-t">Reg\u00edstrate y recibe toda la informaci\u00f3n</div><div class="reg-c"></div>';
     primero.parentNode.replaceChild(caja, primero); if (precio) caja.parentNode.insertBefore(precio, caja);
     var cont = caja.querySelector('.reg-c');
     if (CONFIG.FORMULARIO) {
@@ -113,12 +113,12 @@
       cont.innerHTML = '<form class="muestra"><label>Nombre<input type="text" placeholder="Tu nombre" autocomplete="name"></label>' +
         '<label>WhatsApp<span class="tel"><i>+57</i><input type="tel" inputmode="numeric" maxlength="10" placeholder="300 000 0000" autocomplete="tel-national"></span></label>' +
         '<label>\u00bfA qu\u00e9 te dedicas o qu\u00e9 vendes?<input type="text" placeholder="Ej.: soy odont\u00f3loga, vendo ropa"></label>' +
-        '<button type="submit" class="btn">Quiero saber c\u00f3mo funciona</button></form>';
+        '<button type="submit" class="btn">Quiero mis 15 videos</button></form>';
       cont.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); });
     }
     [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a, i) {
       var svg = a.querySelector('svg'); if (svg) a.removeChild(svg);
-      a.removeAttribute('data-wa'); a.href = '#registro'; a.textContent = 'Quiero saber c\u00f3mo funciona';
+      a.removeAttribute('data-wa'); a.href = '#registro'; a.textContent = 'Quiero mis 15 videos';
       a.addEventListener('click', function (e) { e.preventDefault(); caja.scrollIntoView({ behavior: 'smooth', block: 'center' }); px('ClicIrAlFormulario', { boton: 'boton-' + (i + 1) }); });
     });
     var nota = raiz.querySelector('.oferta .nota'); if (nota) nota.textContent = 'Me dejas tus datos, te escribo por WhatsApp y agendamos la fecha.';
