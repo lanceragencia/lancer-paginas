@@ -12,7 +12,7 @@
     MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
     /* Versi\u00f3n con formulario (data-modo="registro" y data-modo="gracias" en el contenedor) */
     FORMULARIO: 'fccNfJiM3EVyhbR5NCDk', /* formulario "PRODCONT - Registro V2" de GHL. Las UTM de la URL pasan a sus campos ocultos */
-    ALTO_FORMULARIO: 440,
+    ALTO_FORMULARIO: 360,
     MENSAJE_GRACIAS: 'Hola Cristhian, ya dej\u00e9 mis datos en la p\u00e1gina y quiero agendar mi tarde de grabaci\u00f3n.', /* sin "Producci\u00f3n de contenido": ese texto dispara el workflow 01 y mandar\u00eda otro Lead */
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
@@ -98,7 +98,7 @@
     raiz.className = 'con-registro'; /* en celular compacta la primera pantalla para que se vea el formulario */
     var primero = raiz.querySelector('.hero [data-wa]'), precio = raiz.querySelector('.hero .precio-linea');
     var caja = document.createElement('div'); caja.className = 'registro'; caja.id = 'registro';
-    caja.innerHTML = '<div class="reg-t">D\u00e9jame tus datos y te escribo por WhatsApp</div><div class="reg-c"></div>';
+    caja.innerHTML = '<div class="reg-t">Te explico todo por WhatsApp</div><div class="reg-c"></div>';
     primero.parentNode.replaceChild(caja, primero); if (precio) caja.parentNode.insertBefore(precio, caja);
     var cont = caja.querySelector('.reg-c');
     if (CONFIG.FORMULARIO) {
@@ -113,12 +113,12 @@
       cont.innerHTML = '<form class="muestra"><label>Nombre<input type="text" placeholder="Tu nombre" autocomplete="name"></label>' +
         '<label>WhatsApp<span class="tel"><i>+57</i><input type="tel" inputmode="numeric" maxlength="10" placeholder="300 000 0000" autocomplete="tel-national"></span></label>' +
         '<label>\u00bfA qu\u00e9 te dedicas o qu\u00e9 vendes?<input type="text" placeholder="Ej.: soy odont\u00f3loga, vendo ropa"></label>' +
-        '<button type="submit" class="btn">Quiero agendar mi tarde de grabaci\u00f3n</button></form>';
+        '<button type="submit" class="btn">Quiero saber c\u00f3mo funciona</button></form>';
       cont.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); });
     }
     [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a, i) {
       var svg = a.querySelector('svg'); if (svg) a.removeChild(svg);
-      a.removeAttribute('data-wa'); a.href = '#registro';
+      a.removeAttribute('data-wa'); a.href = '#registro'; a.textContent = 'Quiero saber c\u00f3mo funciona';
       a.addEventListener('click', function (e) { e.preventDefault(); caja.scrollIntoView({ behavior: 'smooth', block: 'center' }); px('ClicIrAlFormulario', { boton: 'boton-' + (i + 1) }); });
     });
     var nota = raiz.querySelector('.oferta .nota'); if (nota) nota.textContent = 'Me dejas tus datos, te escribo por WhatsApp y agendamos la fecha.';
