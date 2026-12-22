@@ -10,6 +10,10 @@
     VALOR: 962500, MONEDA: 'COP', /* valor que se manda con el evento Contact */
     WHATSAPP: '573000607990',
     MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
+    /* Versi\u00f3n con formulario (data-modo="registro" y data-modo="gracias" en el contenedor) */
+    FORMULARIO: '', /* ID del formulario de GHL. Vac\u00edo = se ve un formulario de muestra que no env\u00eda */
+    ALTO_FORMULARIO: 430,
+    MENSAJE_GRACIAS: 'Hola Cristhian, ya dej\u00e9 mis datos en la p\u00e1gina y quiero agendar mi tarde de grabaci\u00f3n.', /* sin "Producci\u00f3n de contenido": ese texto dispara el workflow 01 y mandar\u00eda otro Lead */
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
       { id: 'cuadrante', titulo: 'Cuadrante de anuncio ganador', tipo: 'A c\u00e1mara con animaciones' },
@@ -43,10 +47,10 @@
     }
     if (!window.__lpcPixel) { window.__lpcPixel = 1; window.fbq('init', CONFIG.PIXEL); window.fbq('trackSingle', CONFIG.PIXEL, 'PageView'); }
   }
-  function clarity() {
+  function clarity(modo) {
     if (window.clarity) return;
     (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,'clarity','script',CONFIG.CLARITY);
-    window.clarity('set', 'pagina', 'produccion');
+    window.clarity('set', 'pagina', modo ? 'produccion-' + modo : 'produccion');
   }
   function px(n, d) { try { if (window.fbq) window.fbq('trackSingleCustom', CONFIG.PIXEL, n, d || {}); } catch (e) {} }
   /* Contact va una sola vez por persona (por navegador): si ya toc\u00f3 el bot\u00f3n antes, no se vuelve a contar.
@@ -89,16 +93,52 @@
     if (t()) var iv = setInterval(function () { if (!t()) clearInterval(iv); }, 1000);
   }
 
-  function montar(c, html) {
+  /* Versi\u00f3n con formulario: misma landing, cambia el bot\u00f3n por el formulario. El Lead lo manda GHL, no esta p\u00e1gina. */
+  function registro(raiz) {
+    var primero = raiz.querySelector('.hero [data-wa]'), precio = raiz.querySelector('.hero .precio-linea');
+    var caja = document.createElement('div'); caja.className = 'registro'; caja.id = 'registro';
+    caja.innerHTML = '<div class="reg-t">D\u00e9jame tus datos y te escribo por WhatsApp</div><div class="reg-c"></div>';
+    primero.parentNode.replaceChild(caja, primero); if (precio) caja.parentNode.insertBefore(precio, caja);
+    var cont = caja.querySelector('.reg-c');
+    if (CONFIG.FORMULARIO) {
+      var f = document.createElement('iframe');
+      f.src = 'https://api.leadconnectorhq.com/widget/form/' + CONFIG.FORMULARIO + location.search;
+      f.id = 'inline-' + CONFIG.FORMULARIO; f.title = 'Formulario de registro'; f.setAttribute('data-form-id', CONFIG.FORMULARIO);
+      f.setAttribute('data-layout', "{'id':'INLINE'}"); f.setAttribute('data-height', CONFIG.ALTO_FORMULARIO);
+      f.style.cssText = 'width:100%;border:0;display:block;height:' + CONFIG.ALTO_FORMULARIO + 'px';
+      cont.appendChild(f);
+      var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(s);
+    } else {
+      cont.innerHTML = '<form class="muestra"><label>Nombre<input type="text" placeholder="Tu nombre" autocomplete="name"></label>' +
+        '<label>WhatsApp<span class="tel"><i>+57</i><input type="tel" inputmode="numeric" maxlength="10" placeholder="300 000 0000" autocomplete="tel-national"></span></label>' +
+        '<label>\u00bfA qu\u00e9 te dedicas o qu\u00e9 vendes?<input type="text" placeholder="Ej.: soy odont\u00f3loga, vendo ropa"></label>' +
+        '<button type="submit" class="btn">Quiero agendar mi tarde de grabaci\u00f3n</button></form>';
+      cont.querySelector('form').addEventListener('submit', function (e) { e.preventDefault(); });
+    }
+    [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a, i) {
+      var svg = a.querySelector('svg'); if (svg) a.removeChild(svg);
+      a.removeAttribute('data-wa'); a.href = '#registro';
+      a.addEventListener('click', function (e) { e.preventDefault(); caja.scrollIntoView({ behavior: 'smooth', block: 'center' }); px('ClicIrAlFormulario', { boton: 'boton-' + (i + 1) }); });
+    });
+    var nota = raiz.querySelector('.oferta .nota'); if (nota) nota.textContent = 'Me dejas tus datos, te escribo por WhatsApp y agendamos la fecha.';
+    var cierre = raiz.querySelector('.cierre p'); if (cierre) cierre.textContent = 'D\u00e9jame tus datos y agendamos tu tarde de grabaci\u00f3n.';
+    /* el bot\u00f3n fijo del celular se esconde mientras el formulario est\u00e1 a la vista, para no taparlo */
+    var fijo = raiz.querySelector('.fijo');
+    if (fijo && window.IntersectionObserver) new IntersectionObserver(function (v) { fijo.style.visibility = v[0].isIntersecting ? 'hidden' : 'visible'; }).observe(caja);
+  }
+
+  function montar(c, html, modo) {
     html = html.replace(/MEDIA\//g, MEDIA).replace(/ICONO_(\w+)/g, function (_, k) { return I[k] || ''; });
     var raiz = document.createElement('div'); raiz.id = 'lpc'; raiz.innerHTML = html;
     var estilos = raiz.querySelector('style'); if (estilos) { c.appendChild(estilos); }
     c.appendChild(raiz);
-    var wa = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(CONFIG.MENSAJE);
+    if (modo === 'registro') registro(raiz);
+    var gracias = modo === 'gracias';
+    var wa = 'https://wa.me/' + CONFIG.WHATSAPP + '?text=' + encodeURIComponent(gracias ? CONFIG.MENSAJE_GRACIAS : CONFIG.MENSAJE);
     [].forEach.call(raiz.querySelectorAll('[data-wa]'), function (a, i) {
       a.href = wa; a.target = '_blank'; a.rel = 'noopener';
       var donde = a.getAttribute('data-wa') || ('boton-' + (i + 1));
-      a.addEventListener('click', function () { try { window.clarity && window.clarity('event', 'ClicWhatsApp'); } catch (e) {} contacto(donde); px('ClicWhatsApp', { pagina: 'produccion', boton: donde }); });
+      a.addEventListener('click', function () { try { window.clarity && window.clarity('event', 'ClicWhatsApp'); } catch (e) {} if (!gracias) contacto(donde); px('ClicWhatsApp', { pagina: gracias ? 'produccion-gracias' : 'produccion', boton: donde }); });
     });
     videos(raiz); cuenta(raiz);
     document.title = 'Producci\u00f3n de contenido \u00b7 Lancer Agency';
@@ -110,19 +150,20 @@
         e.style.setProperty('padding', '0', 'important'); e.style.setProperty('background', 'transparent', 'important'); e.style.setProperty('max-width', 'none', 'important');
       }
     }
-    px('VerPaginaProduccion');
+    px(gracias ? 'VerGraciasProduccion' : 'VerPaginaProduccion', modo ? { version: 'formulario' } : {});
   }
 
   function iniciar() {
-    pixel(); clarity();
+    var c = document.getElementById('lancer-produccion');
+    var modo = (c && c.getAttribute('data-modo')) || '';
+    pixel(); clarity(modo);
     if (!document.getElementById('lpc-fuentes')) {
       var l = document.createElement('link'); l.id = 'lpc-fuentes'; l.rel = 'stylesheet';
       l.href = 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap';
       document.head.appendChild(l);
     }
-    var c = document.getElementById('lancer-produccion');
     if (!c) { c = document.createElement('div'); c.id = 'lancer-produccion'; if (SCRIPT && SCRIPT.parentNode) SCRIPT.parentNode.insertBefore(c, SCRIPT); else document.body.appendChild(c); }
-    fetch(BASE + 'pagina.html?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) { montar(c, h); }).catch(function () {});
+    fetch(BASE + (modo === 'gracias' ? 'gracias.html' : 'pagina.html') + '?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) { montar(c, h, modo); }).catch(function () {});
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();

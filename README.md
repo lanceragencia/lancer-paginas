@@ -44,6 +44,17 @@ El bono se oculta solo el 31 dic 2026 a las 11:59 p. m. (Bogotá). Píxel propio
 
 Vista previa: https://lanceragencia.github.io/lancer-paginas/produccion/
 
+### Versión con formulario
+
+Misma landing y mismo bloque de código, en páginas aparte del embudo. Lo único que cambia es el contenedor:
+
+- Registro: `<div id="lancer-produccion" data-modo="registro"></div>`. Cambia el botón de WhatsApp por el formulario de GHL (`FORMULARIO` en `CONFIG`; vacío muestra un formulario de muestra que no envía).
+- Gracias: `<div id="lancer-produccion" data-modo="gracias"></div>` (`gracias.html`), con el botón de WhatsApp de respaldo.
+
+El evento `Lead` lo manda solo el workflow de GHL; estas páginas no envían `Lead` ni `Contact`. El mensaje de respaldo no debe decir "Producción de contenido", porque ese texto dispara el workflow `PRODCONT · 01` y contaría otro Lead.
+
+Vistas: `produccion/vista-registro.html` y `produccion/vista-gracias.html`.
+
 ## Página de agendamiento: Radiografía de Ventas
 
 Archivos en `radiografia/`: `pagina.html` (todo el texto, estilos y scripts de la página) y `cargar.js` (la trae con fetch, la mete en el contenedor y corre sus scripts). Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).

@@ -102,6 +102,18 @@
 #lpc .fijo{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,8,.92);backdrop-filter:blur(8px);border-top:1px solid var(--b);display:none}
 #lpc .fijo .btn{width:100%;padding:15px 18px;font-size:16px}
 
+/* formulario (solo en la versión con data-modo="registro") */
+#lpc .registro{background:linear-gradient(180deg,#0F1D15,#0A120D);border:1.5px solid var(--v);border-radius:22px;padding:24px 22px;max-width:480px;margin-top:22px;box-shadow:0 0 60px rgba(34,224,122,.15);scroll-margin-top:70px}
+#lpc .registro .reg-t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;line-height:1.2;margin-bottom:16px}
+#lpc .muestra{display:grid;gap:14px}
+#lpc .muestra label{display:grid;gap:6px;font-weight:700;font-size:15px}
+#lpc .muestra input{width:100%;min-width:0;font:inherit;font-weight:600;font-size:16px;color:var(--t);background:#070A08;border:1px solid rgba(34,224,122,.35);border-radius:12px;padding:13px 14px;outline:none}
+#lpc .muestra input:focus{border-color:var(--v)}
+#lpc .muestra input::placeholder{color:#6d8276}
+#lpc .muestra .tel{display:flex;gap:8px;align-items:center}
+#lpc .muestra .tel i{font-style:normal;background:#070A08;border:1px solid rgba(34,224,122,.35);border-radius:12px;padding:13px 12px;font-size:16px}
+#lpc .muestra .btn{width:100%;border:0;cursor:pointer;font-family:inherit;margin-top:4px}
+
 @media (max-width:900px){
   #lpc .hero .w{grid-template-columns:1fr;gap:34px}
   #lpc .hero-foto{aspect-ratio:4/3}
