@@ -95,6 +95,7 @@
 
   /* Versi\u00f3n con formulario: misma landing, cambia el bot\u00f3n por el formulario. El Lead lo manda GHL, no esta p\u00e1gina. */
   function registro(raiz) {
+    raiz.className = 'con-registro'; /* en celular compacta la primera pantalla para que se vea el formulario */
     var primero = raiz.querySelector('.hero [data-wa]'), precio = raiz.querySelector('.hero .precio-linea');
     var caja = document.createElement('div'); caja.className = 'registro'; caja.id = 'registro';
     caja.innerHTML = '<div class="reg-t">D\u00e9jame tus datos y te escribo por WhatsApp</div><div class="reg-c"></div>';

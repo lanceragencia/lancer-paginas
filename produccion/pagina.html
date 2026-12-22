@@ -17,6 +17,7 @@
 
 /* barra */
 #lpc .barra{position:sticky;top:0;z-index:50;background:#0B1A11;border-bottom:1px solid var(--b);padding:10px 16px;text-align:center;font-size:14px;font-weight:600}
+#lpc .barra .corta{display:none}
 #lpc .barra b{color:var(--v);font-family:'Space Grotesk',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-left:6px;white-space:nowrap}
 
 /* hero */
@@ -136,10 +137,22 @@
   #lpc .oferta{padding:30px 22px}
   #lpc .btn{width:100%}
   #lpc .fijo{display:block}
+  /* versión con formulario: el primer campo se ve apenas abre la página. El párrafo pasa debajo del formulario */
+  #lpc.con-registro .barra{font-size:13px;padding:7px 10px;white-space:nowrap}
+  #lpc.con-registro .barra .larga,#lpc.con-registro .hero .pill{display:none}
+  #lpc.con-registro .barra .corta{display:inline}
+  #lpc.con-registro .hero{padding-top:20px}
+  #lpc.con-registro .hero .w>div:first-child{display:flex;flex-direction:column}
+  #lpc.con-registro .hero h1{font-size:clamp(28px,8.2vw,34px);margin:0 0 8px}
+  #lpc.con-registro .hero .tarde{font-size:18px;margin:0}
+  #lpc.con-registro .precio-linea{margin-top:4px}
+  #lpc.con-registro .registro{margin-top:12px;padding:16px 16px 18px}
+  #lpc.con-registro .registro .reg-t{font-size:18px;margin-bottom:6px}
+  #lpc.con-registro .hero p{order:1;margin:22px 0 0;font-size:17px}
 }
 </style>
 
-<div class="barra" data-bono>🎁 Bono de regalo: publicación en tus redes sociales. Válido hasta el 31 de diciembre <b data-cuenta>--</b></div>
+<div class="barra" data-bono>🎁 <span class="larga">Bono de regalo: publicación en tus redes sociales. Válido hasta el 31 de diciembre</span><span class="corta">Bono hasta el 31 de diciembre</span> <b data-cuenta>--</b></div>
 
 <section class="hero">
   <div class="w">
