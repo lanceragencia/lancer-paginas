@@ -11,8 +11,8 @@
     WHATSAPP: '573000607990',
     MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
     /* Versi\u00f3n con formulario (data-modo="registro" y data-modo="gracias" en el contenedor) */
-    FORMULARIO: '', /* ID del formulario de GHL. Vac\u00edo = se ve un formulario de muestra que no env\u00eda */
-    ALTO_FORMULARIO: 430,
+    FORMULARIO: 'fccNfJiM3EVyhbR5NCDk', /* formulario "PRODCONT - Registro V2" de GHL. Las UTM de la URL pasan a sus campos ocultos */
+    ALTO_FORMULARIO: 440,
     MENSAJE_GRACIAS: 'Hola Cristhian, ya dej\u00e9 mis datos en la p\u00e1gina y quiero agendar mi tarde de grabaci\u00f3n.', /* sin "Producci\u00f3n de contenido": ese texto dispara el workflow 01 y mandar\u00eda otro Lead */
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
