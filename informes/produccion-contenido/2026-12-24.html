@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe de pauta · Producción de contenido · Lancer</title>
+<style>
+:root{--bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F4F6FA;--line:#E2E7EF;--text:#0B1530;--muted:#5A6684;--mint:#0A86C2;--gold:#A97B12;--red:#C2473C;--frozen:#7D88A0;--absence:#B0645C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Manrope","DM Sans",Arial,Helvetica,"Noto Color Emoji",sans-serif;font-size:13px;line-height:1.5;padding:20px 14px 32px}
+.wrap{max-width:420px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-weight:700;letter-spacing:-.3px}.brand span{color:var(--mint)}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:500;letter-spacing:-1px;margin:6px 0 4px}
+h2{font-size:16px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:11px;color:var(--muted);background:var(--surface)}
+h2 .chip{margin-left:6px;font-weight:500;vertical-align:middle}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:1fr 1fr}.inv{grid-column:1/-1}
+section{margin-top:16px}
+.kpi .val{font-size:24px;font-weight:600;letter-spacing:-.8px;margin:6px 0 2px}
+.kpi .of{color:var(--muted);font-size:11px}
+.meter{position:relative;height:8px;background:#E9EEF5;border-radius:4px;margin-top:12px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--mint);border-radius:4px}
+.meter.under span{background:var(--gold)}
+.meter i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.plan span{border:1px solid var(--line);border-radius:8px;padding:2px 8px}.plan b{color:var(--text);font-weight:600}
+.keys{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
+.tag{display:inline-flex;font-size:10px;font-weight:600;border-radius:9px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.tag.good{color:var(--mint)}.tag.watch{color:var(--gold)}.tag.off{color:var(--absence)}.tag.wait{color:var(--frozen)}
+table{width:100%;border-collapse:collapse}
+th{font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:12px}
+tr:last-child td{border-bottom:none}tr.tot td{font-weight:600;border-top:1px solid var(--line)}
+td.hi{color:var(--mint);font-weight:600}td.lo{color:var(--gold);font-weight:600}.dim{color:var(--muted)}
+tr.out td{color:var(--muted)}
+.callout{border-left:2px solid var(--mint);padding:4px 0 4px 12px;margin-top:12px;color:var(--muted)}.callout b{color:var(--text)}
+.sub{color:var(--muted)}.sub b{color:var(--text)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.steps .n{width:24px;height:24px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mint)}
+.steps p{color:var(--muted);font-size:12.5px}.steps b{color:var(--text)}
+details.read summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.read summary::-webkit-details-marker{display:none}
+details.read summary .chev{width:26px;height:26px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mint);transition:transform .2s}
+details.read[open] summary .chev{transform:rotate(180deg)}details.read .body{margin-top:10px}
+.tbl-scroll{overflow-x:auto}.wide td,.wide th{white-space:nowrap}.wide{min-width:560px}.mid{min-width:440px}
+.two{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}.two>section{margin-top:0}
+footer{margin-top:28px;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:900px){body{padding:40px 28px 56px;font-size:14px}.wrap{max-width:1080px}h1{font-size:34px}.g4{grid-template-columns:repeat(4,1fr);gap:16px}.inv{grid-column:auto}.card{padding:22px;border-radius:18px}.kpi .val{font-size:32px}.kpi .of{font-size:12.5px}th{font-size:10px;padding:8px 10px}td{font-size:13.5px;padding:10px}.two{grid-template-columns:1fr 1fr;gap:16px}}
+.two>section{min-width:0}@media(min-width:900px){.g4.g6{grid-template-columns:repeat(6,1fr)}}.mid td,.mid th{white-space:nowrap}
+.card{border-radius:12px}.chip{background:var(--surface-2)}.tag{background:var(--surface-2);border-color:transparent}th{color:var(--muted)}.steps .n{background:var(--surface-2);border-color:transparent}
+.card{box-shadow:0 1px 2px rgba(11,21,48,.05),0 8px 24px rgba(11,21,48,.07);border-color:#E6ECF4}
+.eyebrow{color:var(--mint)}
+h2{display:flex;align-items:center;gap:8px}h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--mint)}
+th{border-bottom:2px solid #CFE3F1}tr.tot td{border-top:2px solid #CFE3F1}
+.plan span{border-color:#CFE3F1;background:#F2F8FC}.plan b{color:var(--mint)}
+.chip{color:var(--mint);background:#F2F8FC}
+.steps .n{background:var(--mint);color:#fff}
+</style></head>
+<body><div class="wrap">
+
+<header><div class="brand">Lancer<span>.</span> · Cristhian Nuñez</div><span class="chip">Corte: 24 dic · 8:16 a. m.</span></header>
+
+<p class="plan" style="margin-top:0;margin-bottom:12px"><span><a href="./" style="color:var(--mint);font-weight:600;text-decoration:none">← Todos los informes</a></span></p>
+<div class="eyebrow">Informe de pauta · Agendamiento</div>
+<h1>Producción de contenido</h1>
+<p class="plan"><span>Presupuesto <b>$65</b></span><span>Diario <b>$5</b></span><span>Período <b>19 – 31 dic</b></span><span>Precio <b>COP 962.500</b></span><span>Público <b>Bucaramanga 15 km · 25+</b></span><span>Corte <b>COP 200.000 sin venta</b></span></p>
+
+<section class="grid g4 g6">
+<div class="card kpi"><div class="eyebrow">Inversión</div><div class="val">$32</div>
+<div class="of">de $65 · 49 % — faltan $33</div>
+<div class="meter"><span style="width:49%"></span></div></div>
+<div class="card kpi"><div class="eyebrow">Clics a WhatsApp</div><div class="val">15</div><div class="of">$1,31 cada uno · 12 % de las visitas</div></div>
+<div class="card kpi"><div class="eyebrow">Escribieron</div><div class="val">1</div><div class="of">7 % de los clics · $19,61</div></div>
+<div class="card kpi"><div class="eyebrow">Agendaron</div><div class="val">0</div><div class="of">0 % de los que escribieron</div></div>
+<div class="card kpi"><div class="eyebrow">Asistieron</div><div class="val">0</div><div class="of">0 % de los que agendaron</div></div>
+<div class="card kpi"><div class="eyebrow">Ventas</div><div class="val">0</div><div class="of">Precio COP 962.500</div></div>
+</section>
+
+<section class="card"><h2>Embudo</h2>
+<div class="tbl-scroll"><table style="margin-top:10px"><thead><tr><th>Etapa</th><th>Personas</th><th>% paso anterior</th><th>% desde los clics</th><th>Costo c/u</th></tr></thead><tbody>
+<tr><td>Clic a WhatsApp</td><td>15</td><td class="dim">—</td><td>100 %</td><td>$1,31</td></tr>
+<tr><td>Escribió</td><td>1</td><td class="lo">7 %</td><td>7 %</td><td>$19,61</td></tr>
+<tr class="out"><td>Agendó</td><td>0</td><td>0 %</td><td>0 %</td><td>—</td></tr>
+<tr class="out"><td>Asistió</td><td>0</td><td>—</td><td>0 %</td><td>—</td></tr>
+<tr class="out"><td>Compró</td><td>0</td><td>—</td><td>0 %</td><td>—</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card"><h2>Día por día</h2>
+<div class="tbl-scroll"><table class="mid" style="margin-top:10px"><thead><tr><th>Día</th><th>Conv. landing</th><th>Clic WA</th><th>Costo clic WA</th><th>Visitas landing</th><th>Carga landing</th><th>Gasto</th></tr></thead><tbody>
+<tr><td>Sáb 19</td><td>14 %</td><td>5</td><td>$0,93</td><td>37</td><td>86 %</td><td>$5</td></tr>
+<tr><td>Dom 20</td><td class="lo">4 %</td><td>2</td><td class="lo">$4,36</td><td>52</td><td class="lo">79 %</td><td>$9</td></tr>
+<tr><td>Lun 21</td><td class="hi">22 %</td><td>7</td><td class="hi">$0,88</td><td>32</td><td class="lo">57 %</td><td>$6</td></tr>
+<tr><td>Mar 22</td><td>100 %</td><td>1</td><td>$0,10</td><td>1</td><td>100 %</td><td>$0</td></tr>
+<tr class="tot"><td>Total WhatsApp</td><td>12 %</td><td>15</td><td>$1,31</td><td>122</td><td>73 %</td><td>$20</td></tr>
+<tr><td>Mar 22 · formulario</td><td>—</td><td>—</td><td>—</td><td>27</td><td class="lo">69 %</td><td>$5</td></tr>
+<tr><td>Mié 23 · formulario</td><td>—</td><td>—</td><td>—</td><td>49</td><td>80 %</td><td>$7</td></tr>
+<tr class="out"><td>Jue 24* · formulario</td><td>—</td><td>—</td><td>—</td><td>5</td><td>—</td><td>$0</td></tr>
+<tr class="tot"><td>Total formulario</td><td>—</td><td>—</td><td>—</td><td>81</td><td>77 %</td><td>$12</td></tr>
+</tbody></table></div>
+</section>
+
+
+<section class="card"><h2>Anuncios <span class="chip">pocos datos todavía</span></h2>
+<div class="tbl-scroll"><table class="mid" style="margin-top:10px"><thead><tr><th>Anuncio</th><th>Gasto</th><th>Visitas landing</th><th>Clic WA</th><th>Conv. landing</th><th>Costo clic WA</th><th>Lectura</th></tr></thead><tbody>
+<tr><td>04 Foto Richie formulario</td><td>$9</td><td>67</td><td>—</td><td>—</td><td>—</td><td><span class="tag good">Sigue</span></td></tr>
+<tr><td>05 Foto motos formulario</td><td>$2</td><td>8</td><td>—</td><td>—</td><td>—</td><td><span class="tag wait">Pocos datos</span></td></tr>
+<tr><td>06 Cartas formulario</td><td>$1</td><td>2</td><td>—</td><td>—</td><td>—</td><td><span class="tag wait">Pocos datos</span></td></tr>
+<tr><td>08 Video tomas reales formulario</td><td>$0</td><td>4</td><td>—</td><td>—</td><td>—</td><td><span class="tag wait">Pocos datos</span></td></tr>
+<tr><td>02 Foto Richie</td><td>$16</td><td>94</td><td>12</td><td>13 %</td><td>$1,35</td><td><span class="tag off">Pausado</span></td></tr>
+<tr><td>03 Cartas</td><td>$2</td><td>22</td><td>2</td><td>9 %</td><td>$1,11</td><td><span class="tag off">Pausado</span></td></tr>
+<tr><td>01 Video animado</td><td>$1</td><td>6</td><td>1</td><td>17 %</td><td>$1,20</td><td><span class="tag off">Pausado</span></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card"><h2>Lo que estamos haciendo</h2>
+<ol class="steps">
+<li><span class="n">1</span><p><b>La campaña con formulario sigue activa</b> ($5 al día): lleva $12,25, 81 visitas y 0 registros. La de WhatsApp está pausada desde el 22 dic.</p></li>
+<li><span class="n">2</span><p><b>El punto a revisar es la página de registro:</b> del 23 dic a hoy llegaron 54 visitas, todas después de poner el formulario arriba en celular, y ninguna se registró.</p></li>
+<li><span class="n">3</span><p><b>La carga de la página mejoró:</b> ayer la vio el 80 % de los que hicieron clic; el martes, el 69 %.</p></li>
+<li><span class="n">4</span><p><b>Regla de corte vigente:</b> si se gastan COP 200.000 sin venta, se para y se revisa la oferta.</p></li>
+</ol>
+</section>
+
+<footer>
+<span>Fuente: Meta Ads (carga diaria con Adveronix) y registro del embudo en GoHighLevel. Campaña [PRODCONT].</span>
+<span>La inversión de la tarjeta suma las dos campañas (WhatsApp $19,61 y formulario $12,25). Las demás tarjetas y el embudo son de la de WhatsApp; la de formulario no lleva clics a WhatsApp.</span>
+<span>Cifras en USD, salvo el precio y la regla de corte (COP).</span>
+<span>* Día en curso al momento del corte: no entra en la lectura (las visitas a la landing de hoy pueden llegar incompletas).</span>
+</footer>
+
+</div></body></html>
