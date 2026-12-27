@@ -147,3 +147,21 @@
 #lcr .lista b.si{color:var(--cian)}
 #lcr .lista b.no{color:#ff8a96}
 #lcr.claro .lista b.no{color:#d63a4c}
+/* checklist por proceso */
+#lcr .checks{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--linea)}
+#lcr .chk{font:inherit;font-size:15.5px;text-align:left;color:var(--texto);background:transparent;border:1px solid var(--linea);border-radius:12px;padding:12px 14px 12px 46px;cursor:pointer;position:relative;transition:.15s;min-width:0}
+#lcr .chk::before{content:'';position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;border:1.5px solid var(--suave);border-radius:6px}
+#lcr .chk:hover{border-color:var(--azul)}
+#lcr .chk.on{border-color:rgba(63,208,255,.6);background:rgba(47,107,255,.14)}
+#lcr .chk.on::before{content:'\2713';background:linear-gradient(120deg,var(--azul),var(--cian));border-color:transparent;color:#fff;font-weight:700;font-size:14px;line-height:20px;text-align:center}
+#lcr .procs{list-style:none;margin:16px auto 0;padding:0;max-width:560px;text-align:left;display:grid;gap:10px}
+#lcr .procs li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:12px 14px 12px 40px;border:1px solid var(--linea);border-radius:12px;position:relative}
+#lcr .procs li b{font-size:15.5px;min-width:0}
+#lcr .procs li small{color:var(--suave);font-size:13.5px}
+#lcr .procs li span{grid-column:1/-1;font-size:14.5px;color:#c9d6f2}
+#lcr .procs li::before{position:absolute;left:14px;top:12px;font-weight:700}
+#lcr .procs li.ok::before{content:'\2713';color:var(--cian)}
+#lcr .procs li.casi::before{content:'\2022';color:#ffc857}
+#lcr .procs li.no::before{content:'\2715';color:#ff6b7a}
+#lcr.claro .chk{color:#0b1530}
+#lcr.claro .procs li span{color:#33425f}

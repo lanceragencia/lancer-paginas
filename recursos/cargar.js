@@ -1,8 +1,9 @@
 /*
   Recursos \u00b7 Cristhian Nu\u00f1ez \u00b7 Lancer Agencia
-  Una sola p\u00e1gina de GHL (lanceragency.co/recursos-page) muestra cualquier recurso seg\u00fan el link:
+  Una sola p\u00e1gina de GHL (lanceragency.co/recursos) muestra cualquier recurso seg\u00fan el link:
     ?r=costo
     ?r=sistema
+    ?r=orden
   Sin ?r muestra la lista. Para agregar uno nuevo: crear recursos/<nombre>.html y sumarlo a RECURSOS.
 */
 (function () {
@@ -14,6 +15,7 @@
     RECURSOS: {
       costo: 'Las 3 se\u00f1ales que deber\u00edas estar midiendo y casi nadie mide',
       sistema: 'Las 5 preguntas que le har\u00eda a tu equipo',
+      orden: 'El checklist para organizar tus procesos antes de automatizar',
       angulos: 'Matriz de \u00e1ngulos para anuncios',
       reels: 'Matriz de \u00e1ngulos para reels'
     }
@@ -141,6 +143,44 @@
       o('faltan').innerHTML = tarjetas.filter(function (t) { return estado[t.getAttribute('data-senal')] !== 'si'; })
         .map(function (t) { return '<li>' + esc(t.getAttribute('data-falta')) + '</li>'; }).join('');
       pxUnaVez('CompletoRecurso', { si: si });
+    }
+  }
+
+  /* ---- checklist (casillas por proceso, estado por proceso) ---- */
+  function checklist(w) {
+    var procs = [].slice.call(w.querySelectorAll('[data-proc]')), tocados = {};
+    var o = function (n) { return w.querySelector('[data-out="' + n + '"]'); };
+    procs.forEach(function (p) {
+      [].forEach.call(p.querySelectorAll('.chk'), function (b) {
+        b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', function () {
+          var on = !b.classList.contains('on');
+          b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          tocados[p.getAttribute('data-proc')] = 1;
+          pxUnaVez('UsoRecurso', { parte: 'marcar' });
+          pintar();
+        });
+      });
+    });
+    function estado(n, t) {
+      if (n === t) return ['ok', 'Listo para automatizar'];
+      if (n >= t / 2) return ['casi', 'Define lo que falta primero'];
+      return ['no', 'Todav\u00eda automatizar\u00edas tu desorden'];
+    }
+    function pintar() {
+      o('resultado').classList.remove('oculto');
+      var listos = [];
+      o('procs').innerHTML = procs.map(function (p) {
+        var t = p.querySelectorAll('.chk').length, n = p.querySelectorAll('.chk.on').length, e = estado(n, t);
+        if (e[0] === 'ok') listos.push(p.getAttribute('data-nombre'));
+        return '<li class="' + e[0] + '"><b>' + esc(p.getAttribute('data-nombre')) + '</b> <small>' + n + ' de ' + t + '</small><span>' + e[1] + '</span></li>';
+      }).join('');
+      var total = procs.length;
+      o('conteo').textContent = listos.length + ' de ' + total + ' procesos listos para automatizar';
+      o('lectura').textContent = listos.length === total ? 'Tus 5 procesos est\u00e1n definidos. Ya puedes automatizarlos con IA, sin perder tu sello.'
+        : listos.length ? 'Empieza a automatizar por: ' + listos.join(', ') + '. Los dem\u00e1s, ord\u00e9nalos primero.'
+        : 'Todav\u00eda ninguno est\u00e1 listo. Si automatizas hoy, automatizas tu desorden. Empieza por definir lo que no marcaste.';
+      if (Object.keys(tocados).length === total) pxUnaVez('CompletoRecurso', { listos: listos.length });
     }
   }
 
@@ -274,6 +314,7 @@
     [].forEach.call(raiz.querySelectorAll('[data-widget="cpl"]'), cpl);
     [].forEach.call(raiz.querySelectorAll('[data-widget="senales"]'), senales);
     [].forEach.call(raiz.querySelectorAll('[data-widget="preguntas"]'), preguntas);
+    [].forEach.call(raiz.querySelectorAll('[data-widget="checklist"]'), checklist);
     [].forEach.call(raiz.querySelectorAll('[data-widget="matriz"]'), matriz);
     [].forEach.call(raiz.querySelectorAll('[data-ir]'), function (a) { a.href = location.pathname + '?r=' + a.getAttribute('data-ir'); a.target = '_top'; a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-ir') }); }); });
     [].forEach.call(raiz.querySelectorAll('[data-lc="otro"]'), function (a) { a.addEventListener('click', function () { px('ClicOtroRecurso', { destino: a.getAttribute('data-r') }); }); });
