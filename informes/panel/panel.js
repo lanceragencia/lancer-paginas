@@ -9,7 +9,7 @@ window.LancerPanel = function (cont, BASE) {
   'use strict';
   var CADA = 10 * 60 * 1000;
   var IC = {
-    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', cerrar: '<path d="M9 6l6 6-6 6"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', cerrar: '<path d="M15 6l-6 6 6 6"/>',
     resumen: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
     produccion: '<rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 11l6-3.5v9L15 13"/>',
     reels: '<rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10.5 9.2l4 2.8-4 2.8z"/>',

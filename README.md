@@ -84,7 +84,7 @@ El diseño y los datos están separados. **Para actualizar el informe solo se ca
 
 Columnas de `metricas.csv`: `v3s` = reproducciones de 3 s, `v15s` = ThruPlay. Producción sale de la pestaña Extraccion Meta de su hoja (`clics` = Link, `visitas` = Landing, `clics_wa` = Contactos); los reels, de Meta por conjunto y día.
 
-Actualizar: `python3 informes/panel/actualizar.py nuevas.csv --corte AAAA-MM-DDTHH:MM --total campaña=gasto`. Reemplaza o agrega filas y no guarda nada si el gasto no cuadra con Meta.
+Actualizar: `python3 informes/panel/actualizar.py nuevas.csv --corte AAAA-MM-DDTHH:MM --total campaña=gasto`. Primero se edita `info.json` y después se corre. Reemplaza o agrega filas, revisa los dos archivos y no guarda nada si el gasto no cuadra con Meta, si falta una campaña o un reel, o si hay un correo o teléfono. Un cambio que solo toca datos no necesita capturas; uno de diseño sí (420 y 1280 px).
 
 Campaña nueva: se agrega en `campanas` de `info.json` y sus filas en `metricas.csv`. Aparece sola en Resumen y Por días; una sección propia sí se arma en `panel.js`.
 
