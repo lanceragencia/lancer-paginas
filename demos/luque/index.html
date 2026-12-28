@@ -171,7 +171,7 @@ const hiss=(t,d,v)=>{const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=
 const SND={
  lead(){const f=pick([659,784,880]);tone(f,0,.22,.3);tone(f*2,.0,.12,.09);tone(f*1.5,.08,.26,.2)},
  wa(){tone(520,0,.09,.22,'sine',760);tone(780,.1,.12,.22,'sine',1080)},
- spend(){const o=out,g=ac.createGain();g.gain.value=.5;g.connect(o);out=g;SND.sale();out=o},
+ spend(){tone(95,0,.16,.55,'sine',52);tone(82,.17,.2,.4,'sine',46)},
  click(){tone(1500,0,.04,.1,'square')},
  sale(){hiss(0,.07,.35);hiss(.1,.09,.4);[1319,1976].forEach((f,i)=>{tone(f,.13+i*.09,.75,.26);tone(f*2.01,.13+i*.09,.4,.09)});for(let i=0;i<6;i++)tone(2300+R()*1500,.35+i*.075,.12,.07)},
  bad(){[0,.36].forEach(t=>{tone(440,t,.16,.16,'sawtooth');tone(311,t+.16,.18,.16,'sawtooth')})},
