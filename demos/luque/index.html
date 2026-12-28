@@ -134,6 +134,8 @@ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}section{scroll-marg
 #bar>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:420px;margin:0 auto;gap:2px}
 #bar button{flex-direction:column;justify-content:center;gap:4px;min-height:54px;padding:4px 0;background:none;border:0;border-radius:10px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.1;text-align:center}#bar #tog{display:none}#bar button svg{width:21px;height:21px}#bar button:hover{color:var(--text)}
 #bar [aria-current]{background:#3A3220;color:#F0C458}
+/* Flecha: esta caja se desliza a la derecha */
+section.card{position:relative}section.card.more::after{content:"";position:absolute;top:18px;right:16px;width:22px;height:22px;background:var(--mint);-webkit-mask:var(--fl) center/contain no-repeat;mask:var(--fl) center/contain no-repeat;--fl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E");animation:nudge 1.6s ease-in-out infinite;pointer-events:none}@keyframes nudge{50%{transform:translateX(5px)}}
 @media(max-width:899px){.logo{width:150px}}.ads th:nth-child(2),.ads td:nth-child(2){text-align:left}@media(max-width:480px){.kpi .eyebrow{font-size:min(10px,2.500vw);letter-spacing:.06em;white-space:nowrap}h1{font-size:clamp(20px,6.100vw,26px)}.f .of{white-space:nowrap;font-size:min(11px,2.550vw)}}
 /* En computador el menú va a la izquierda y se puede minimizar */
 @media(min-width:900px){body{padding-bottom:56px;padding-left:244px}body.min{padding-left:92px}
@@ -166,11 +168,10 @@ const IC={
 let ac=null,on=false,out;
 const tone=(f,t,d,v,type='sine',f2)=>{const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(out);o.start(s);o.stop(s+d+.02)};
 const hiss=(t,d,v)=>{const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(R()*2-1)*(1-i/a.length);const s=ac.createBufferSource(),h=ac.createBiquadFilter(),g=ac.createGain();h.type='highpass';h.frequency.value=4200;g.gain.value=v;s.buffer=b;s.connect(h).connect(g).connect(out);s.start(ac.currentTime+t)};
-const clink=(t,f,v)=>{const s=ac.currentTime+t;[[1,1,.34],[1.012,.5,.3],[1.73,.7,.22],[2.33,.5,.15],[3.1,.22,.07]].forEach(([m,a,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v*a*.55,s+.0015);g.gain.exponentialRampToValueAtTime(.0001,s+d*(.45+v*3));o.connect(g).connect(out);o.start(s);o.stop(s+d*(.45+v*3)+.02)});hiss(t,.012,v*.3)};
 const SND={
  lead(){const f=pick([659,784,880]);tone(f,0,.22,.3);tone(f*2,.0,.12,.09);tone(f*1.5,.08,.26,.2)},
  wa(){tone(520,0,.09,.22,'sine',760);tone(780,.1,.12,.22,'sine',1080)},
- spend(){const k=.94+R()*.12;[[0,2950,.2],[.085,3380,.15],[.2,2950,.12],[.27,3380,.08],[.325,2950,.06],[.365,3380,.04]].forEach(h=>clink(h[0],h[1]*k,h[2]))},
+ spend(){const o=out,g=ac.createGain();g.gain.value=.5;g.connect(o);out=g;SND.sale();out=o},
  click(){tone(1500,0,.04,.1,'square')},
  sale(){hiss(0,.07,.35);hiss(.1,.09,.4);[1319,1976].forEach((f,i)=>{tone(f,.13+i*.09,.75,.26);tone(f*2.01,.13+i*.09,.4,.09)});for(let i=0;i<6;i++)tone(2300+R()*1500,.35+i*.075,.12,.07)},
  bad(){[0,.36].forEach(t=>{tone(440,t,.16,.16,'sawtooth');tone(311,t+.16,.18,.16,'sawtooth')})},
@@ -297,7 +298,7 @@ function upd(){
   morph('mk',`<div class="bars">${S.mk.map(m=>`<div class="bar-row"><span class="lbl">${m[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${m[2]/m[1]/mx*100}%"></div><div class="ref" style="left:${k/mx*100}%"></div></div><span class="num">${c2(m[2]/m[1])}</span></div>`).join('')}</div>`+tbl(['País','Leads','CPL','Inversión','Estado'],S.mk.map(m=>row([m[0],n0(m[1]),c2(m[2]/m[1]),usd(m[2]),tag(m[3])]))));
   morph('ch',`<div class="split"><div style="width:${S.ch[0][1]/t.l*100}%;background:var(--mint)"></div><div style="width:${S.ch[1][1]/t.l*100}%;background:#7D6835"></div></div><p class="legend">${S.ch.map((c,i)=>`<span><i class="sw" style="background:${i?'#7D6835':'var(--mint)'}"></i>${c[0]} · ${n0(c[1])} (${pc(c[1]/t.l)})</span>`).join('')}</p>`+tbl(['Fuente','Leads','CPL','Inversión','% inversión'],[...S.ch.map(c=>row([c[0],n0(c[1]),c2(c[2]/c[1]),usd(c[2]),pc(c[2]/t.g)])),row(['Total',n0(t.l),c2(k),usd(t.g),'100 %'],'tot')]));
   morph('an',tbl(['Anuncio','Estado','Leads','CPL','Inversión','CVR form','CTR','% inversión'],[...S.ads.map(a=>row([a[0],tag(a[3]),n0(a[1]),c2(a[2]/a[1]),usd(a[2]),pc(a[1]/a[4]),d1(a[4]/a[5]*100)+' %',pc(a[2]/t.g)],a[3]===X?'out':'')),row(['Total','',n0(t.l),c2(k),usd(t.g),pc(t.l/sum(S.ads,4)),d1(sum(S.ads,4)/sum(S.ads,5)*100)+' %','100 %'],'tot')],'wide ads'))}
- check()}
+ more();check()}
 
 /* ---------- Ritmo ---------- */
 function step(){let w=1500+R()*900;
@@ -310,6 +311,8 @@ function go(s,z){scene=s;if(z)st[s]=0;clearTimeout(timer);cur='';recover=false;s
 const clk=()=>{const d=new Date();$('cut').textContent='En vivo · '+d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});};
 
 const BB=[...document.querySelectorAll('#bar [data-s]')],rail=m=>{document.body.classList.toggle('min',m);const t=m?'Abrir el menú':'Minimizar el menú';$('tog').title=t;$('tog').setAttribute('aria-label',t);$('tog').setAttribute('aria-expanded',!m);$('togp').setAttribute('d',m?'M4 6h16M4 12h16M4 18h16':'M15 6l-6 6 6 6');if(!scene&&hp)drawHill(hp)};
+const more=()=>document.querySelectorAll('.tbl-scroll').forEach(t=>t.closest('section').classList.toggle('more',t.scrollWidth-t.clientWidth-t.scrollLeft>6));
+document.addEventListener('scroll',e=>{if(e.target.className==='tbl-scroll')more()},true);addEventListener('resize',more);document.fonts&&document.fonts.ready.then(more);
 function spy(){BB.forEach(b=>+b.dataset.s===scene?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
 BB.forEach(b=>b.onclick=()=>{const s=+b.dataset.s;if(scene!==s)go(s);scrollTo(0,0)});$('tog').onclick=()=>rail(!document.body.classList.contains('min'));rail(false);
 
