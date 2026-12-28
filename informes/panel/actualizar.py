@@ -5,7 +5,8 @@
 
 nuevas.csv lleva las mismas columnas de metricas.csv. Si ya existe esa pieza en ese día y campaña,
 se reemplaza; si no, se agrega. --total compara la suma de una campaña con el gasto que muestra Meta
-(margen de 5 centavos, por redondeo) y, si no cuadra, no guarda nada.
+(margen de 5 centavos, por redondeo). También revisa info.json, así que ese archivo se edita antes.
+Si algo no cuadra, no guarda nada.
 """
 import argparse, csv, json, pathlib, re, sys
 
@@ -17,6 +18,31 @@ def leer(ruta):
     with open(ruta, encoding="utf-8", newline="") as f:
         r = csv.DictReader(f)
         return r.fieldnames, list(r)
+
+
+def revisar(info, filas):
+    """Devuelve los errores de info.json frente a la base, para no publicar algo que se vea mal."""
+    e = []
+    usadas = {r["campana"] for r in filas}
+    for c, x in info["campanas"].items():
+        if c not in usadas:
+            e.append(f"{c} está en info.json y no tiene filas en la base")
+        for k in ("nombre", "corto", "estado", "inicio", "fin", "color"):
+            if not x.get(k):
+                e.append(f"A {c} le falta '{k}'")
+    e += [f"{c} tiene filas en la base y no está en info.json" for c in usadas - set(info["campanas"])]
+    reels = {r["id"] for r in info["reels"]}
+    e += [f"{p} tiene pauta y no está en 'reels' de info.json" for p in {r["pieza"] for r in filas if r["campana"] == "angulos"} - reels]
+    for c, etapas in info["embudo"].items():
+        v = list(etapas.values())
+        if any(b > a for a, b in zip(v, v[1:])):
+            e.append(f"El embudo de {c} tiene una etapa mayor que la anterior: {etapas}")
+    for c, notas in info["notas"].items():
+        if len(notas) > 4:
+            e.append(f"Las notas de {c} pasan de 4")
+    if re.search(r"[\w.+-]+@[\w-]+\.\w+|\+?57\s?3\d{2}|\b3\d{9}\b", json.dumps(info, ensure_ascii=False)):
+        e.append("info.json parece tener un correo o un teléfono: el repositorio es público")
+    return e
 
 
 def main():
@@ -54,6 +80,10 @@ def main():
         s = sum(float(r["gasto"] or 0) for r in tabla.values() if r["campana"] == c)
         if abs(s - float(g)) > 0.05:
             sys.exit(f"No cuadra {c}: la base suma {s:.2f} y Meta dice {g}. No se guardó nada.")
+
+    errores = revisar(info, list(tabla.values()))
+    if errores:
+        sys.exit("No se guardó nada:\n- " + "\n- ".join(errores))
 
     with open(BASE, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, cols, lineterminator="\n")
