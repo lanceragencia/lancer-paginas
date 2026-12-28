@@ -285,7 +285,7 @@ function upd(){
   put('v2',D(ro));$('o2').textContent=`Meta: ${D(rg)} · ${pc(ro/rg)}`;$('m2').style.width=w(ro/rg);$('q2').textContent=`${usd(S.inv)} invertidos`;
   const N=['Clase 1','Clase 2','Clase 3','Clase 4 · Venta'],mx=S.cl[0];
   morph('cla',`<div class="bars">${S.cl.map((x,i)=>`<div class="bar-row"><span class="lbl">Clase ${i+1}</span><div class="bar-track"><div class="bar-fill" style="width:${x/mx*100}%"></div></div><span class="num">${n0(x)}</span></div>`).join('')}</div>`+tbl(['Clase','Asistentes','% de leads','% clase anterior','Estado'],S.cl.map((x,i)=>row([N[i],n0(x),D(x/S.leads*100)+' %',i?pc(x/S.cl[i-1]):['—','dim'],tag(i<3?['Cerrada','wait']:['En vivo','good'])])),'mid'));
-  const F=[['Leads',S.leads],['Entró al grupo',S.grp],['Asistió a la clase 1',S.cl[0]],['Llegó a la clase 4',A],['Clic al pago',S.pay],['Compró',S.sales]];
+  const F=[['Leads',S.leads],['Entró al grupo',S.grp],['Asistió a la clase 1',S.cl[0]],['Asistió a la clase 2',S.cl[1]],['Asistió a la clase 3',S.cl[2]],['Asistió a la clase 4',A],['Clic al pago',S.pay],['Compró',S.sales]];
   morph('fun',tbl(['Etapa','Personas','% paso anterior','% desde leads'],F.map((r,i)=>row([r[0],n0(r[1]),i?pc(r[1]/F[i-1][1]):['—','dim'],i?(r[1]/S.leads*100).toFixed(r[1]/S.leads<.01?2:1).replace('.',',')+' %':'100 %'])),'mid'));
   morph('com',rm('Compra',S.com,9000,1))}
  else{const t=T(),k=t.g/t.l,ov=k>REF,left=CAP-t.g;
