@@ -113,7 +113,7 @@
       /* Estas dos cajas las arma form_embed.js y mueve el formulario adentro, con lo que se carga dos veces y se borra lo que alguien
          ya haya escrito. Si ya existen con estos id, no lo mueve: una sola carga. */
       var ext = document.createElement('div'), int = document.createElement('div');
-      ext.id = f.id + '-div'; ext.className = 'ep-iFrameContainer'; int.id = f.id + '-wrapper'; int.className = 'ep-wrapper';
+      ext.id = f.id + '-div'; int.id = f.id + '-wrapper'; int.className = 'ep-wrapper';
       int.appendChild(f); ext.appendChild(int); cont.appendChild(ext);
       var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(s);
     } else {
