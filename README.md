@@ -70,18 +70,29 @@ Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
 
 **Pendiente (19 dic 2026):** la Matriz para reels cierra por ahora con la Radiografía. Cuando exista el link del producto Ángulos, cambiar la primera línea de `recursos/reels.html` por: `data-oferta-etiqueta="Ángulos" data-oferta-titulo="¿Quieres que lo hagamos contigo?" data-oferta-url="<link>" data-oferta-boton="Quiero Ángulos" data-oferta-nota="Investigación, guiones y prueba con reels." data-frase="En Ángulos encontramos tus ángulos con lo que dicen tus compradores, te escribimos los guiones y los probamos con reels y poca pauta hasta tener tu ángulo ganador."`
 
-## Informes de pauta
+## Informes de pauta: panel de métricas
 
-Informes diarios de la pauta de Meta (skill informe-pauta), sin indexar en buscadores. Solo los de Lancer: los de clientes no se publican aquí porque el repositorio es público.
+Un solo panel con todas las campañas de Lancer, sin indexar en buscadores. Los de clientes no se publican aquí porque el repositorio es público, y tampoco nombres, teléfonos ni correos de prospectos: solo cantidades.
 
-Carpeta `informes/produccion-contenido/`:
-- `index.html`: inicio, con un botón grande al informe en tiempo real y la lista de informes diarios (el más reciente arriba, debajo del comentario `INFORMES`).
-- `actual.html`: el informe en tiempo real. La tarea de las 8:05 a. m. lo reemplaza cada día; se refresca solo cada 10 minutos.
-- `AAAA-MM-DD.html`: el informe de cada corte.
+El diseño y los datos están separados. **Para actualizar el informe solo se cambian los datos**, en `informes/panel/`:
 
-Vista directa: https://lanceragencia.github.io/lancer-paginas/informes/produccion-contenido/
+| Archivo | Qué tiene | Cuándo se toca |
+|---|---|---|
+| `metricas.csv` | La base: una fila por día, campaña y pieza | Cada día, con `actualizar.py` |
+| `info.json` | Hora de corte, campañas (estado, fechas, presupuesto, color), embudo, orgánico de los reels, etiquetas y notas | Cuando algo cambie |
+| `panel.js`, `panel.css` | El diseño. Calcula todos los totales, porcentajes y costos | Solo para cambiar el diseño |
 
-En GHL: página `lanceragency.co/informes-produccion` con un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0). `informes/cargar.js` lo monta en un shadow DOM (los estilos no se mezclan con GHL) y cambia los links a `?i=actual` o `?i=AAAA-MM-DD`:
+Columnas de `metricas.csv`: `v3s` = reproducciones de 3 s, `v15s` = ThruPlay. Producción sale de la pestaña Extraccion Meta de su hoja (`clics` = Link, `visitas` = Landing, `clics_wa` = Contactos); los reels, de Meta por conjunto y día.
+
+Actualizar: `python3 informes/panel/actualizar.py nuevas.csv --corte AAAA-MM-DDTHH:MM --total campaña=gasto`. Reemplaza o agrega filas y no guarda nada si el gasto no cuadra con Meta.
+
+Campaña nueva: se agrega en `campanas` de `info.json` y sus filas en `metricas.csv`. Aparece sola en Resumen y Por días; una sección propia sí se arma en `panel.js`.
+
+Informes anteriores (fijos, no se actualizan): `informes/produccion-contenido/AAAA-MM-DD.html` y `informes/reels/AAAA-MM-DD.html`.
+
+Vista directa: https://lanceragencia.github.io/lancer-paginas/informes/panel/
+
+En GHL: página `lanceragency.co/informes-produccion` con un solo elemento **Código personalizado** (sección y fila en "Full width", padding 0). `informes/cargar.js` lo monta en un shadow DOM (los estilos no se mezclan con GHL). `?i=` elige la sección (`resumen`, `produccion`, `reels`, `dias`, `archivo`) o un informe anterior (`AAAA-MM-DD`, `reels-AAAA-MM-DD`):
 
 ```html
 <div id="lancer-informes" data-informe="produccion-contenido"></div>
