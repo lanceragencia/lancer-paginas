@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Informe orgánico · Prueba de ángulos · Lancer</title>
+<style>
+:root{--bg:#050B1F;--surface:#0A1736;--surface-2:#0F1F45;--line:#1F3363;--text:#E9F0FF;--muted:#9FB1D6;--mint:#3FD0FF;--gold:#DAC38B;--red:#F0857D;--frozen:#7F8FB0;--absence:#EDCDCC}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Manrope","DM Sans",Arial,Helvetica,"Noto Color Emoji",sans-serif;font-size:13px;line-height:1.5;padding:20px 14px 32px}
+.wrap{max-width:420px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.brand{font-weight:700;letter-spacing:-.3px}.brand span{color:var(--mint)}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:500;letter-spacing:-1px;margin:6px 0 4px}
+h2{font-size:16px;font-weight:600;letter-spacing:-.3px;margin-bottom:4px}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:9px;padding:4px 9px;font-size:11px;color:var(--muted);background:var(--surface)}
+h2 .chip{margin-left:6px;font-weight:500;vertical-align:middle}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.grid{display:grid;gap:12px}.g4{grid-template-columns:1fr 1fr}.inv{grid-column:1/-1}
+section{margin-top:16px}
+.kpi .val{font-size:24px;font-weight:600;letter-spacing:-.8px;margin:6px 0 2px}
+.kpi .of{color:var(--muted);font-size:11px}
+.meter{position:relative;height:8px;background:rgba(233,240,255,.14);border-radius:4px;margin-top:12px;overflow:hidden}
+.meter span{display:block;height:100%;background:var(--mint);border-radius:4px}
+.meter.under span{background:var(--gold)}
+.meter i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.plan span{border:1px solid var(--line);border-radius:8px;padding:2px 8px}.plan b{color:var(--text);font-weight:600}
+.keys{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;color:var(--muted)}
+.tag{display:inline-flex;font-size:10px;font-weight:600;border-radius:9px;padding:2px 7px;border:1px solid var(--line);white-space:nowrap}
+.tag.good{color:var(--mint)}.tag.watch{color:var(--gold)}.tag.off{color:var(--absence)}.tag.wait{color:var(--frozen)}
+table{width:100%;border-collapse:collapse}
+th{font-size:9px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:12px}
+tr:last-child td{border-bottom:none}tr.tot td{font-weight:600;border-top:1px solid var(--line)}
+td.hi{color:var(--mint);font-weight:600}td.lo{color:var(--gold);font-weight:600}.dim{color:var(--muted)}
+tr.out td{color:var(--muted)}
+.callout{border-left:2px solid var(--mint);padding:4px 0 4px 12px;margin-top:12px;color:var(--muted)}.callout b{color:var(--text)}
+.sub{color:var(--muted)}.sub b{color:var(--text)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:10px}
+.steps .n{width:24px;height:24px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mint)}
+.steps p{color:var(--muted);font-size:12.5px}.steps b{color:var(--text)}
+details.read summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+details.read summary::-webkit-details-marker{display:none}
+details.read summary .chev{width:26px;height:26px;border-radius:9px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mint);transition:transform .2s}
+details.read[open] summary .chev{transform:rotate(180deg)}details.read .body{margin-top:10px}
+.tbl-scroll{overflow-x:auto}.wide td,.wide th{white-space:nowrap}.wide{min-width:560px}.mid{min-width:440px}
+.two{display:grid;gap:12px;grid-template-columns:1fr;margin-top:16px}.two>section{margin-top:0}
+footer{margin-top:28px;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:900px){body{padding:40px 28px 56px;font-size:14px}.wrap{max-width:1080px}h1{font-size:34px}.g4{grid-template-columns:repeat(5,1fr);gap:16px}.inv{grid-column:auto}.card{padding:22px;border-radius:18px}.kpi .val{font-size:32px}.kpi .of{font-size:12.5px}th{font-size:10px;padding:8px 10px}td{font-size:13.5px;padding:10px}.two{grid-template-columns:1fr 1fr;gap:16px}}
+</style></head>
+<body><div class="wrap">
+
+<header><div class="brand">Lancer<span>.</span> · Cristhian Nuñez</div><span class="chip">Corte: 21 dic · 11:40 a. m.</span></header>
+
+<p class="plan" style="margin-top:0;margin-bottom:12px"><span><a href="./" style="color:var(--mint);font-weight:600;text-decoration:none">← Todos los informes</a></span></p>
+<div class="eyebrow">Informe orgánico</div>
+<h1>Prueba de ángulos</h1>
+<p class="plan"><span>Período <b>15 dic – 2 ene</b></span><span>Reels <b>9</b></span><span>Ángulos <b>Costo · Sistema · Orden</b></span><span>Presupuesto <b>$27</b></span><span>Pauta <b>$1 al día × 3 días por reel</b></span><span>Gancho meta <b>25 %</b></span><span>Retención meta <b>20 %</b></span></p>
+<p class="keys"><span>🟢 Pauta (Meta)</span><span>⚪ Orgánico (Instagram)</span></p>
+
+<section class="grid g4">
+<div class="card kpi inv"><div class="eyebrow">Inversión</div><div class="val">$4,77</div>
+<div class="of">de $27 · 18 % — faltan $22</div>
+<div class="meter"><span style="width:17.7%"></span></div></div>
+
+<div class="card kpi"><div class="eyebrow">Gancho · 3 s</div><div class="val">7 %</div>
+<div class="of">Referencia: 25 % · orgánico 34 %</div>
+<div class="meter under"><span style="width:17.5%"></span><i style="left:62.5%"></i></div></div>
+
+<div class="card kpi"><div class="eyebrow">Retención · 15 s</div><div class="val">6,5 %</div>
+<div class="of">Referencia: 20 % · 65 de 995</div>
+<div class="meter under"><span style="width:16.3%"></span><i style="left:50%"></i></div></div>
+
+<div class="card kpi"><div class="eyebrow">Seguidores nuevos</div><div class="val">+5</div>
+<div class="of">6 ganados · 1 perdido · 0 por pauta</div></div>
+
+<div class="card kpi"><div class="eyebrow">Comentarios</div><div class="val">2</div>
+<div class="of">0 en la prueba · 0 con palabra clave</div></div>
+</section>
+
+<section class="card"><details class="read"><summary><h2 style="margin:0">Lectura</h2><span class="chev">⌄</span></summary>
+<div class="body"><p class="sub">El reel 1 terminó su pauta: $2,90, gancho de 7 % y retención de 5,6 %. El reel 2, al que le queda un día, retiene mejor (8,1 %) con el mismo gancho. En orgánico, los tres reels de <b>Costo</b> enganchan entre 31 y 36 %. El reel con más alcance y comentarios sigue siendo uno fuera de la prueba: "Lo que más cambió mi negocio…" (296 de alcance, 43 % de gancho y 2 comentarios).</p>
+<div class="callout"><b>Todavía no hay ángulo ganador:</b> hoy salió el primer reel de Sistema y su pauta arranca el 24 dic.</div></div></details></section>
+
+<div class="two">
+<section class="card"><h2>Por ángulo</h2>
+<table><thead><tr><th>Ángulo</th><th>Reels</th><th>Gancho</th><th>Retención</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>Costo</td><td>3</td><td>7 %</td><td>6,5 %</td><td><span class="tag watch">Pocos datos</span></td></tr>
+<tr><td>Sistema</td><td>3</td><td class="dim">—</td><td class="dim">—</td><td><span class="tag wait">Pauta 24 dic</span></td></tr>
+<tr><td>Orden</td><td>3</td><td class="dim">—</td><td class="dim">—</td><td><span class="tag off">Sale 23 dic</span></td></tr>
+</tbody></table></section>
+
+<section class="card"><h2>Lo que estamos haciendo</h2>
+<ul class="steps">
+<li><span class="n">1</span><p><b>Reel 3 de Costo</b> está en pauta desde hoy a las 8:15 a. m.</p></li>
+<li><span class="n">2</span><p><b>Reel 4 de Sistema</b> salió hoy. Su pauta arranca el 24 dic.</p></li>
+<li><span class="n">3</span><p><b>Reel 7 de Orden</b> sale el 23 dic, pero no está programado en Metricool.</p></li>
+</ul></section>
+</div>
+
+<section class="card"><h2>Por reel</h2>
+<div class="tbl-scroll"><table class="wide"><thead><tr><th>Reel</th><th>Ángulo</th><th>Alcance org.</th><th>Gancho org.</th><th>Gancho</th><th>Retención</th><th>Inversión</th><th>Coment.</th><th>Seg. pauta</th><th>Estado</th></tr></thead>
+<tbody>
+<tr><td>1 · Un lead barato…</td><td>Costo</td><td>86</td><td>36 %</td><td class="hi">7 %</td><td>5,6 %</td><td>$2,90</td><td>0</td><td>0</td><td><span class="tag wait">Terminado</span></td></tr>
+<tr><td>2 · El anuncio que más leads trae…</td><td>Costo</td><td>104</td><td>35 %</td><td>6,9 %</td><td class="hi">8,1 %</td><td>$1,87</td><td>0</td><td>0</td><td><span class="tag good">Termina 22 dic</span></td></tr>
+<tr><td>3 · Ponerle preguntas al formulario…</td><td>Costo</td><td>108</td><td>31 %</td><td class="dim">—</td><td class="dim">—</td><td>$0</td><td>0</td><td class="dim">—</td><td><span class="tag good">En pauta</span></td></tr>
+<tr><td>4 · Cambiar de trafficker…</td><td>Sistema</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><span class="tag wait">Pauta 24 dic</span></td></tr>
+<tr><td>5 y 6</td><td>Sistema</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><span class="tag off">Sin programar</span></td></tr>
+<tr><td>7 a 9</td><td>Orden</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><span class="tag off">Sin programar</span></td></tr>
+<tr class="out"><td>No tienes que ser un buen actor</td><td>Fuera</td><td>80</td><td>22 %</td><td>—</td><td>—</td><td>—</td><td>0</td><td>—</td><td></td></tr>
+<tr class="out"><td>Lo que más cambió mi negocio…</td><td>Fuera</td><td>296</td><td>43 %</td><td>—</td><td>—</td><td>—</td><td>2</td><td>—</td><td></td></tr>
+<tr class="tot"><td>Total prueba</td><td></td><td>298</td><td>34 %</td><td>7 %</td><td>6,5 %</td><td>$4,77</td><td>0</td><td>0</td><td></td></tr>
+</tbody></table></div></section>
+
+<footer>
+<span>Fuente: Meta Ads (pauta de los reels) y Metricool (orgánico de Instagram). Cifras en USD.</span>
+<span>Gancho = reproducciones de 3 s ÷ impresiones. Retención = ThruPlay ÷ reproducciones de 3 s. Gancho org. = 100 − tasa de salto.</span>
+<span>Seguidores: los de la cuenta, del 15 al 19 dic (Instagram aún no reporta el 20 y 21). Seg. pauta: los que Meta atribuye a cada anuncio. El reel 3 todavía no tiene datos de pauta.</span>
+</footer>
+</div></body></html>
