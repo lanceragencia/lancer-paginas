@@ -12,7 +12,7 @@
     MENSAJE: 'Hola Cristhian, vi la p\u00e1gina de Producci\u00f3n de contenido y quiero m\u00e1s informaci\u00f3n.',
     /* Versi\u00f3n con formulario (data-modo="registro" y data-modo="gracias" en el contenedor) */
     FORMULARIO: 'fccNfJiM3EVyhbR5NCDk', /* formulario "PRODCONT - Registro V2" de GHL. Las UTM de la URL pasan a sus campos ocultos */
-    ALTO_FORMULARIO: 360,
+    ALTO_FORMULARIO: 335,
     MENSAJE_GRACIAS: 'Hola Cristhian, ya dej\u00e9 mis datos en la p\u00e1gina y quiero agendar mi tarde de grabaci\u00f3n.', /* sin "Producci\u00f3n de contenido": ese texto dispara el workflow 01 y mandar\u00eda otro Lead */
     FIN_BONO: '2026-12-31T23:59:59-05:00',
     VIDEOS: [
@@ -102,12 +102,19 @@
     primero.parentNode.replaceChild(caja, primero); if (precio) caja.parentNode.insertBefore(precio, caja);
     var cont = caja.querySelector('.reg-c');
     if (CONFIG.FORMULARIO) {
+      /* mientras carga el formulario de GHL se ve este dibujo con las mismas medidas. No son campos: no se puede escribir en \u00e9l.
+         El formulario real tiene fondo s\u00f3lido y va encima, as\u00ed que lo tapa apenas aparece. */
+      cont.innerHTML = '<div class="espera" aria-hidden="true"><i>Tu nombre*</i><i class="tel"><b></b>Tu WhatsApp*</i><i>\u00bfA qu\u00e9 te dedicas?*</i><u>Quiero mis 15 videos</u></div>';
       var f = document.createElement('iframe');
       f.src = 'https://api.leadconnectorhq.com/widget/form/' + CONFIG.FORMULARIO + location.search;
       f.id = 'inline-' + CONFIG.FORMULARIO; f.title = 'Formulario de registro'; f.setAttribute('data-form-id', CONFIG.FORMULARIO);
       f.setAttribute('data-layout', "{'id':'INLINE'}"); f.setAttribute('data-height', CONFIG.ALTO_FORMULARIO);
       f.style.cssText = 'width:100%;border:0;display:block;height:' + CONFIG.ALTO_FORMULARIO + 'px';
-      cont.appendChild(f);
+      /* Estas dos cajas las arma form_embed.js y mueve el formulario adentro, con lo que se carga dos veces y se borra lo que alguien
+         ya haya escrito. Si ya existen con estos id, no lo mueve: una sola carga. */
+      var ext = document.createElement('div'), int = document.createElement('div');
+      ext.id = f.id + '-div'; ext.className = 'ep-iFrameContainer'; int.id = f.id + '-wrapper'; int.className = 'ep-wrapper';
+      int.appendChild(f); ext.appendChild(int); cont.appendChild(ext);
       var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; document.body.appendChild(s);
     } else {
       cont.innerHTML = '<form class="muestra"><label>Nombre<input type="text" placeholder="Tu nombre" autocomplete="name"></label>' +
@@ -157,6 +164,7 @@
   function iniciar() {
     var c = document.getElementById('lancer-produccion');
     var modo = (c && c.getAttribute('data-modo')) || '';
+    if (modo === 'registro') ['https://api.leadconnectorhq.com', 'https://link.msgsndr.com'].forEach(function (u) { var k = document.createElement('link'); k.rel = 'preconnect'; k.href = u; document.head.appendChild(k); });
     pixel(); clarity(modo);
     if (!document.getElementById('lpc-fuentes')) {
       var l = document.createElement('link'); l.id = 'lpc-fuentes'; l.rel = 'stylesheet';

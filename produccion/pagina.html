@@ -106,6 +106,16 @@
 /* formulario (solo en la versión con data-modo="registro") */
 #lpc .registro{background:linear-gradient(180deg,#0F1D15,#0A120D);border:1.5px solid var(--v);border-radius:22px;padding:24px 22px;max-width:480px;margin-top:22px;box-shadow:0 0 60px rgba(34,224,122,.15);scroll-margin-top:70px}
 #lpc .registro .reg-t{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:21px;line-height:1.2;margin-bottom:16px}
+/* el código de GHL (form_embed.js) esconde el formulario hasta que recibe su aviso de "listo"; aquí queda siempre visible, sobre el dibujo de espera */
+#lpc .reg-c{position:relative;min-height:335px}
+#lpc .reg-c .ep-wrapper{position:relative;z-index:1}
+#lpc .reg-c iframe{position:relative!important;left:0!important;top:0!important;z-index:1;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:335px}
+#lpc .espera{position:absolute;inset:0 0 auto;height:335px;padding:17px;background:#0F1D15;font:400 16px/48px Manrope,sans-serif;color:#7F9387;user-select:none;-webkit-user-select:none;overflow:hidden}
+#lpc .espera i{display:block;font-style:normal;height:50px;margin-bottom:18px;padding:0 16px;background:#070A08;border:1px solid #2B4435;border-radius:12px;white-space:nowrap}
+#lpc .espera .tel{position:relative;padding-left:58px}
+#lpc .espera .tel b{position:absolute;left:8px;top:17px;width:20px;height:14px;background:linear-gradient(#FCD116 50%,#003893 50% 75%,#CE1126 75%)}
+#lpc .espera .tel b::after{content:'';position:absolute;left:26px;top:5px;border:3px solid transparent;border-top:4px solid #EAF5EE;border-bottom:0}
+#lpc .espera u{display:block;text-decoration:none;text-align:center;height:56px;margin-top:33px;line-height:56px;border-radius:14px;background:#22E07A;color:#04120A;font-size:14px;font-weight:700}
 #lpc .muestra{display:grid;gap:14px}
 #lpc .muestra label{display:grid;gap:6px;font-weight:700;font-size:15px}
 #lpc .muestra input{width:100%;min-width:0;font:inherit;font-weight:600;font-size:16px;color:var(--t);background:#070A08;border:1px solid rgba(34,224,122,.35);border-radius:12px;padding:13px 14px;outline:none}
