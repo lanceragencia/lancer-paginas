@@ -98,3 +98,22 @@ En GHL: página `lanceragency.co/informes-produccion` con un solo elemento **Có
 <div id="lancer-informes" data-informe="produccion-contenido"></div>
 <script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/informes/cargar.js?v='+Date.now();document.getElementById('lancer-informes').insertAdjacentElement('afterend',s);})();</script>
 ```
+
+## Demos para prospectos
+
+Una carpeta por demo: `demos/<nombre>/index.html`, una página completa en un solo archivo. **Solo cifras inventadas, nunca datos reales de un cliente o prospecto:** el repositorio es público. `demos/cargar.js` la muestra a pantalla completa y sin indexar.
+
+| Demo | Carpeta | Link |
+|---|---|---|
+| Luque Academy · Informe en vivo, lanzamiento Máquina del dinero | `demos/luque/` | `lanceragency.co/demo-luque` |
+
+En GHL: embudo **Demos**, un paso por demo, con un solo elemento **Código personalizado**. Solo cambia `data-demo`:
+
+```html
+<div id="lancer-demo" data-demo="luque"></div>
+<script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/demos/cargar.js?v='+Date.now();document.getElementById('lancer-demo').insertAdjacentElement('afterend',s);})();</script>
+```
+
+Para cambiar una demo se edita su archivo aquí; no se toca GHL.
+
+Vista directa: https://lanceragencia.github.io/lancer-paginas/demos/luque/
