@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-28T08:06",
+  "corte": "2026-12-29T08:07",
   "campanas": {
     "prodcont-v2": {"nombre": "Producción de contenido · Formulario", "corto": "Formulario", "estado": "En pausa", "inicio": "2026-12-22", "fin": "2026-12-31", "presupuesto": 50, "diario": 5, "color": "#0A86C2"},
     "prodcont-v1": {"nombre": "Producción de contenido · WhatsApp", "corto": "WhatsApp", "estado": "Cerrada", "inicio": "2026-12-19", "fin": "2026-12-22", "presupuesto": null, "diario": 5, "color": "#D9722B"},
@@ -12,19 +12,19 @@
     "prodcont-v1": {"escribio": 1, "agendo": 0, "asistio": 0, "compro": 0}
   },
   "referencias": {"gancho": 25, "retencion": 20},
-  "organico": {"corte": "2026-12-28T08:06", "seguidores_ganados": 8, "seguidores_perdidos": 10, "seguidores_periodo": "15 – 26 dic"},
+  "organico": {"corte": "2026-12-29T08:07", "seguidores_ganados": 8, "seguidores_perdidos": 10, "seguidores_periodo": "15 – 27 dic"},
   "reels": [
     {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 92, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
     {"id": "Reel 2", "titulo": "2 · El anuncio que más leads trae…", "angulo": "Costo", "alcance_org": 110, "gancho_org": 36, "comentarios": 0, "alcance_pauta": 8319, "estado": "Terminado"},
-    {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 119, "gancho_org": 33, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
+    {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 120, "gancho_org": 33, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
     {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 75, "gancho_org": 30, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
-    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 135, "gancho_org": 37, "comentarios": 1, "alcance_pauta": 11462, "estado": "Termina 28 dic"},
-    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 91, "gancho_org": 27, "comentarios": 0, "alcance_pauta": 3875, "estado": "Termina 29 dic"},
-    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 103, "gancho_org": 32, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "estado": "Sale 28 dic"},
+    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 136, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
+    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 92, "gancho_org": 27, "comentarios": 0, "alcance_pauta": 8714, "estado": "Termina 29 dic"},
+    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 156, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 62, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
     {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "estado": "Sale 29 dic"},
-    {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 86, "gancho_org": 27, "comentarios": 0, "estado": ""},
-    {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 335, "gancho_org": 44, "comentarios": 2, "estado": ""}
+    {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 87, "gancho_org": 27, "comentarios": 0, "estado": ""},
+    {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 336, "gancho_org": 45, "comentarios": 2, "estado": ""}
   ],
   "alcance_promo": {"Ejecutar se siente productivo": 507, "La IA es un amplificador": 678, "Mandar más anuncios": 635, "Un costo por lead bajo": 662, "Cambias el anuncio": 524, "El carrito cierra": 400},
   "etiquetas": {
@@ -35,14 +35,14 @@
   },
   "notas": {
     "resumen": [
-      "**Producción de contenido sigue en pausa** desde el 25 dic. Falta aprobar el arreglo de la página de registro.",
-      "**La prueba de ángulos se cerró sin ganador** el 27 dic. Los reels 5 y 6 terminan su pauta el 28 y el 29 dic.",
+      "**Producción de contenido sigue en pausa** desde el 25 dic. El arreglo de la página de registro se publicó el 28 dic; falta verla en un celular real.",
+      "**La prueba de ángulos se cerró sin ganador** el 27 dic. El Reel 5 terminó su pauta el 28 dic y el Reel 6 termina hoy, 29 dic.",
       "**Lo que sigue en reels:** pautar solo los que ya enganchan en orgánico. Falta confirmar el porcentaje mínimo."
     ],
     "prodcont-v2": [
       "**La campaña sigue en pausa** desde el 25 dic a las 12:52 a. m. y no ha gastado más.",
-      "**El punto a revisar es la página de registro:** en algunas grabaciones de visitas el formulario no aparece o aparece tarde. El arreglo sigue por aprobar.",
-      "**El registro funciona:** la prueba del 24 dic llegó completa, con su WhatsApp automático. No cuenta en las cifras.",
+      "**La página de registro ya se arregló** el 28 dic: el formulario se ve desde el inicio y carga una sola vez. Falta verla en un celular real.",
+      "**El registro funciona:** la prueba del 28 dic llegó al CRM y a la hoja, y Meta la contó. Las pruebas no cuentan en las cifras.",
       "**Regla de corte vigente:** COP 200.000 sin venta. Ningún anuncio se apaga por separado antes del corte de lote."
     ],
     "prodcont-v1": [
@@ -50,8 +50,8 @@
       "**Hasta el 20 dic a las 2:50 p. m. el botón de WhatsApp tenía el número equivocado,** así que sus resultados no se pueden comparar directo."
     ],
     "angulos": [
-      "**Reels 5 y 6 de Sistema** en pauta hasta el 28 y el 29 dic.",
-      "**Reels 7, 8 y 9 de Orden** salen solo en orgánico, sin pauta. El 7 salió el 27 dic; el 8 y el 9 salen el 28 y el 29.",
+      "**Reel 5** terminó su pauta el 28 dic. **Reel 6** es el último en pauta y termina hoy, 29 dic.",
+      "**Reels 7, 8 y 9 de Orden** salen solo en orgánico, sin pauta. El 7 salió el 27 dic, el 8 el 28 y el 9 sale el 29.",
       "**La prueba se cerró sin ganador.** En enero los ángulos se prueban con agendamiento."
     ],
     "promo": [
