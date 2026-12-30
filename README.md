@@ -57,7 +57,7 @@ Vistas: `produccion/vista-registro.html` y `produccion/vista-gracias.html`.
 
 ## Página de agendamiento: Radiografía de Ventas
 
-Archivos en `radiografia/`: `pagina.html` (todo el texto, estilos y scripts de la página) y `cargar.js` (la trae con fetch, la mete en el contenedor y corre sus scripts). Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).
+Archivos en `radiografia/`: `resumida.html` (versión A, la que se ve hoy), `completa.html` (versión B, la página larga) y `cargar.js` (la trae con fetch, la mete en el contenedor y corre sus scripts). Copy aprobado en el documento "Página Radiografía de Ventas - Revisión de copy" (19 dic 2026).
 
 En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027), paso **Landing**, publicado en `lanceragency.co` y `lanceragency.co/sistema-de-clientes-org`. Un solo elemento **Código personalizado**:
 
@@ -66,7 +66,9 @@ En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027)
 <script>(function(){var s=document.createElement('script');s.charset='utf-8';s.src='https://lanceragencia.github.io/lancer-paginas/radiografia/cargar.js?v='+Date.now();document.getElementById('lancer-radiografia').insertAdjacentElement('afterend',s);})();</script>
 ```
 
-Vista previa: https://lanceragencia.github.io/lancer-paginas/radiografia/
+La versión A usa ese mismo código y carga `resumida.html`. La versión B del paso (prueba A/B apagada, con todo el tráfico a la A) agrega `s.setAttribute('data-pagina','completa.html');` antes de insertar el script.
+
+Vistas previas: resumida en https://lanceragencia.github.io/lancer-paginas/radiografia/vista-resumida.html y completa en https://lanceragencia.github.io/lancer-paginas/radiografia/
 
 **Pendiente (19 dic 2026):** la Matriz para reels cierra por ahora con la Radiografía. Cuando exista el link del producto Ángulos, cambiar la primera línea de `recursos/reels.html` por: `data-oferta-etiqueta="Ángulos" data-oferta-titulo="¿Quieres que lo hagamos contigo?" data-oferta-url="<link>" data-oferta-boton="Quiero Ángulos" data-oferta-nota="Investigación, guiones y prueba con reels." data-frase="En Ángulos encontramos tus ángulos con lo que dicen tus compradores, te escribimos los guiones y los probamos con reels y poca pauta hasta tener tu ángulo ganador."`
 

@@ -1,11 +1,11 @@
 /*
   Radiografía de Ventas · página de agendamiento · Lancer Agencia
-  GHL la carga con un bloque de código (ver README). Los cambios se hacen en pagina.html, no en el constructor.
+  GHL la carga con un bloque de código (ver README). Versión A (sin data-pagina): resumida.html. Versión B: data-pagina="completa.html". Los cambios se hacen en esos archivos, no en el constructor.
 */
 (function () {
   var SCRIPT = document.currentScript;
   var BASE = (SCRIPT && SCRIPT.src) ? SCRIPT.src.replace(/cargar\.js.*$/, '') : 'https://lanceragencia.github.io/lancer-paginas/radiografia/';
-  var PAGINA = (SCRIPT && SCRIPT.getAttribute('data-pagina')) || 'pagina.html';
+  var PAGINA = (SCRIPT && SCRIPT.getAttribute('data-pagina')) || 'resumida.html';
   var raiz = document.getElementById('lancer-radiografia');
   if (!raiz) return;
 
