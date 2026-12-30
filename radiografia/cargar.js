@@ -5,10 +5,11 @@
 (function () {
   var SCRIPT = document.currentScript;
   var BASE = (SCRIPT && SCRIPT.src) ? SCRIPT.src.replace(/cargar\.js.*$/, '') : 'https://lanceragencia.github.io/lancer-paginas/radiografia/';
+  var PAGINA = (SCRIPT && SCRIPT.getAttribute('data-pagina')) || 'pagina.html';
   var raiz = document.getElementById('lancer-radiografia');
   if (!raiz) return;
 
-  fetch(BASE + 'pagina.html?v=' + Date.now(), { cache: 'no-store' })
+  fetch(BASE + PAGINA + '?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.text(); })
     .then(function (html) {
       var doc = new DOMParser().parseFromString(html, 'text/html');
