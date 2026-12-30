@@ -15,7 +15,7 @@
     PIXEL: '1238277011487015', /* píxel "Sistema de Ventas" */
     CLARITY: 'zvnljf2oib', /* proyecto "Lancer Agencia" en Microsoft Clarity */
     FORMULARIO: 'KV5IKjeHMYxbUrarhwei', /* formulario "ASESORIA - Registro" de GHL. Las UTM de la URL pasan a sus campos ocultos */
-    ALTO_FORMULARIO: 860
+    ALTO_FORMULARIO: 1000
   };
   /* ==================================================================== */
   var MODO = raiz.getAttribute('data-modo') || '';
@@ -44,7 +44,7 @@
     f.setAttribute('data-src', 'https://api.leadconnectorhq.com/widget/form/' + CONFIG.FORMULARIO + location.search);
     f.setAttribute('data-form-id', CONFIG.FORMULARIO);
     f.setAttribute('data-layout', "{'id':'INLINE'}"); f.setAttribute('data-height', CONFIG.ALTO_FORMULARIO);
-    f.style.cssText = 'width:100%;border:0;display:block;height:' + CONFIG.ALTO_FORMULARIO + 'px';
+    f.style.cssText = 'width:100%;border:0;display:block;background:#0a1736;height:' + CONFIG.ALTO_FORMULARIO + 'px';
     /* Estas dos cajas las arma form_embed.js y mueve el formulario adentro, con lo que se carga dos veces. Si ya existen con estos id, no lo mueve. */
     var ext = document.createElement('div'), int = document.createElement('div');
     ext.id = id + '-div'; int.id = id + '-wrapper'; int.className = 'ep-wrapper';
