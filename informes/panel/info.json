@@ -1,9 +1,9 @@
 {
-  "corte": "2026-12-29T08:07",
+  "corte": "2026-12-30T08:08",
   "campanas": {
     "prodcont-v2": {"nombre": "Producción de contenido · Formulario", "corto": "Formulario", "estado": "En pausa", "inicio": "2026-12-22", "fin": "2026-12-31", "presupuesto": 50, "diario": 5, "color": "#0A86C2"},
     "prodcont-v1": {"nombre": "Producción de contenido · WhatsApp", "corto": "WhatsApp", "estado": "Cerrada", "inicio": "2026-12-19", "fin": "2026-12-22", "presupuesto": null, "diario": 5, "color": "#D9722B"},
-    "angulos": {"nombre": "Reels · Prueba de ángulos", "corto": "Prueba de ángulos", "estado": "Activa", "inicio": "2026-12-18", "fin": "2026-12-29", "presupuesto": 18, "diario": null, "color": "#5B3FB8"},
+    "angulos": {"nombre": "Reels · Prueba de ángulos", "corto": "Prueba de ángulos", "estado": "Terminada", "inicio": "2026-12-18", "fin": "2026-12-29", "presupuesto": 18, "diario": null, "color": "#5B3FB8"},
     "promo": {"nombre": "Reels · Visitas al perfil", "corto": "Visitas al perfil", "estado": "Terminada", "inicio": "2026-12-08", "fin": "2026-12-17", "presupuesto": 6, "diario": null, "color": "#1F9E77"}
   },
   "producto": {"precio": "COP 962.500", "publico": "Bucaramanga 15 km · 25+", "corte": "COP 200.000 sin venta"},
@@ -12,17 +12,17 @@
     "prodcont-v1": {"escribio": 1, "agendo": 0, "asistio": 0, "compro": 0}
   },
   "referencias": {"gancho": 25, "retencion": 20},
-  "organico": {"corte": "2026-12-29T08:07", "seguidores_ganados": 8, "seguidores_perdidos": 10, "seguidores_periodo": "15 – 27 dic"},
+  "organico": {"corte": "2026-12-30T08:08", "seguidores_ganados": 9, "seguidores_perdidos": 11, "seguidores_periodo": "15 – 28 dic"},
   "reels": [
-    {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 92, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
+    {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 93, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
     {"id": "Reel 2", "titulo": "2 · El anuncio que más leads trae…", "angulo": "Costo", "alcance_org": 110, "gancho_org": 36, "comentarios": 0, "alcance_pauta": 8319, "estado": "Terminado"},
     {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 120, "gancho_org": 33, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
-    {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 75, "gancho_org": 30, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
-    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 136, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
-    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 92, "gancho_org": 27, "comentarios": 0, "alcance_pauta": 8714, "estado": "Termina 29 dic"},
-    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 156, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 62, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "estado": "Sale 29 dic"},
+    {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 76, "gancho_org": 30, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
+    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 140, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
+    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 92, "gancho_org": 27, "comentarios": 0, "alcance_pauta": 11900, "estado": "Terminado"},
+    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 162, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 69, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "alcance_org": 53, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
     {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 87, "gancho_org": 27, "comentarios": 0, "estado": ""},
     {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 336, "gancho_org": 45, "comentarios": 2, "estado": ""}
   ],
@@ -35,12 +35,12 @@
   },
   "notas": {
     "resumen": [
-      "**Producción de contenido sigue en pausa** desde el 25 dic. El arreglo de la página de registro se publicó el 28 dic; falta verla en un celular real.",
-      "**La prueba de ángulos se cerró sin ganador** el 27 dic. El Reel 5 terminó su pauta el 28 dic y el Reel 6 termina hoy, 29 dic.",
+      "**Producción de contenido sigue en pausa** desde el 25 dic. El arreglo de la página de registro se publicó el 28 dic; falta verla en un celular real. La campaña vence el 31 dic.",
+      "**La prueba de ángulos se cerró sin ganador** el 27 dic y su pauta terminó el 29 dic con el Reel 6. Hoy no hay pauta corriendo.",
       "**Lo que sigue en reels:** pautar solo los que ya enganchan en orgánico. Falta confirmar el porcentaje mínimo."
     ],
     "prodcont-v2": [
-      "**La campaña sigue en pausa** desde el 25 dic a las 12:52 a. m. y no ha gastado más.",
+      "**La campaña sigue en pausa** desde el 25 dic a las 12:52 a. m. y no ha gastado más. Su fecha de cierre es mañana, 31 dic.",
       "**La página de registro ya se arregló** el 28 dic: el formulario se ve desde el inicio y carga una sola vez. Falta verla en un celular real.",
       "**El registro funciona:** la prueba del 28 dic llegó al CRM y a la hoja, y Meta la contó. Las pruebas no cuentan en las cifras.",
       "**Regla de corte vigente:** COP 200.000 sin venta. Ningún anuncio se apaga por separado antes del corte de lote."
@@ -50,8 +50,8 @@
       "**Hasta el 20 dic a las 2:50 p. m. el botón de WhatsApp tenía el número equivocado,** así que sus resultados no se pueden comparar directo."
     ],
     "angulos": [
-      "**Reel 5** terminó su pauta el 28 dic. **Reel 6** es el último en pauta y termina hoy, 29 dic.",
-      "**Reels 7, 8 y 9 de Orden** salen solo en orgánico, sin pauta. El 7 salió el 27 dic, el 8 el 28 y el 9 sale el 29.",
+      "**La pauta terminó el 29 dic** con el Reel 6. Ya no hay reels en pauta.",
+      "**Reels 7, 8 y 9 de Orden** salen solo en orgánico, sin pauta. El 7 salió el 27 dic, el 8 el 28 y el 9 el 29.",
       "**La prueba se cerró sin ganador.** En enero los ángulos se prueban con agendamiento."
     ],
     "promo": [
