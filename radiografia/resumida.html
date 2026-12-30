@@ -69,7 +69,7 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 /* hero */
 .hero{padding-block:40px 24px;text-align:center}
 .hero .wrap{display:grid;gap:20px;justify-items:center}
-.hero .lead{text-align:center}
+.hero .lead{text-align:center;font-weight:700;color:var(--text)}
 .proof{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;color:var(--muted);font-size:.92rem;margin-top:6px}
 .proof strong{color:var(--text);font-family:var(--display)}
 
@@ -316,6 +316,18 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 .call.pasos p{font-size:.9rem}
 @media (max-width:980px){.call.pasos{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.call.pasos{grid-template-columns:1fr}}
+#rs-table{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:0;overflow:hidden;color:#1f2937;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#rs-table .rs-cols{background:#eef3f9;color:#334155;border-bottom:2px solid #c7d2e0;padding-block:12px}
+#rs-table .rs-list li{border-top:1px solid #e3e8ef;border-radius:0}
+#rs-table .rs-list li:nth-child(even){background:#f8fafc}
+#rs-table .rs-list li:hover{background:#eaf4ff;border-radius:0}
+#rs-table .rs-cols>span+span,#rs-table .rs-list li>span+span{border-left:1px solid #e3e8ef;padding-left:12px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
+#rs-table .rs-inv{color:#475569}
+#rs-table .rs-fac{color:#0f172a}
+#rs-table .rs-roas{justify-self:stretch;background:none;border:0;border-left:1px solid #e3e8ef;border-radius:0;color:#0b5cad;padding:0 0 0 12px}
+#rs-table .rs-roas.rs-hot{color:#2f6bff;font-weight:700}
+#rs-table .rs-roas.rs-na{color:#94a3b8}
+@media (max-width:760px){#rs-table .rs-list li>span+span,#rs-table .rs-roas{border-left:0;padding-left:0}#rs-table .rs-list li>.rs-inv{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -387,9 +399,9 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 <section id="testimonios">
   <div class="wrap">
     <div class="head center">
-      <span class="eyebrow">Testimonios</span>
+      <span class="eyebrow">Casos de éxito</span>
       <h2>Escúchalo de ellos</h2>
-      <p class="lead">Más de 5 millones de dólares facturados, contados por nuestros clientes.</p>
+      <p class="lead"><b style="color:var(--cyan);font-weight:700">Más de 5 millones de dólares facturados</b>, contados por nuestros clientes.</p>
     </div>
     <div class="videos">
       <div class="vid">
@@ -473,55 +485,55 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     <div class="rs-table rs-glass" id="rs-table">
       <div class="rs-cols" aria-hidden="true"><span>Lanzamiento</span><span>Inversión</span><span>ROAS</span><span>Facturación</span></div>
       <ul class="rs-list">
-        <li><span class="rs-ev">Challenges</span><span class="rs-inv"><em>Inversión</em>$120.000</span><span class="rs-roas rs-hot">10x</span><span class="rs-fac">$1.200.000</span></li>
-        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$92.000</span><span class="rs-roas">7x</span><span class="rs-fac">$644.000</span></li>
-        <li><span class="rs-ev">Diabetes Challenge</span><span class="rs-inv"><em>Inversión</em>$90.000</span><span class="rs-roas">7x</span><span class="rs-fac">$630.000</span></li>
-        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$87.000</span><span class="rs-roas">6x</span><span class="rs-fac">$522.000</span></li>
-        <li><span class="rs-ev">Trader Life</span><span class="rs-inv"><em>Inversión</em>$38.828</span><span class="rs-roas">7x</span><span class="rs-fac">$258.587</span></li>
-        <li><span class="rs-ev">Método Inversionista</span><span class="rs-inv"><em>Inversión</em>$23.140</span><span class="rs-roas rs-hot">11x</span><span class="rs-fac">$245.631</span></li>
-        <li><span class="rs-ev">Master Trader</span><span class="rs-inv"><em>Inversión</em>$22.557</span><span class="rs-roas">9x</span><span class="rs-fac">$208.740</span></li>
-        <li><span class="rs-ev">Smart trader</span><span class="rs-inv"><em>Inversión</em>$8.482</span><span class="rs-roas rs-hot">21x</span><span class="rs-fac">$179.814</span></li>
-        <li><span class="rs-ev">Dinero Challenge</span><span class="rs-inv"><em>Inversión</em>$27.287</span><span class="rs-roas">4x</span><span class="rs-fac">$110.441</span></li>
-        <li><span class="rs-ev">MDD</span><span class="rs-inv"><em>Inversión</em>$7.536</span><span class="rs-roas rs-hot">14x</span><span class="rs-fac">$106.501</span></li>
-        <li class="rs-more"><span class="rs-ev">Reto 10X</span><span class="rs-inv"><em>Inversión</em>$13.083</span><span class="rs-roas">8x</span><span class="rs-fac">$104.867</span></li>
-        <li class="rs-more"><span class="rs-ev">Marketing para Importadores</span><span class="rs-inv"><em>Inversión</em>$2.000</span><span class="rs-roas rs-hot">42x</span><span class="rs-fac">$84.000</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$22.291</span><span class="rs-roas">4x</span><span class="rs-fac">$80.275</span></li>
-        <li class="rs-more"><span class="rs-ev">Trader Experience</span><span class="rs-inv"><em>Inversión</em>$2.400</span><span class="rs-roas rs-hot">32x</span><span class="rs-fac">$77.035</span></li>
-        <li class="rs-more"><span class="rs-ev">Trading Challenge</span><span class="rs-inv"><em>Inversión</em>$9.795</span><span class="rs-roas">8x</span><span class="rs-fac">$75.544</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana Flipping</span><span class="rs-inv"><em>Inversión</em>$11.109</span><span class="rs-roas">7x</span><span class="rs-fac">$75.047</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas Re</span><span class="rs-inv"><em>Inversión</em>$4.316</span><span class="rs-roas rs-hot">16x</span><span class="rs-fac">$69.580</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$29.734</span><span class="rs-roas">2x</span><span class="rs-fac">$68.793</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana Cripto</span><span class="rs-inv"><em>Inversión</em>$8.770</span><span class="rs-roas">8x</span><span class="rs-fac">$67.093</span></li>
-        <li class="rs-more"><span class="rs-ev">Desafío Cripto</span><span class="rs-inv"><em>Inversión</em>$28.343</span><span class="rs-roas">2x</span><span class="rs-fac">$66.598</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de expansión Financiera</span><span class="rs-inv"><em>Inversión</em>$5.792</span><span class="rs-roas rs-hot">11x</span><span class="rs-fac">$65.694</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas Re</span><span class="rs-inv"><em>Inversión</em>$8.290</span><span class="rs-roas">7x</span><span class="rs-fac">$59.775</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana Cripto</span><span class="rs-inv"><em>Inversión</em>$10.175</span><span class="rs-roas">5x</span><span class="rs-fac">$52.185</span></li>
-        <li class="rs-more"><span class="rs-ev">Método Inversionista</span><span class="rs-inv"><em>Inversión</em>$9.298</span><span class="rs-roas">5x</span><span class="rs-fac">$51.071</span></li>
-        <li class="rs-more"><span class="rs-ev">MDD</span><span class="rs-inv"><em>Inversión</em>$7.338</span><span class="rs-roas">5x</span><span class="rs-fac">$37.886</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$1.381</span><span class="rs-roas rs-hot">26x</span><span class="rs-fac">$36.281</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana Flipping</span><span class="rs-inv"><em>Inversión</em>$4.348</span><span class="rs-roas">6x</span><span class="rs-fac">$27.066</span></li>
-        <li class="rs-more"><span class="rs-ev">Reto Vive De Las Rentas</span><span class="rs-inv"><em>Inversión</em>$17.431</span><span class="rs-roas">1x</span><span class="rs-fac">$23.964</span></li>
-        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$4.503</span><span class="rs-roas">5x</span><span class="rs-fac">$22.862</span></li>
-        <li class="rs-more"><span class="rs-ev">AIRBNB</span><span class="rs-inv"><em>Inversión</em>$4.747</span><span class="rs-roas">4x</span><span class="rs-fac">$16.638</span></li>
-        <li class="rs-more"><span class="rs-ev">Libro La Formula</span><span class="rs-inv"><em>Inversión</em>$467</span><span class="rs-roas rs-hot">34x</span><span class="rs-fac">$15.752</span></li>
-        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$1.500</span><span class="rs-roas rs-hot">10x</span><span class="rs-fac">$15.407</span></li>
-        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$1.150</span><span class="rs-roas rs-hot">13x</span><span class="rs-fac">$15.407</span></li>
+        <li><span class="rs-ev">Challenges</span><span class="rs-inv"><em>Inversión</em>$120.000</span><span class="rs-roas rs-hot">ROAS 10x</span><span class="rs-fac">$1.200.000</span></li>
+        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$92.000</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$644.000</span></li>
+        <li><span class="rs-ev">Diabetes Challenge</span><span class="rs-inv"><em>Inversión</em>$90.000</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$630.000</span></li>
+        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$87.000</span><span class="rs-roas">ROAS 6x</span><span class="rs-fac">$522.000</span></li>
+        <li><span class="rs-ev">Trader Life</span><span class="rs-inv"><em>Inversión</em>$38.828</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$258.587</span></li>
+        <li><span class="rs-ev">Método Inversionista</span><span class="rs-inv"><em>Inversión</em>$23.140</span><span class="rs-roas rs-hot">ROAS 11x</span><span class="rs-fac">$245.631</span></li>
+        <li><span class="rs-ev">Master Trader</span><span class="rs-inv"><em>Inversión</em>$22.557</span><span class="rs-roas">ROAS 9x</span><span class="rs-fac">$208.740</span></li>
+        <li><span class="rs-ev">Smart trader</span><span class="rs-inv"><em>Inversión</em>$8.482</span><span class="rs-roas rs-hot">ROAS 21x</span><span class="rs-fac">$179.814</span></li>
+        <li><span class="rs-ev">Dinero Challenge</span><span class="rs-inv"><em>Inversión</em>$27.287</span><span class="rs-roas">ROAS 4x</span><span class="rs-fac">$110.441</span></li>
+        <li><span class="rs-ev">MDD</span><span class="rs-inv"><em>Inversión</em>$7.536</span><span class="rs-roas rs-hot">ROAS 14x</span><span class="rs-fac">$106.501</span></li>
+        <li class="rs-more"><span class="rs-ev">Reto 10X</span><span class="rs-inv"><em>Inversión</em>$13.083</span><span class="rs-roas">ROAS 8x</span><span class="rs-fac">$104.867</span></li>
+        <li class="rs-more"><span class="rs-ev">Marketing para Importadores</span><span class="rs-inv"><em>Inversión</em>$2.000</span><span class="rs-roas rs-hot">ROAS 42x</span><span class="rs-fac">$84.000</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$22.291</span><span class="rs-roas">ROAS 4x</span><span class="rs-fac">$80.275</span></li>
+        <li class="rs-more"><span class="rs-ev">Trader Experience</span><span class="rs-inv"><em>Inversión</em>$2.400</span><span class="rs-roas rs-hot">ROAS 32x</span><span class="rs-fac">$77.035</span></li>
+        <li class="rs-more"><span class="rs-ev">Trading Challenge</span><span class="rs-inv"><em>Inversión</em>$9.795</span><span class="rs-roas">ROAS 8x</span><span class="rs-fac">$75.544</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana Flipping</span><span class="rs-inv"><em>Inversión</em>$11.109</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$75.047</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas Re</span><span class="rs-inv"><em>Inversión</em>$4.316</span><span class="rs-roas rs-hot">ROAS 16x</span><span class="rs-fac">$69.580</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$29.734</span><span class="rs-roas">ROAS 2x</span><span class="rs-fac">$68.793</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana Cripto</span><span class="rs-inv"><em>Inversión</em>$8.770</span><span class="rs-roas">ROAS 8x</span><span class="rs-fac">$67.093</span></li>
+        <li class="rs-more"><span class="rs-ev">Desafío Cripto</span><span class="rs-inv"><em>Inversión</em>$28.343</span><span class="rs-roas">ROAS 2x</span><span class="rs-fac">$66.598</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de expansión Financiera</span><span class="rs-inv"><em>Inversión</em>$5.792</span><span class="rs-roas rs-hot">ROAS 11x</span><span class="rs-fac">$65.694</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas Re</span><span class="rs-inv"><em>Inversión</em>$8.290</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$59.775</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana Cripto</span><span class="rs-inv"><em>Inversión</em>$10.175</span><span class="rs-roas">ROAS 5x</span><span class="rs-fac">$52.185</span></li>
+        <li class="rs-more"><span class="rs-ev">Método Inversionista</span><span class="rs-inv"><em>Inversión</em>$9.298</span><span class="rs-roas">ROAS 5x</span><span class="rs-fac">$51.071</span></li>
+        <li class="rs-more"><span class="rs-ev">MDD</span><span class="rs-inv"><em>Inversión</em>$7.338</span><span class="rs-roas">ROAS 5x</span><span class="rs-fac">$37.886</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$1.381</span><span class="rs-roas rs-hot">ROAS 26x</span><span class="rs-fac">$36.281</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana Flipping</span><span class="rs-inv"><em>Inversión</em>$4.348</span><span class="rs-roas">ROAS 6x</span><span class="rs-fac">$27.066</span></li>
+        <li class="rs-more"><span class="rs-ev">Reto Vive De Las Rentas</span><span class="rs-inv"><em>Inversión</em>$17.431</span><span class="rs-roas">ROAS 1x</span><span class="rs-fac">$23.964</span></li>
+        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$4.503</span><span class="rs-roas">ROAS 5x</span><span class="rs-fac">$22.862</span></li>
+        <li class="rs-more"><span class="rs-ev">AIRBNB</span><span class="rs-inv"><em>Inversión</em>$4.747</span><span class="rs-roas">ROAS 4x</span><span class="rs-fac">$16.638</span></li>
+        <li class="rs-more"><span class="rs-ev">Libro La Formula</span><span class="rs-inv"><em>Inversión</em>$467</span><span class="rs-roas rs-hot">ROAS 34x</span><span class="rs-fac">$15.752</span></li>
+        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$1.500</span><span class="rs-roas rs-hot">ROAS 10x</span><span class="rs-fac">$15.407</span></li>
+        <li class="rs-more"><span class="rs-ev">Semana de Importaciones Asiáticas</span><span class="rs-inv"><em>Inversión</em>$1.150</span><span class="rs-roas rs-hot">ROAS 13x</span><span class="rs-fac">$15.407</span></li>
         <li class="rs-more"><span class="rs-ev">Importa desde USA</span><span class="rs-inv"><em>Inversión</em>$0</span><span class="rs-roas rs-na">—</span><span class="rs-fac">$10.395</span></li>
-        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$2.324</span><span class="rs-roas">4x</span><span class="rs-fac">$9.940</span></li>
-        <li class="rs-more"><span class="rs-ev">Jóvenes Propietarios</span><span class="rs-inv"><em>Inversión</em>$741</span><span class="rs-roas rs-hot">11x</span><span class="rs-fac">$8.344</span></li>
-        <li class="rs-more"><span class="rs-ev">Desafío Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$2.700</span><span class="rs-roas">3x</span><span class="rs-fac">$7.667</span></li>
-        <li class="rs-more"><span class="rs-ev">Alibaba Expert - Dow Selling</span><span class="rs-inv"><em>Inversión</em>$947</span><span class="rs-roas">6x</span><span class="rs-fac">$5.425</span></li>
+        <li class="rs-more"><span class="rs-ev">Reto Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$2.324</span><span class="rs-roas">ROAS 4x</span><span class="rs-fac">$9.940</span></li>
+        <li class="rs-more"><span class="rs-ev">Jóvenes Propietarios</span><span class="rs-inv"><em>Inversión</em>$741</span><span class="rs-roas rs-hot">ROAS 11x</span><span class="rs-fac">$8.344</span></li>
+        <li class="rs-more"><span class="rs-ev">Desafío Inmobiliario</span><span class="rs-inv"><em>Inversión</em>$2.700</span><span class="rs-roas">ROAS 3x</span><span class="rs-fac">$7.667</span></li>
+        <li class="rs-more"><span class="rs-ev">Alibaba Expert - Dow Selling</span><span class="rs-inv"><em>Inversión</em>$947</span><span class="rs-roas">ROAS 6x</span><span class="rs-fac">$5.425</span></li>
         <li class="rs-more"><span class="rs-ev">Importa desde USA</span><span class="rs-inv"><em>Inversión</em>$0</span><span class="rs-roas rs-na">—</span><span class="rs-fac">$2.970</span></li>
-        <li class="rs-more"><span class="rs-ev">Blackfriday</span><span class="rs-inv"><em>Inversión</em>$300</span><span class="rs-roas">8x</span><span class="rs-fac">$2.470</span></li>
-        <li class="rs-more"><span class="rs-ev">Alibaba Expert - Dow Selling</span><span class="rs-inv"><em>Inversión</em>$147</span><span class="rs-roas">4x</span><span class="rs-fac">$588</span></li>
-        <li class="rs-more"><span class="rs-ev">Masterclass más Ventas Inmobiliarias</span><span class="rs-inv"><em>Inversión</em>$600</span><span class="rs-roas">0x</span><span class="rs-fac">$0</span></li>
-        <li class="rs-more"><span class="rs-ev">INVESTORLAND</span><span class="rs-inv"><em>Inversión</em>$1.311</span><span class="rs-roas">0x</span><span class="rs-fac">$0</span></li>
+        <li class="rs-more"><span class="rs-ev">Blackfriday</span><span class="rs-inv"><em>Inversión</em>$300</span><span class="rs-roas">ROAS 8x</span><span class="rs-fac">$2.470</span></li>
+        <li class="rs-more"><span class="rs-ev">Alibaba Expert - Dow Selling</span><span class="rs-inv"><em>Inversión</em>$147</span><span class="rs-roas">ROAS 4x</span><span class="rs-fac">$588</span></li>
+        <li class="rs-more"><span class="rs-ev">Masterclass más Ventas Inmobiliarias</span><span class="rs-inv"><em>Inversión</em>$600</span><span class="rs-roas">ROAS 0x</span><span class="rs-fac">$0</span></li>
+        <li class="rs-more"><span class="rs-ev">INVESTORLAND</span><span class="rs-inv"><em>Inversión</em>$1.311</span><span class="rs-roas">ROAS 0x</span><span class="rs-fac">$0</span></li>
       </ul>
     </div>
 
     <div class="rs-foot">
       <button class="rs-toggle" type="button" aria-controls="rs-table" aria-expanded="false">Ver más lanzamientos</button>
-      <p class="rs-note">La tabla muestra 43 de nuestros más de 70 lanzamientos. Cifras en USD. ROAS = facturación ÷ inversión en pauta.</p>
+      <p class="rs-note">ROAS = facturación ÷ inversión en pauta.</p>
     </div>
   </div>
 </section>
@@ -530,7 +542,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 <section class="rs cs" id="caso-david" aria-labelledby="cs-title">
   <div class="rs-wrap">
     <div class="rs-head">
-      <span class="rs-eyebrow">Caso de estudio</span>
+      <span class="rs-eyebrow">Caso de estudio · David Vaz</span>
       <h2 id="cs-title">De su primer lanzamiento a <span class="rs-grad">$644.000 en uno solo</span></h2>
       <p class="rs-lead">Así hicimos crecer la Academia Trader Expert de David Vaz: 7 lanzamientos, con más inversión en pauta cada vez y sin perder rentabilidad.</p>
     </div>
@@ -544,7 +556,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
         <div class="rs-kpi rs-glass rs-main"><b class="rs-count" data-to="1965720" data-money="1">$1.965.720</b><span>Facturación total</span></div>
         <div class="rs-kpi rs-glass"><b class="rs-count" data-to="261062" data-money="1">$261.062</b><span>Inversión en pauta</span></div>
         <div class="rs-kpi rs-glass"><b>7,5x</b><span>ROAS promedio</span></div>
-        <div class="rs-kpi rs-glass"><b>8,4x</b><span>Creció la facturación del primer al último lanzamiento</span></div>
+        <div class="rs-kpi rs-glass"><b>$644.000</b><span>Facturación del mejor lanzamiento</span></div>
       </div>
     </div>
 
@@ -553,25 +565,25 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       <ul class="cs-bars">
           <li><div class="cs-top"><span>Trader Experience</span><b>$77.035</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:12.0%"></div></div>
-            <div class="cs-meta">Inversión $2.400 <span class="rs-roas rs-hot">32x</span></div></li>
+            <div class="cs-meta">Inversión $2.400 <span class="rs-roas rs-hot">ROAS 32x</span></div></li>
           <li><div class="cs-top"><span>Smart Trader</span><b>$179.814</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:27.9%"></div></div>
-            <div class="cs-meta">Inversión $8.482 <span class="rs-roas rs-hot">21x</span></div></li>
+            <div class="cs-meta">Inversión $8.482 <span class="rs-roas rs-hot">ROAS 21x</span></div></li>
           <li><div class="cs-top"><span>Trading Challenge</span><b>$75.544</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:11.7%"></div></div>
-            <div class="cs-meta">Inversión $9.795 <span class="rs-roas">8x</span></div></li>
+            <div class="cs-meta">Inversión $9.795 <span class="rs-roas">ROAS 8x</span></div></li>
           <li><div class="cs-top"><span>Master Trader</span><b>$208.740</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:32.4%"></div></div>
-            <div class="cs-meta">Inversión $22.557 <span class="rs-roas">9x</span></div></li>
+            <div class="cs-meta">Inversión $22.557 <span class="rs-roas">ROAS 9x</span></div></li>
           <li><div class="cs-top"><span>Trader Life</span><b>$258.587</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:40.2%"></div></div>
-            <div class="cs-meta">Inversión $38.828 <span class="rs-roas">7x</span></div></li>
+            <div class="cs-meta">Inversión $38.828 <span class="rs-roas">ROAS 7x</span></div></li>
           <li><div class="cs-top"><span>Trader Expert</span><b>$522.000</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:81.1%"></div></div>
-            <div class="cs-meta">Inversión $87.000 <span class="rs-roas">6x</span></div></li>
+            <div class="cs-meta">Inversión $87.000 <span class="rs-roas">ROAS 6x</span></div></li>
           <li><div class="cs-top"><span>Trader Expert</span><b>$644.000</b></div>
             <div class="cs-track"><div class="cs-fill" style="--w:100.0%"></div></div>
-            <div class="cs-meta">Inversión $92.000 <span class="rs-roas">7x</span></div></li>
+            <div class="cs-meta">Inversión $92.000 <span class="rs-roas">ROAS 7x</span></div></li>
       </ul>
     </div>
 
@@ -584,7 +596,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 
     <p class="cs-close">Multiplicamos la inversión 38 veces y el negocio siguió siendo rentable. Eso no lo logra un anuncio afortunado; <span class="rs-grad">lo logra un sistema.</span></p>
     <p class="rs-lead" style="text-align:center;margin:14px auto 0;max-width:640px">Es el mismo sistema: entender al comprador, encontrar el anuncio ganador y filtrar a los curiosos antes de tu oferta.</p>
-    <p class="rs-note" style="text-align:center;margin-top:16px">Cifras en USD. ROAS = facturación ÷ inversión en pauta.</p>
+    <p class="rs-note" style="text-align:center;margin-top:16px">ROAS = facturación ÷ inversión en pauta.</p>
   </div>
 </section>
 
