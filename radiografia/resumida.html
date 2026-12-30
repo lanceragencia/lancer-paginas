@@ -316,18 +316,18 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 .call.pasos p{font-size:.9rem}
 @media (max-width:980px){.call.pasos{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.call.pasos{grid-template-columns:1fr}}
-#rs-table{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:0;overflow:hidden;color:#1f2937;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-#rs-table .rs-cols{background:#eef3f9;color:#334155;border-bottom:2px solid #c7d2e0;padding-block:12px}
-#rs-table .rs-list li{border-top:1px solid #e3e8ef;border-radius:0}
-#rs-table .rs-list li:nth-child(even){background:#f8fafc}
-#rs-table .rs-list li:hover{background:#eaf4ff;border-radius:0}
-#rs-table .rs-cols>span+span,#rs-table .rs-list li>span+span{border-left:1px solid #e3e8ef;padding-left:12px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
-#rs-table .rs-inv{color:#475569}
-#rs-table .rs-fac{color:#0f172a}
-#rs-table .rs-roas{justify-self:stretch;background:none;border:0;border-left:1px solid #e3e8ef;border-radius:0;color:#0b5cad;padding:0 0 0 12px}
-#rs-table .rs-roas.rs-hot{color:#2f6bff;font-weight:700}
-#rs-table .rs-roas.rs-na{color:#94a3b8}
-@media (max-width:760px){#rs-table .rs-list li>span+span,#rs-table .rs-roas{border-left:0;padding-left:0}#rs-table .rs-list li>.rs-inv{justify-content:flex-start}}
+.xls{background:#fff;border:1px solid #d5dce6;border-radius:12px;padding:0;overflow:hidden;color:#1f2937;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.xls .rs-cols{background:#eef3f9;color:#334155;border-bottom:2px solid #c7d2e0;padding-block:12px}
+.xls .rs-list li{border-top:1px solid #e3e8ef;border-radius:0}
+.xls .rs-list li:nth-child(even){background:#f8fafc}
+.xls .rs-list li:hover{background:#eaf4ff;border-radius:0}
+.xls .rs-cols>span+span,.xls .rs-list li>span+span{border-left:1px solid #e3e8ef;padding-left:12px;align-self:stretch;display:flex;align-items:center;justify-content:flex-end}
+.xls .rs-inv{color:#475569}
+.xls .rs-fac{color:#0f172a}
+.xls .rs-roas{justify-self:stretch;background:none;border:0;border-left:1px solid #e3e8ef;border-radius:0;color:#0b5cad;padding:0 0 0 12px}
+.xls .rs-roas.rs-hot{color:#2f6bff;font-weight:700}
+.xls .rs-roas.rs-na{color:#94a3b8}
+@media (max-width:760px){.xls .rs-list li>span+span,.xls .rs-roas{border-left:0;padding-left:0}.xls .rs-list li>.rs-inv{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -482,7 +482,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       <div class="rs-kpi rs-glass"><b><span class="rs-count" data-to="70">70</span>+</b><span>Lanzamientos</span></div>
     </div>
 
-    <div class="rs-table rs-glass" id="rs-table">
+    <div class="rs-table rs-glass xls" id="rs-table">
       <div class="rs-cols" aria-hidden="true"><span>Lanzamiento</span><span>Inversión</span><span>ROAS</span><span>Facturación</span></div>
       <ul class="rs-list">
         <li><span class="rs-ev">Challenges</span><span class="rs-inv"><em>Inversión</em>$120.000</span><span class="rs-roas rs-hot">ROAS 10x</span><span class="rs-fac">$1.200.000</span></li>
@@ -533,7 +533,6 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 
     <div class="rs-foot">
       <button class="rs-toggle" type="button" aria-controls="rs-table" aria-expanded="false">Ver más lanzamientos</button>
-      <p class="rs-note">ROAS = facturación ÷ inversión en pauta.</p>
     </div>
   </div>
 </section>
@@ -560,30 +559,17 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
       </div>
     </div>
 
-    <div class="cs-chart rs-glass cs-anim" id="cs-chart">
-      <h3>Facturación por lanzamiento</h3>
-      <ul class="cs-bars">
-          <li><div class="cs-top"><span>Trader Experience</span><b>$77.035</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:12.0%"></div></div>
-            <div class="cs-meta">Inversión $2.400 <span class="rs-roas rs-hot">ROAS 32x</span></div></li>
-          <li><div class="cs-top"><span>Smart Trader</span><b>$179.814</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:27.9%"></div></div>
-            <div class="cs-meta">Inversión $8.482 <span class="rs-roas rs-hot">ROAS 21x</span></div></li>
-          <li><div class="cs-top"><span>Trading Challenge</span><b>$75.544</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:11.7%"></div></div>
-            <div class="cs-meta">Inversión $9.795 <span class="rs-roas">ROAS 8x</span></div></li>
-          <li><div class="cs-top"><span>Master Trader</span><b>$208.740</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:32.4%"></div></div>
-            <div class="cs-meta">Inversión $22.557 <span class="rs-roas">ROAS 9x</span></div></li>
-          <li><div class="cs-top"><span>Trader Life</span><b>$258.587</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:40.2%"></div></div>
-            <div class="cs-meta">Inversión $38.828 <span class="rs-roas">ROAS 7x</span></div></li>
-          <li><div class="cs-top"><span>Trader Expert</span><b>$522.000</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:81.1%"></div></div>
-            <div class="cs-meta">Inversión $87.000 <span class="rs-roas">ROAS 6x</span></div></li>
-          <li><div class="cs-top"><span>Trader Expert</span><b>$644.000</b></div>
-            <div class="cs-track"><div class="cs-fill" style="--w:100.0%"></div></div>
-            <div class="cs-meta">Inversión $92.000 <span class="rs-roas">ROAS 7x</span></div></li>
+    <h3 class="cs-steps-title" style="margin:8px 0 16px;text-align:center">Facturación por lanzamiento</h3>
+    <div class="rs-table rs-glass xls" id="cs-chart">
+      <div class="rs-cols" aria-hidden="true"><span>Lanzamiento</span><span>Inversión</span><span>ROAS</span><span>Facturación</span></div>
+      <ul class="rs-list">
+        <li><span class="rs-ev">Trader Experience</span><span class="rs-inv"><em>Inversión</em>$2.400</span><span class="rs-roas rs-hot">ROAS 32x</span><span class="rs-fac">$77.035</span></li>
+        <li><span class="rs-ev">Smart Trader</span><span class="rs-inv"><em>Inversión</em>$8.482</span><span class="rs-roas rs-hot">ROAS 21x</span><span class="rs-fac">$179.814</span></li>
+        <li><span class="rs-ev">Trading Challenge</span><span class="rs-inv"><em>Inversión</em>$9.795</span><span class="rs-roas">ROAS 8x</span><span class="rs-fac">$75.544</span></li>
+        <li><span class="rs-ev">Master Trader</span><span class="rs-inv"><em>Inversión</em>$22.557</span><span class="rs-roas">ROAS 9x</span><span class="rs-fac">$208.740</span></li>
+        <li><span class="rs-ev">Trader Life</span><span class="rs-inv"><em>Inversión</em>$38.828</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$258.587</span></li>
+        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$87.000</span><span class="rs-roas">ROAS 6x</span><span class="rs-fac">$522.000</span></li>
+        <li><span class="rs-ev">Trader Expert</span><span class="rs-inv"><em>Inversión</em>$92.000</span><span class="rs-roas">ROAS 7x</span><span class="rs-fac">$644.000</span></li>
       </ul>
     </div>
 
@@ -596,7 +582,6 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 
     <p class="cs-close">Multiplicamos la inversión 38 veces y el negocio siguió siendo rentable. Eso no lo logra un anuncio afortunado; <span class="rs-grad">lo logra un sistema.</span></p>
     <p class="rs-lead" style="text-align:center;margin:14px auto 0;max-width:640px">Es el mismo sistema: entender al comprador, encontrar el anuncio ganador y filtrar a los curiosos antes de tu oferta.</p>
-    <p class="rs-note" style="text-align:center;margin-top:16px">ROAS = facturación ÷ inversión en pauta.</p>
   </div>
 </section>
 
@@ -607,14 +592,14 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     <div class="head center">
       <span class="eyebrow">Paso a paso</span>
       <h2>Qué pasa después de agendar</h2>
-      <p class="lead">Antes de pagar sabes qué te vamos a entregar: cada tarea está en un tablero de unas 180 tareas que al final tiene que estar en verde.</p>
+      <p class="lead">Antes de pagar sabes qué te vamos a entregar. Todas las tareas las hacemos nosotros, y las ves avanzar en un tablero que al final tiene que estar en verde.</p>
     </div>
     <div class="call pasos">
       <div class="step glass"><span class="n">PRIMERO</span><h3>Tu Radiografía</h3><p>Encontramos el cuello de botella que más frena tus ventas y te llevas los 3 ajustes de mayor impacto. Sin costo.</p></div>
       <div class="step glass"><span class="n">SI ENCAJAMOS</span><h3>Tu propuesta</h3><p>Te decimos en qué etapa estás y qué te falta, y cómo trabajaríamos juntos.</p></div>
       <div class="step glass"><span class="n">DÍA 1</span><h3>Bienvenida</h3><p>Accesos a Meta, al CRM y a tu tablero con las tareas de entrega a la vista.</p></div>
-      <div class="step glass"><span class="n">SEMANAS 1 Y 2</span><h3>Estrategia</h3><p>Investigamos a tu comprador y armamos tu oferta, el mensaje y los guiones.</p></div>
-      <div class="step glass"><span class="n">SEMANA 3</span><h3>Primeros anuncios</h3><p>Grabamos y sale el laboratorio de anuncios, unos 15 días después de empezar.</p></div>
+      <div class="step glass"><span class="n">SEMANAS 1 Y 2</span><h3>Estrategia</h3><p>Investigamos a tu comprador y definimos tu modelo de venta, el embudo, el presupuesto, el mensaje y los guiones.</p></div>
+      <div class="step glass"><span class="n">DÍAS 10 A 15</span><h3>Primeros anuncios</h3><p>Grabamos y sale el laboratorio de anuncios, unos 10 a 15 días después de empezar.</p></div>
     </div>
   </div>
 </section>
@@ -660,7 +645,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     <div class="faq">
       <details class="glass"><summary>¿La Radiografía de Ventas tiene costo?</summary><p>No. Es sin costo hasta el 31 de enero de 2027.</p></details>
       <details class="glass"><summary>Ya contraté agencias y solo me trajeron leads basura. ¿Qué cambia aquí?</summary><p>No medimos clics. Medimos el costo por lead calificado y por cliente, y antes de pautar investigamos quién compra de verdad.</p></details>
-      <details class="glass"><summary>Ya contraté agencias y no me entregaron lo que prometieron.</summary><p>Trabajamos con un tablero de unas 180 tareas de entrega a la vista, que al final tienen que estar en verde. Garantizamos el sistema entregado, no la facturación.</p></details>
+      <details class="glass"><summary>Ya contraté agencias y no me entregaron lo que prometieron.</summary><p>Todas las tareas de entrega las hacemos nosotros, y las ves avanzar en un tablero que al final tiene que estar en verde. Garantizamos el sistema entregado, no la facturación.</p></details>
       <details class="glass"><summary>¿Voy a terminar haciendo todo yo otra vez?</summary><p>No. Las automatizaciones con IA se encargan de la mayor parte técnica del proceso y mueven a cada lead de fase en fase sin que nadie lo haga a mano.</p></details>
       <details class="glass"><summary>¿La IA va a sonar robótica?</summary><p>No. Las secuencias y el seteo se construyen con tu tono y se revisan y adaptan antes de salir.</p></details>
       <details class="glass"><summary>No sé si tengo presupuesto para esto.</summary><p>Por eso se empieza por la Radiografía: te muestra con tus números dónde pierdes dinero antes de invertir en el sistema completo.</p></details>
