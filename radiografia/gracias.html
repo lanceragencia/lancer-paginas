@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Página de gracias de la Radiografía de Ventas: a ella llega quien envía el formulario "ASESORIA - Registro". -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elige tu horario | Radiografía de Ventas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
+<style>
+/* Una columna: primero la hora, después qué tener a la mano. Mismo fondo y tipografía de la página de registro */
+body{margin:0;background:#050b1f}
+.gr{--text:#e9f0ff;--muted:#9fb1d6;--cyan:#3fd0ff;--line:rgba(160,195,255,.18);position:relative;min-height:100vh;color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;background:radial-gradient(120% 60% at 50% 0%,#0d2257 0%,#050b1f 65%);-webkit-font-smoothing:antialiased}
+.gr *{box-sizing:border-box}
+.gr .w{max-width:920px;margin:0 auto;padding:48px 18px 64px}
+.gr h1,.gr h2{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0;text-wrap:balance}
+.gr header{text-align:center;display:grid;gap:14px;justify-items:center;margin-bottom:28px}
+.gr h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:700}
+.gr h1 span{background:linear-gradient(120deg,#2f6bff,#3fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gr p{margin:0;color:var(--muted)}
+.gr header p{font-size:1.12rem;max-width:46ch}
+.gr iframe{width:100%;min-height:680px;border:0;border-radius:20px;background:#fff;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.gr .nums{margin-top:44px}
+.gr h2{font-size:clamp(1.4rem,4vw,1.9rem);text-align:center;margin-bottom:20px}
+.gr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gr li{padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06);font-weight:600}
+.gr li b{display:block;color:var(--cyan);font-family:"Space Grotesk",system-ui,sans-serif;font-size:.9rem;margin-bottom:6px}
+.gr .nota{text-align:center;margin-top:18px;font-size:.95rem}
+@media(max-width:720px){.gr .w{padding-top:28px}.gr ul{grid-template-columns:1fr;gap:10px}.gr li{padding:16px 18px}}
+</style>
+</head>
+<body>
+<main class="gr">
+  <div class="w">
+    <header>
+      <h1>Falta un paso: <span>elige tu horario.</span></h1>
+      <p>Ya tengo tus datos. Tu Radiografía de Ventas queda agendada cuando escojas el día y la hora.</p>
+    </header>
+    <iframe src="https://link.centralize.es/widget/booking/54g8fsWsTNRursQhAgpp" allow="payment" scrolling="no" id="54g8fsWsTNRursQhAgpp_gracias" title="Calendario para agendar la Radiografía de Ventas"></iframe>
+    <section class="nums">
+      <h2>Ten a la mano los números de tu última campaña</h2>
+      <ul>
+        <li><b>1</b>Cuánto gastaste en anuncios</li>
+        <li><b>2</b>Cuántas personas llegaron</li>
+        <li><b>3</b>Cuántas compraron</li>
+      </ul>
+      <p class="nota">Si no tienes alguno, lo buscamos juntos en la reunión.</p>
+    </section>
+  </div>
+</main>
+<script>
+(function(){var s=document.createElement('script');s.src='https://link.centralize.es/js/form_embed.js';s.async=true;document.body.appendChild(s);})();
+</script>
+</body>
+</html>
