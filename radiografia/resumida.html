@@ -310,6 +310,12 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 .steps.mini p{font-size:.9rem;margin:0}
 .agenda .box{max-width:920px;margin-inline:auto;padding:0;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .agenda .box iframe{min-height:0;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.hero-note{margin:14px auto 0;max-width:460px;font-size:.9rem;color:var(--muted)}
+.call.pasos{grid-template-columns:repeat(5,1fr);gap:12px}
+.call.pasos .step{padding:20px}
+.call.pasos p{font-size:.9rem}
+@media (max-width:980px){.call.pasos{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.call.pasos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -326,6 +332,7 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
     <p class="lead">Entendemos a tu comprador, testeamos anuncios hasta encontrar el ganador y filtramos a los leads antes de que lleguen a tu oferta.</p>
     <a class="btn" id="hero-cta" href="#agenda">Agenda tu Radiografía de Ventas
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="hero-note">Descubre con tus números dónde se te va la plata entre el anuncio y la venta. Sin costo hasta el 31 de enero.</p>
   </div>
 </header>
 
@@ -586,9 +593,16 @@ footer{padding-block:28px 100px;text-align:center;color:var(--muted);font-size:.
 <section>
   <div class="wrap">
     <div class="head center">
-      <span class="eyebrow">Radiografía de Ventas</span>
-      <h2>Tu Radiografía de Ventas</h2>
-      <p class="lead">Revisamos tus números, tus anuncios, tu landing, tu WhatsApp y tu cierre para encontrar el cuello de botella que más frena tus ventas. Te llevas los 3 ajustes de mayor impacto y por dónde empezar. Si encajamos, te explicamos cómo trabajar juntos; si no, te llevas claridad sin costo.</p>
+      <span class="eyebrow">Paso a paso</span>
+      <h2>Qué pasa después de agendar</h2>
+      <p class="lead">Antes de pagar sabes qué te vamos a entregar: cada tarea está en un tablero de unas 180 tareas que al final tiene que estar en verde.</p>
+    </div>
+    <div class="call pasos">
+      <div class="step glass"><span class="n">PRIMERO</span><h3>Tu Radiografía</h3><p>Encontramos el cuello de botella que más frena tus ventas y te llevas los 3 ajustes de mayor impacto. Sin costo.</p></div>
+      <div class="step glass"><span class="n">SI ENCAJAMOS</span><h3>Tu propuesta</h3><p>Te decimos en qué etapa estás y qué te falta, y cómo trabajaríamos juntos.</p></div>
+      <div class="step glass"><span class="n">DÍA 1</span><h3>Bienvenida</h3><p>Accesos a Meta, al CRM y a tu tablero con las tareas de entrega a la vista.</p></div>
+      <div class="step glass"><span class="n">SEMANAS 1 Y 2</span><h3>Estrategia</h3><p>Investigamos a tu comprador y armamos tu oferta, el mensaje y los guiones.</p></div>
+      <div class="step glass"><span class="n">SEMANA 3</span><h3>Primeros anuncios</h3><p>Grabamos y sale el laboratorio de anuncios, unos 15 días después de empezar.</p></div>
     </div>
   </div>
 </section>
