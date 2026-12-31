@@ -68,6 +68,8 @@ En GHL: embudo **Sistema de Clientes - 2026** (carpeta SISTEMA DE CLIENETS 2027)
 
 La versión A usa ese mismo código y carga `resumida.html`. La versión B del paso (prueba A/B apagada, con todo el tráfico a la A) agrega `s.setAttribute('data-pagina','completa.html');` antes de insertar el script.
 
+**Versión con formulario (automatización Asesoría):** el mismo código con `data-modo` en el contenedor. `<div id="lancer-radiografia" data-modo="registro"></div>` cambia el calendario por el formulario "ASESORIA - Registro" en la misma sección `#agenda`, y `data-modo="gracias"` carga `gracias.html` (calendario y números para preparar) en `lanceragency.co/radiografia-gracias`. En estos dos modos se instalan el píxel "Sistema de Ventas" y Clarity, y las UTM de la dirección pasan al formulario. Sin `data-modo`, la página sigue igual, con el calendario. El evento Lead lo manda GHL por servidor. Vistas previas: `radiografia/vista-registro.html` y `radiografia/vista-gracias.html`.
+
 Vistas previas: resumida en https://lanceragencia.github.io/lancer-paginas/radiografia/vista-resumida.html y completa en https://lanceragencia.github.io/lancer-paginas/radiografia/
 
 **Pendiente (19 dic 2026):** la Matriz para reels cierra por ahora con la Radiografía. Cuando exista el link del producto Ángulos, cambiar la primera línea de `recursos/reels.html` por: `data-oferta-etiqueta="Ángulos" data-oferta-titulo="¿Quieres que lo hagamos contigo?" data-oferta-url="<link>" data-oferta-boton="Quiero Ángulos" data-oferta-nota="Investigación, guiones y prueba con reels." data-frase="En Ángulos encontramos tus ángulos con lo que dicen tus compradores, te escribimos los guiones y los probamos con reels y poca pauta hasta tener tu ángulo ganador."`
