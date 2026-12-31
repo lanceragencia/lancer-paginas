@@ -1,6 +1,6 @@
 /*
   Radiografía de Ventas · página de agendamiento · Lancer Agencia
-  Modos (data-modo en el contenedor): sin modo = calendario en la página; "registro" = formulario en lugar del calendario; "gracias" = página de gracias con el calendario.
+  Modos (data-modo en el contenedor): sin modo = calendario en la página; "registro" = formulario en lugar del calendario; "gracias" = página de gracias que avisa que le escribimos por WhatsApp.
   GHL la carga con un bloque de código (ver README). Versión A (sin data-pagina): resumida.html. Versión B: data-pagina="completa.html". Los cambios se hacen en esos archivos, no en el constructor.
 */
 (function () {
@@ -52,7 +52,7 @@
     cal.parentNode.replaceChild(ext, cal);
     ext.parentNode.style.maxWidth = '620px';
     var texto = frag.querySelector('#agenda .lead');
-    if (texto) texto.textContent = 'Déjame tus datos y en el siguiente paso eliges el horario. Sin costo hasta el 31 de enero.';
+    if (texto) texto.textContent = 'Déjame tus datos y te escribo por WhatsApp para agendar. Sin costo hasta el 31 de enero.';
   }
   if (MODO) { pixel(); clarity(); }
 
