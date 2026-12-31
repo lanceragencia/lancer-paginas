@@ -1,5 +1,5 @@
 {
-  "corte": "2026-12-30T08:08",
+  "corte": "2026-12-31T08:06",
   "campanas": {
     "prodcont-v2": {"nombre": "Producción de contenido · Formulario", "corto": "Formulario", "estado": "En pausa", "inicio": "2026-12-22", "fin": "2026-12-31", "presupuesto": 50, "diario": 5, "color": "#0A86C2"},
     "prodcont-v1": {"nombre": "Producción de contenido · WhatsApp", "corto": "WhatsApp", "estado": "Cerrada", "inicio": "2026-12-19", "fin": "2026-12-22", "presupuesto": null, "diario": 5, "color": "#D9722B"},
@@ -12,19 +12,19 @@
     "prodcont-v1": {"escribio": 1, "agendo": 0, "asistio": 0, "compro": 0}
   },
   "referencias": {"gancho": 25, "retencion": 20},
-  "organico": {"corte": "2026-12-30T08:08", "seguidores_ganados": 9, "seguidores_perdidos": 11, "seguidores_periodo": "15 – 28 dic"},
+  "organico": {"corte": "2026-12-31T08:06", "seguidores_ganados": 11, "seguidores_perdidos": 11, "seguidores_periodo": "15 – 29 dic"},
   "reels": [
-    {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 93, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
-    {"id": "Reel 2", "titulo": "2 · El anuncio que más leads trae…", "angulo": "Costo", "alcance_org": 110, "gancho_org": 36, "comentarios": 0, "alcance_pauta": 8319, "estado": "Terminado"},
-    {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 120, "gancho_org": 33, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
-    {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 76, "gancho_org": 30, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
-    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 140, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
-    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 92, "gancho_org": 27, "comentarios": 0, "alcance_pauta": 11900, "estado": "Terminado"},
-    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 162, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 69, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "alcance_org": 53, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 87, "gancho_org": 27, "comentarios": 0, "estado": ""},
-    {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 336, "gancho_org": 45, "comentarios": 2, "estado": ""}
+    {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 94, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
+    {"id": "Reel 2", "titulo": "2 · El anuncio que más leads trae…", "angulo": "Costo", "alcance_org": 111, "gancho_org": 36, "comentarios": 0, "alcance_pauta": 8319, "estado": "Terminado"},
+    {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 122, "gancho_org": 33, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
+    {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 77, "gancho_org": 29, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
+    {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 141, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
+    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 95, "gancho_org": 29, "comentarios": 0, "alcance_pauta": 11900, "estado": "Terminado"},
+    {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 165, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 72, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "alcance_org": 62, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 88, "gancho_org": 27, "comentarios": 0, "estado": ""},
+    {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 340, "gancho_org": 45, "comentarios": 2, "estado": ""}
   ],
   "alcance_promo": {"Ejecutar se siente productivo": 507, "La IA es un amplificador": 678, "Mandar más anuncios": 635, "Un costo por lead bajo": 662, "Cambias el anuncio": 524, "El carrito cierra": 400},
   "etiquetas": {
@@ -35,14 +35,14 @@
   },
   "notas": {
     "resumen": [
-      "**Producción de contenido sigue en pausa** desde el 25 dic. El arreglo de la página de registro se publicó el 28 dic; falta verla en un celular real. La campaña vence el 31 dic.",
+      "**Producción de contenido sigue en pausa** desde el 25 dic. El arreglo de la página de registro se publicó el 28 dic; falta verla en un celular real. La campaña vence hoy, 31 dic, a las 11:59 p. m.",
       "**La prueba de ángulos se cerró sin ganador** el 27 dic y su pauta terminó el 29 dic con el Reel 6. Hoy no hay pauta corriendo.",
       "**Lo que sigue en reels:** pautar solo los que ya enganchan en orgánico. Falta confirmar el porcentaje mínimo."
     ],
     "prodcont-v2": [
-      "**La campaña sigue en pausa** desde el 25 dic a las 12:52 a. m. y no ha gastado más. Su fecha de cierre es mañana, 31 dic.",
+      "**La campaña sigue en pausa** desde el 25 dic a las 12:52 a. m. y no ha gastado más. Su fecha de cierre es hoy, 31 dic, a las 11:59 p. m.",
       "**La página de registro ya se arregló** el 28 dic: el formulario se ve desde el inicio y carga una sola vez. Falta verla en un celular real.",
-      "**El registro funciona:** la prueba del 28 dic llegó al CRM y a la hoja, y Meta la contó. Las pruebas no cuentan en las cifras.",
+      "**El registro funciona:** la prueba del 28 dic llegó al CRM y a la hoja, y Meta la contó. Las pruebas no cuentan en las cifras, tampoco la respuesta de prueba del 29 dic que la hoja suma en Respondió.",
       "**Regla de corte vigente:** COP 200.000 sin venta. Ningún anuncio se apaga por separado antes del corte de lote."
     ],
     "prodcont-v1": [
