@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elige tu horario | Radiografía de Ventas</title>
+<title>Te escribo por WhatsApp | Radiografía de Ventas</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-/* Una columna: primero la hora, después qué tener a la mano. Mismo fondo y tipografía de la página de registro */
+/* Una columna: primero el aviso de WhatsApp, después qué tener a la mano. Mismo fondo y tipografía de la página de registro */
 body{margin:0;background:#050b1f}
 /* GHL mete la página en una sección con relleno y se veía un borde blanco alrededor */
 [id^="section-"]:has(.gr),[id^="row-"]:has(.gr),[id^="col-"]:has(.gr){padding:0!important}
@@ -20,7 +20,8 @@ body{margin:0;background:#050b1f}
 .gr h1 span{background:linear-gradient(120deg,#2f6bff,#3fd0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .gr p{margin:0;color:var(--muted)}
 .gr header p{font-size:1.12rem;max-width:46ch}
-.gr iframe{width:100%;min-height:680px;border:0;border-radius:20px;background:#fff;display:block;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.gr header .tel{max-width:50ch;margin-top:10px;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.06);color:var(--text)}
+.gr .tel b{color:var(--cyan);white-space:nowrap}
 .gr .nums{margin-top:44px}
 .gr h2{font-size:clamp(1.4rem,4vw,1.9rem);text-align:center;margin-bottom:20px}
 .gr ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -34,10 +35,10 @@ body{margin:0;background:#050b1f}
 <main class="gr">
   <div class="w">
     <header>
-      <h1>Falta un paso: <span>elige tu horario.</span></h1>
-      <p>Ya tengo tus datos. Tu Radiografía de Ventas queda agendada cuando escojas el día y la hora.</p>
+      <h1>Listo, ya tengo <span>tus datos.</span></h1>
+      <p>En unos minutos te escribo por WhatsApp para agendar tu Radiografía de Ventas.</p>
+      <p class="tel">Te escribo desde el <b>+57 300 060 7990</b>. Respóndeme por ahí y cuadramos el día y la hora.</p>
     </header>
-    <iframe src="https://link.centralize.es/widget/booking/54g8fsWsTNRursQhAgpp" allow="payment" scrolling="no" id="54g8fsWsTNRursQhAgpp_gracias" title="Calendario para agendar la Radiografía de Ventas"></iframe>
     <section class="nums">
       <h2>Ten a la mano los números de tu última campaña</h2>
       <ul>
@@ -49,8 +50,5 @@ body{margin:0;background:#050b1f}
     </section>
   </div>
 </main>
-<script>
-(function(){var s=document.createElement('script');s.src='https://link.centralize.es/js/form_embed.js';s.async=true;document.body.appendChild(s);})();
-</script>
 </body>
 </html>
