@@ -9,6 +9,8 @@
 <style>
 /* Una columna: primero la hora, después qué tener a la mano. Mismo fondo y tipografía de la página de registro */
 body{margin:0;background:#050b1f}
+/* GHL mete la página en una sección con relleno y se veía un borde blanco alrededor */
+[id^="section-"]:has(.gr),[id^="row-"]:has(.gr),[id^="col-"]:has(.gr){padding:0!important}
 .gr{--text:#e9f0ff;--muted:#9fb1d6;--cyan:#3fd0ff;--line:rgba(160,195,255,.18);position:relative;min-height:100vh;color:var(--text);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;background:radial-gradient(120% 60% at 50% 0%,#0d2257 0%,#050b1f 65%);-webkit-font-smoothing:antialiased}
 .gr *{box-sizing:border-box}
 .gr .w{max-width:920px;margin:0 auto;padding:48px 18px 64px}
