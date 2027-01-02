@@ -1,5 +1,5 @@
 {
-  "corte": "2027-01-01T08:06",
+  "corte": "2027-01-02T08:06",
   "campanas": {
     "prodcont-v2": {"nombre": "Producción de contenido · Formulario", "corto": "Formulario", "estado": "Terminada", "inicio": "2026-12-22", "fin": "2026-12-31", "presupuesto": 50, "diario": 5, "color": "#0A86C2"},
     "prodcont-v1": {"nombre": "Producción de contenido · WhatsApp", "corto": "WhatsApp", "estado": "Cerrada", "inicio": "2026-12-19", "fin": "2026-12-22", "presupuesto": null, "diario": 5, "color": "#D9722B"},
@@ -12,16 +12,16 @@
     "prodcont-v1": {"escribio": 1, "agendo": 0, "asistio": 0, "compro": 0}
   },
   "referencias": {"gancho": 25, "retencion": 20},
-  "organico": {"corte": "2027-01-01T08:06", "seguidores_ganados": 12, "seguidores_perdidos": 13, "seguidores_periodo": "15 – 30 dic"},
+  "organico": {"corte": "2027-01-02T08:06", "seguidores_ganados": 14, "seguidores_perdidos": 14, "seguidores_periodo": "15 – 31 dic"},
   "reels": [
     {"id": "Reel 1", "titulo": "1 · Un lead barato…", "angulo": "Costo", "alcance_org": 94, "gancho_org": 37, "comentarios": 0, "alcance_pauta": 7849, "estado": "Terminado"},
     {"id": "Reel 2", "titulo": "2 · El anuncio que más leads trae…", "angulo": "Costo", "alcance_org": 111, "gancho_org": 36, "comentarios": 0, "alcance_pauta": 8319, "estado": "Terminado"},
     {"id": "Reel 3", "titulo": "3 · Ponerle preguntas al formulario…", "angulo": "Costo", "alcance_org": 124, "gancho_org": 32, "comentarios": 0, "alcance_pauta": 9512, "estado": "Terminado"},
     {"id": "Reel 4", "titulo": "4 · Cambiar de trafficker…", "angulo": "Sistema", "alcance_org": 78, "gancho_org": 29, "comentarios": 0, "alcance_pauta": 10315, "estado": "Terminado"},
     {"id": "Reel 5", "titulo": "5 · Un informe lleno de columnas…", "angulo": "Sistema", "alcance_org": 142, "gancho_org": 38, "comentarios": 1, "alcance_pauta": 12290, "estado": "Terminado"},
-    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 96, "gancho_org": 29, "comentarios": 0, "alcance_pauta": 11900, "estado": "Terminado"},
+    {"id": "Reel 6", "titulo": "6 · Si tu informe solo cuenta…", "angulo": "Sistema", "alcance_org": 96, "gancho_org": 30, "comentarios": 0, "alcance_pauta": 11900, "estado": "Terminado"},
     {"id": "Reel 7", "titulo": "7 · La IA automatiza tu desorden", "angulo": "Orden", "alcance_org": 168, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
-    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 74, "gancho_org": 30, "comentarios": 0, "estado": "Solo orgánico"},
+    {"id": "Reel 8", "titulo": "8 · 5 procesos que ya puedes…", "angulo": "Orden", "alcance_org": 76, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
     {"id": "Reel 9", "titulo": "9 · Lo que hace la IA y…", "angulo": "Orden", "alcance_org": 66, "gancho_org": 29, "comentarios": 0, "estado": "Solo orgánico"},
     {"id": "Fuera 1", "titulo": "No tienes que ser un buen actor", "angulo": "Fuera", "alcance_org": 88, "gancho_org": 27, "comentarios": 0, "estado": ""},
     {"id": "Fuera 2", "titulo": "Lo que más cambió mi negocio…", "angulo": "Fuera", "alcance_org": 340, "gancho_org": 45, "comentarios": 2, "estado": ""}
